@@ -140,11 +140,11 @@ export default function DottedGlobe({
           rotYaw(latLonToV3(c.lat, c.lon), yawRef.current),
           pitchRef.current,
         );
-        // Lenient threshold so cities near the limb (Americas, Tokyo) can
-        // still be picked for the pill cycle. Globe doesn't rotate in the
-        // unexpanded state, so there's no risk of an active city flipping
-        // to the back mid-animation.
-        if (v.z > 0.02) visibleNow.push(i);
+        // Include front-facing cities AND back-side cities within the rim
+        // zone (|v.z| < 0.9) — the latter render as "coming from behind"
+        // via the rim-projection in `projected`. Singapore, Tokyo, Sydney
+        // all now qualify.
+        if (v.z > -0.9) visibleNow.push(i);
       });
       if (visibleNow.length === 0) return;
       setActive((p) => {
@@ -239,12 +239,38 @@ export default function DottedGlobe({
   const landRadScaleMotion = useTransform(scrollYProgress, [0, 0.43, 0.6], [1.5, 1.5, 1]);
   useMotionValueEvent(landRadScaleMotion, "change", (v) => setLandRadScale(v));
 
-  /* --- Project cities once per frame --- */
+  /* --- Project cities once per frame ---
+       Cities on the FRONT hemisphere get their natural projected position.
+       Cities on the BACK but close to the rim (|v.z| < 0.6) get projected
+       to a point just OUTSIDE the globe's limb in their screen direction,
+       so their pill + arc appear to be "coming from behind the globe". */
   const projected = useMemo(() => {
     return CITIES.map((c) => {
       const v = rotPitch(rotYaw(latLonToV3(c.lat, c.lon), yaw), pitch);
       const p = project(v);
-      return { ...c, ...p, visible: v.z > -0.05 };
+      const onFront = v.z > -0.05;
+      let px = p.px;
+      let py = p.py;
+      let fromBack = false;
+      if (!onFront && v.z > -0.9) {
+        const xyLen = Math.sqrt(v.x * v.x + v.y * v.y) || 1;
+        const dx = v.x / xyLen;
+        const dy = v.y / xyLen;
+        // Arc starts RIGHT AT the globe limb for back-of-globe cities, so
+        // visually it reads as emerging from behind the sphere at the
+        // nearest rim point. Pill label gets pushed further out below.
+        px = CX + dx * R;
+        py = CY - dy * R;
+        fromBack = true;
+      }
+      return {
+        ...c,
+        ...p,
+        px,
+        py,
+        visible: onFront || fromBack,
+        fromBack,
+      };
     });
   }, [yaw, pitch]);
 
@@ -285,12 +311,23 @@ export default function DottedGlobe({
      comet bends down onto the Telesix dot in its final few %. */
   const latBands = [70, 60, 50, 42, 34, 26, 18];
 
+  // Deliberate 2-second delay before the globe fades in on page load, so
+  // any dot-cache / animation warm-up happens behind a clean black canvas
+  // rather than flashing a half-built scene.
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setRevealed(true), 2000);
+    return () => clearTimeout(id);
+  }, []);
+
   return (
     <motion.div
       style={{
         scale: globeScale,
         x: globeShiftX,
         transformOrigin: "50% 50%",
+        opacity: revealed ? 1 : 0,
+        transition: "opacity 0.6s ease-out",
       }}
       className="relative aspect-square w-full max-w-[640px]"
     >
@@ -396,9 +433,15 @@ export default function DottedGlobe({
             const dist = Math.sqrt(dx * dx + dy * dy) || 1;
             // Bulge scales with chord length so long arcs (NY/Toronto →
             // Gurugram) form a clear rainbow archway, short arcs stay
-            // subtle. Direction is outward from the globe center.
+            // subtle. Back-of-globe cities (Singapore, Tokyo, Sydney) get
+            // a MUCH larger bulge so the arc visibly wraps around the
+            // globe's limb instead of cutting a straight line to Gurugram.
             const chordLen = Math.sqrt((ex - sx) * (ex - sx) + (ey - sy) * (ey - sy));
-            const push = Math.max(40, chordLen * 0.35);
+            const basePush = Math.max(40, chordLen * 0.35);
+            // Back-of-globe cities still bulge slightly more so the arc
+            // reads as wrapping around the limb, but not so much that it
+            // creates a weird looping lasso shape.
+            const push = city.fromBack ? basePush * 0.6 + 20 : basePush;
             const cxCtrl = mx + (dx / dist) * push;
             const cyCtrl = my + (dy / dist) * push;
             const steps = 60;
@@ -516,6 +559,11 @@ export default function DottedGlobe({
           // past the sphere edge. `translate-x` flips the pill to the
           // city's left.
           const flipLeft = c.px > CX;
+          // For back-of-globe cities, nudge the label further outward so
+          // it doesn't sit on top of the limb (arc source) point.
+          const outwardNudge = c.fromBack ? 28 : 0;
+          const dirX = outwardNudge ? Math.sign(c.px - CX) : 0;
+          const labelPx = c.px + (flipLeft ? -8 : 8) + dirX * outwardNudge;
           return (
             <motion.div
               key={c.name}
@@ -527,7 +575,7 @@ export default function DottedGlobe({
                 flipLeft ? "-translate-x-full" : ""
               }`}
               style={{
-                left: `${((c.px + (flipLeft ? -8 : 8)) / 460) * 100}%`,
+                left: `${(labelPx / 460) * 100}%`,
                 top: `${((c.labelY) / 460) * 100}%`,
               }}
             >

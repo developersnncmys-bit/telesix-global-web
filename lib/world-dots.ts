@@ -100,6 +100,13 @@ export function worldLandDots(stepLat = 2, _stepLon = 2): [number, number][] {
   return fibonacciLandDots(n);
 }
 
+/* Synchronous accessor for consumers that need dots on FIRST render
+   (not after useEffect). Returns [] if the cache hasn't been populated
+   yet — subscribe for the eventual update in that case. */
+export function getCachedLandDots(): [number, number][] {
+  return _cached ?? [];
+}
+
 /* Subscription model so consumers can start with an empty cloud and get
    notified once the deferred computation finishes. */
 type Listener = (dots: [number, number][]) => void;
@@ -129,10 +136,10 @@ function chunkedSample(n: number, onDone: (dots: [number, number][]) => void): v
   const polys = extractPolygons();
   const out: [number, number][] = [];
   const phi = Math.PI * (3 - Math.sqrt(5));
-  // Larger chunk — the reduced total sample count (now ~2500) finishes in
-  // a single frame, so the globe's land dots are visible immediately on
-  // reload instead of trickling in over ~5 animation frames.
-  const CHUNK = 3000;
+  // Chunk big enough to finish 4000 samples in a single frame so the
+  // globe's land dots appear immediately on reload instead of taking
+  // several seconds to trickle in.
+  const CHUNK = 5000;
   let i = 0;
 
   const step = () => {
@@ -164,18 +171,12 @@ export function prefetchLandDots(n = 5000): void {
     _listeners.forEach((fn) => fn(pts));
     _listeners.clear();
   };
-  // Defer the first chunk slightly so hydration isn't contended.
-  const kick = () => chunkedSample(n, notify);
-  if (typeof requestIdleCallback === "function") {
-    requestIdleCallback(kick, { timeout: 300 });
-  } else {
-    setTimeout(kick, 0);
-  }
+  // Kick immediately so the dots arrive on the very next frame instead of
+  // waiting for the requestIdleCallback (which could delay up to 300ms).
+  chunkedSample(n, notify);
 }
 
-/* Kick off as soon as this module is imported on the client.
-   Match the count actually used by <DottedGlobe/> so the first subscribe
-   call gets served from the warm cache immediately. */
+/* Kick off as soon as this module is imported on the client. */
 if (typeof window !== "undefined") {
-  prefetchLandDots(2500);
+  prefetchLandDots(4000);
 }
