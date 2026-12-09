@@ -185,7 +185,7 @@ function PanelCoach() {
 function PanelTrends() {
   const days = [88, 90, 89, 92, 91, 93, 94, 93, 95, 94, 96, 94];
   const max = Math.max(...days), min = Math.min(...days);
-  const W = 520, H = 120;
+  const W = 520, H = 90;
   const pts = days.map((v, i) => {
     const x = (i / (days.length - 1)) * W;
     const y = H - ((v - min) / (max - min || 1)) * (H - 20) - 10;
@@ -198,13 +198,13 @@ function PanelTrends() {
     { label: "Tone balance",    value: 88 },
   ];
   return (
-    <div className="px-5 py-5">
+    <div className="px-5 py-4">
       <div className="flex items-center justify-between mb-2">
         <div className="text-[10px] tracking-[0.25em] text-brand-ivory/40 uppercase">Weekly quality score</div>
         <div className="text-[11px] tabular-nums" style={{ color: TEAL }}>+6.0 pts · 90d</div>
       </div>
-      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-3">
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[120px]">
+      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-2">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[90px]">
           <defs>
             <linearGradient id="trGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={TEAL} stopOpacity="0.5" />
@@ -222,14 +222,14 @@ function PanelTrends() {
         </svg>
       </div>
 
-      <div className="mt-5">
-        <div className="text-[10px] tracking-[0.25em] text-brand-ivory/40 uppercase mb-3">Top focus areas</div>
-        <div className="space-y-3">
+      <div className="mt-3">
+        <div className="text-[10px] tracking-[0.25em] text-brand-ivory/40 uppercase mb-2">Top focus areas</div>
+        <div className="space-y-2">
           {bars.map((b, i) => (
             <div key={b.label}>
-              <div className="flex items-baseline justify-between mb-1">
-                <span className="text-brand-ivory/70 text-[13px]">{b.label}</span>
-                <span className="text-brand-ivory/60 text-[12px] tabular-nums">{b.value}</span>
+              <div className="flex items-baseline justify-between mb-[2px]">
+                <span className="text-brand-ivory/70 text-[12.5px]">{b.label}</span>
+                <span className="text-brand-ivory/60 text-[11.5px] tabular-nums">{b.value}</span>
               </div>
               <div className="h-[3px] rounded-full bg-white/[0.06] overflow-hidden">
                 <motion.div
@@ -303,7 +303,7 @@ export default function EveryConversation() {
         />
 
         {/* Centered content stack */}
-        <div className="relative h-full w-full flex flex-col items-center pt-24 px-6 lg:px-10">
+        <div className="relative h-full w-full flex flex-col items-center pt-12 px-6 lg:px-10">
           {/* Headline — centered, extra bold */}
           <h2
             className="headline text-[36px] md:text-[56px] leading-[1.05] text-center max-w-[1000px] text-brand-ivory"
@@ -322,7 +322,7 @@ export default function EveryConversation() {
           {/* Pill tabs — centered, proper frosted-glass container matching
               Section 2's IntelligenceAndPeople segmented control. */}
           <div
-            className="mt-7 relative z-20 inline-flex items-center gap-1 rounded-full p-1.5"
+            className="mt-5 relative z-20 inline-flex items-center gap-1 rounded-full p-1.5"
             style={{
               background: "rgba(255, 255, 255, 0.06)",
               border: "1px solid rgba(255, 255, 255, 0.14)",
@@ -359,7 +359,7 @@ export default function EveryConversation() {
               the border reads as ambient light, deep drop shadow lifts it
               off the section background. */}
           <div
-            className="relative z-10 mt-5 w-full max-w-[880px] rounded-2xl overflow-hidden"
+            className="relative z-10 mt-4 w-full max-w-[880px] rounded-2xl overflow-hidden"
             style={{
               background:
                 "linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.01) 100%)",
