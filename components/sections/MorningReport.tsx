@@ -44,12 +44,14 @@ export default function MorningReport() {
   );
   const darkDotsOpacity = useTransform(scrollYProgress, [0, 0.35, 0.55], [0.7, 0.4, 0]);
   const lightDotsOpacity = useTransform(scrollYProgress, [0.4, 0.6, 1], [0, 0.4, 0.7]);
-  // Soft cyan/blue halo glow — strongest while the background is dark navy,
-  // fades out as the background transitions to light.
+  // Soft halo glow — strongest while the background is dark, fades out as
+  // the background transitions to light.
   const haloOpacity = useTransform(scrollYProgress, [0, 0.15, 0.4, 0.55], [0.9, 1, 0.5, 0]);
+  // Sapphire + amethyst atmospheric glow — tied to the DARK phase only.
+  // Fades out as the background warms toward ivory.
+  const auraOpacity = useTransform(scrollYProgress, [0, 0.2, 0.5], [1, 1, 0]);
 
-  // Content enters quickly at scroll start so the clock reads ~6:09 AM when
-  // the user first sees it (not ~6:24). Animations compressed to the first ~6%.
+  // Content enters quickly at scroll start.
   const headOpacity = useTransform(scrollYProgress, [0, 0.04, 0.85, 0.95], [0, 1, 1, 0]);
   const headY = useTransform(scrollYProgress, [0, 0.04], [20, 0]);
 
@@ -58,7 +60,7 @@ export default function MorningReport() {
   const headColor = useTransform(
     scrollYProgress,
     [0, 0.2, 0.55, 1],
-    ["#F4ECDC", "#F4ECDC", "#2A201C", "#181B3C"],
+    ["#FFFFFF", "#FFFFFF", "#2A201C", "#181B3C"],
   );
   // Headline accent stays Royal Gold throughout — the brand's unifying
   // "core" tone, readable on both the dark and light ends.
@@ -67,18 +69,17 @@ export default function MorningReport() {
     [0, 1],
     ["#C8A855", "#C8A855"],
   );
-  const eyebrowColor = useTransform(
-    scrollYProgress,
-    [0, 0.2, 0.55, 1],
-    ["rgba(244,236,220,0.55)", "rgba(244,236,220,0.55)", "rgba(42,32,28,0.55)", "rgba(24,27,60,0.55)"],
-  );
 
   // Laptop rises quickly, holds through the long dashboard reveal, then lifts
   // out in the final 4% of scroll (after the chart is fully populated).
+  // Final lift reduced from -600 → -160: the aggressive lift pushed the
+  // dashboard way off-screen and left a tall empty cream band between
+  // this ivory section and the next ivory section. A gentler lift keeps
+  // content on screen until the section naturally scrolls off.
   const laptopY = useTransform(
     scrollYProgress,
     [0, 0.04, 0.96, 1],
-    [280, -20, -20, -540],
+    [220, -60, -60, -160],
   );
   const laptopScale = useTransform(scrollYProgress, [0, 0.04, 0.97, 1], [0.95, 1, 1, 1.04]);
   // 3D tilt — strong trapezoid at entry, flattens quickly as it docks.
@@ -89,11 +90,41 @@ export default function MorningReport() {
   );
 
   return (
-    <section id="light-zone" ref={ref} className="relative" style={{ height: "700vh" }}>
+    <section id="light-zone" ref={ref} className="relative" style={{ height: "450vh" }}>
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        {/* Animated background */}
+        {/* Animated background — Espresso dark → Ivory Linen light. */}
         <motion.div style={{ backgroundColor: bgColor }} className="absolute inset-0" />
-        {/* Soft radial halo glow — brightest in dark phase, fades to light phase */}
+
+        {/* Sapphire + amethyst atmospheric glows — visible in the dark
+            phase, fade out as the background warms to ivory. */}
+        <motion.div
+          style={{ opacity: auraOpacity }}
+          className="absolute inset-0 pointer-events-none"
+        >
+          <div
+            className="pointer-events-none absolute -top-60 -left-60 rounded-full"
+            style={{
+              width: 900,
+              height: 900,
+              background:
+                "radial-gradient(circle, rgba(61, 80, 208, 0.28) 0%, rgba(61, 80, 208, 0.08) 40%, transparent 70%)",
+              filter: "blur(40px)",
+            }}
+          />
+          <div
+            className="pointer-events-none absolute -bottom-72 -right-60 rounded-full"
+            style={{
+              width: 900,
+              height: 900,
+              background:
+                "radial-gradient(circle, rgba(101, 65, 187, 0.22) 0%, rgba(101, 65, 187, 0.06) 40%, transparent 70%)",
+              filter: "blur(40px)",
+            }}
+          />
+        </motion.div>
+
+        {/* Soft halo glow — strongest while the background is dark, fades
+            out as the background transitions to light. */}
         <motion.div
           style={{ opacity: haloOpacity }}
           className="absolute inset-0 pointer-events-none"
@@ -101,6 +132,9 @@ export default function MorningReport() {
           <div className="absolute inset-[-20%] bg-[radial-gradient(circle_at_50%_30%,rgba(200,168,85,0.08),rgba(200,168,85,0.03)_40%,rgba(28,21,18,0)_65%)] blur-3xl" />
           <div className="absolute inset-[-10%] bg-[radial-gradient(circle_at_50%_45%,rgba(216,201,178,0.03),rgba(28,21,18,0)_55%)] blur-2xl" />
         </motion.div>
+
+        {/* World-dot overlays — dark variant during dark phase, light
+            variant during ivory phase. */}
         <motion.div style={{ opacity: darkDotsOpacity }} className="absolute inset-0">
           <WorldMapBackground className="absolute inset-0 w-full h-full" />
         </motion.div>
@@ -108,20 +142,15 @@ export default function MorningReport() {
           <WorldMapBackground className="absolute inset-0 w-full h-full" dotFill="#181B3C" dotOpacity={0.055} />
         </motion.div>
 
-        {/* Heading — centered at top */}
+        {/* Heading — centered at top, eyebrow removed. Bold weight to match
+            the Cisco-style treatment applied to sections 2 and 3. */}
         <motion.div
           style={{ opacity: headOpacity, y: headY }}
-          className="absolute inset-x-0 top-[10vh] text-center px-6 z-10"
+          className="absolute inset-x-0 top-[12vh] text-center px-6 z-10"
         >
-          <motion.div
-            style={{ color: eyebrowColor }}
-            className="uppercase tracking-[0.22em] text-[11px] font-medium mb-3"
-          >
-            New York · {nyHour12}:{nyMm} {nyAmPm}
-          </motion.div>
           <motion.h2
-            style={{ color: headColor }}
-            className="headline text-[36px] md:text-[48px] leading-[1.1]"
+            style={{ color: headColor, fontWeight: 800 }}
+            className="headline text-[36px] md:text-[52px] leading-[1.05] max-w-[1000px] mx-auto"
           >
             Your morning starts with a report,{" "}
             <motion.span style={{ color: headAccentColor }} className="font-light">
@@ -130,7 +159,10 @@ export default function MorningReport() {
           </motion.h2>
         </motion.div>
 
-        {/* iPad mockup — centered horizontally, positioned below heading */}
+        {/* iPad mockup — centered horizontally, positioned below heading.
+            Pushed further down (top-[42vh]) so it doesn't visually attach
+            to the headline. 3D metallic bezel treatment matches the iPhone
+            mockup in Section 2. */}
         <motion.div
           style={{
             y: laptopY,
@@ -139,27 +171,48 @@ export default function MorningReport() {
             transformPerspective: 1600,
             transformOrigin: "50% 60%",
           }}
-          className="absolute inset-x-0 top-[30vh] flex justify-center px-6"
+          className="absolute inset-x-0 top-[34vh] flex justify-center px-6"
         >
           <div className="relative w-full max-w-[780px]">
+              {/* Soft amethyst aura behind the tablet — matches the sapphire
+                  aura treatment on the phone mockup in Section 2. */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                style={{
+                  width: "110%",
+                  height: "140%",
+                  background:
+                    "radial-gradient(ellipse at center, rgba(167, 139, 250, 0.25) 0%, rgba(167, 139, 250, 0.08) 45%, transparent 75%)",
+                  filter: "blur(32px)",
+                }}
+              />
               {/* Soft ground shadow */}
               <div
                 aria-hidden
                 className="absolute -bottom-6 left-[8%] right-[8%] h-10 rounded-[50%] pointer-events-none"
                 style={{
                   background:
-                    "radial-gradient(ellipse at center, rgba(0,0,0,0.5), transparent 70%)",
+                    "radial-gradient(ellipse at center, rgba(0,0,0,0.6), transparent 70%)",
                   filter: "blur(16px)",
                 }}
               />
-              {/* iPad body — thin graphite bezel */}
+              {/* iPad body — 3D metallic bezel matching the iPhone in Section 2 */}
               <div
-                className="relative w-full rounded-[26px] p-[9px]"
+                className="relative w-full rounded-[26px] p-[10px]"
                 style={{
                   background:
-                    "linear-gradient(145deg, #3A3A42 0%, #22222A 50%, #15151B 100%)",
-                  boxShadow:
-                    "inset 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.15), 0 40px 80px -20px rgba(0,0,0,0.6), 0 20px 40px -10px rgba(0,0,0,0.4)",
+                    "linear-gradient(145deg, #2a2a2e 0%, #141418 20%, #0a0a0d 50%, #141418 80%, #2a2a2e 100%)",
+                  border: "1px solid rgba(255, 255, 255, 0.22)",
+                  boxShadow: [
+                    "0 60px 120px -24px rgba(0, 0, 0, 0.95)",       // deep ground lift
+                    "0 24px 48px -12px rgba(0, 0, 0, 0.7)",          // mid shadow
+                    "0 0 60px rgba(167, 139, 250, 0.25)",            // amethyst outer aura
+                    "inset 0 2px 1px rgba(255, 255, 255, 0.25)",    // top rim highlight
+                    "inset 0 -2px 1px rgba(0, 0, 0, 0.6)",          // bottom rim shadow
+                    "inset 2px 0 1px rgba(255, 255, 255, 0.08)",    // left edge subtle highlight
+                    "inset -2px 0 1px rgba(0, 0, 0, 0.4)",          // right edge subtle shadow
+                  ].join(", "),
                 }}
               >
                 {/* Camera cutout */}
@@ -188,7 +241,7 @@ export default function MorningReport() {
                   />
 
                   {/* 4 simple KPIs */}
-                  <div className="relative px-5 pt-5 grid grid-cols-4 gap-4 text-left">
+                  <div className="relative px-5 pt-7 grid grid-cols-4 gap-4 text-left">
                     {[
                       { label: "Conversations", value: handled.toLocaleString() },
                       { label: "Resolved by AI", value: `${resolved}%` },
@@ -203,7 +256,7 @@ export default function MorningReport() {
                   </div>
 
                   {/* Charts row */}
-                  <div className="relative px-5 py-4 grid grid-cols-5 gap-3">
+                  <div className="relative px-5 py-6 grid grid-cols-5 gap-3">
                     {/* Bar chart */}
                     <div className="col-span-3 rounded-xl border border-white/15 bg-white/[0.04] backdrop-blur-xl p-3">
                       <div className="flex items-baseline justify-between mb-1">
@@ -213,7 +266,7 @@ export default function MorningReport() {
                         <div className="text-[9px] text-brand-ivory/55 tabular-nums">peak 2:15 AM</div>
                       </div>
                       <div className="text-[10px] text-brand-ivory/55 mb-2">1,284 conversations handled</div>
-                      <div className="relative h-[130px]">
+                      <div className="relative h-[154px]">
                         <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
                           {[0, 1, 2, 3].map((g) => (
                             <div key={g} className="h-px bg-white/10" />
@@ -254,7 +307,7 @@ export default function MorningReport() {
                       </div>
                       <div className="flex items-center gap-3">
                         <div className="relative shrink-0">
-                          <svg viewBox="0 0 120 120" className="h-[90px] w-[90px] -rotate-90">
+                          <svg viewBox="0 0 120 120" className="h-[120px] w-[120px] -rotate-90">
                             <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="18" />
                             <circle
                               cx="60" cy="60" r="48"
@@ -291,7 +344,7 @@ export default function MorningReport() {
                   </div>
 
                   {/* Footer strip — fills the bottom, adds context */}
-                  <div className="relative px-5 pb-5 pt-1 flex items-center justify-between text-[10px] text-brand-ivory/50">
+                  <div className="relative px-5 pb-6 pt-2 flex items-center justify-between text-[10px] text-brand-ivory/50">
                     <div className="flex items-center gap-2">
                       <span className="inline-flex items-center gap-1.5">
                         <span className="h-[6px] w-[6px] rounded-full" style={{ background: "#A78BFA", boxShadow: "0 0 8px rgba(167,139,250,0.9)" }} />

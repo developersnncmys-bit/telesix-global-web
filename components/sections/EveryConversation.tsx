@@ -214,8 +214,8 @@ function PanelTrends() {
           <motion.polyline
             points={pts.join(" ")}
             fill="none" stroke={TEAL} strokeWidth="2"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
+            initial={{ pathLength: 0 } as never}
+            animate={{ pathLength: 1 } as never}
             transition={{ duration: 1.2, ease: "easeOut" }}
           />
           <polygon points={`0,${H} ${pts.join(" ")} ${W},${H}`} fill="url(#trGrad)" />
@@ -275,7 +275,7 @@ export default function EveryConversation() {
   });
 
   return (
-    <section ref={ref} className="relative" style={{ height: "220vh", background: "#000000" }}>
+    <section ref={ref} className="relative" style={{ height: "380vh", background: "#000000" }}>
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Section-level atmospheric glows — sapphire top-left, amethyst
             bottom-right, matching Section 2 (IntelligenceAndPeople). */}
@@ -306,7 +306,7 @@ export default function EveryConversation() {
         <div className="relative h-full w-full flex flex-col items-center pt-24 px-6 lg:px-10">
           {/* Headline — centered, extra bold */}
           <h2
-            className="headline text-[36px] md:text-[52px] leading-[1.05] text-center max-w-[900px] text-brand-ivory"
+            className="headline text-[36px] md:text-[56px] leading-[1.05] text-center max-w-[1000px] text-brand-ivory"
             style={{ fontWeight: 800 }}
           >
             Every conversation

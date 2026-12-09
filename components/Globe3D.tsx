@@ -1576,7 +1576,7 @@ function Earth({ scrollRef }: { scrollRef: React.RefObject<number> }) {
     // Publish yaw so label-visibility components can compute each city's
     // world-space hemisphere without ref-plumbing.
     EARTH_STATE.yaw = globeRef.current.rotation.y;
-    const scroll = scrollRef.current;
+    const scroll = scrollRef.current ?? 0;
 
     if (scroll < PUSH_IN_START) {
       // Smooth orientation toward whatever the scheduler has set as the
@@ -1664,7 +1664,7 @@ function CameraRig({ scrollRef }: { scrollRef: React.RefObject<number> }) {
   const smoothCursor = useRef({ x: 0, y: 0 });
 
   useFrame((state) => {
-    const scroll = scrollRef.current;
+    const scroll = scrollRef.current ?? 0;
     const u = smoothstep((scroll - PUSH_IN_START) / (PUSH_IN_END - PUSH_IN_START));
     // Publish push-in progress so other components (hub pulse ring,
     // etc.) can fade based on close-up state.

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Roboto, Jost, Chivo, Teko } from "next/font/google";
+import { Jost, Chivo, Big_Shoulders_Display } from "next/font/google";
 import "./globals.css";
 import Preloader from "@/components/Preloader";
 
@@ -8,14 +8,6 @@ const jost = Jost({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-/* Roboto — display typeface for headlines (replaces Syne). */
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
-  variable: "--font-display",
   display: "swap",
 });
 
@@ -28,11 +20,13 @@ const chivo = Chivo({
   display: "swap",
 });
 
-/* Teko — scoped to the Hero headline only. Tall, condensed humanist sans
-   that reads clean at display sizes. */
-const teko = Teko({
+/* Big Shoulders Display — now the single display typeface for both the
+   Hero headline and every section headline. Exposed as BOTH `--font-hero`
+   and `--font-display` so existing CSS (.headline uses --font-display)
+   picks it up without a sweep. One font load serves both roles. */
+const bigShoulders = Big_Shoulders_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-hero",
   display: "swap",
 });
@@ -47,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${jost.variable} ${roboto.variable} ${chivo.variable} ${teko.variable}`}
+      className={`${jost.variable} ${chivo.variable} ${bigShoulders.variable}`}
     >
       <body>
         <Preloader />

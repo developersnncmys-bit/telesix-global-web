@@ -66,7 +66,14 @@ export default function IntelligenceAndPeople() {
     setVisibleMsgs(messages.filter((m) => p >= m.revealAt).length);
   });
 
-  const phoneY = useTransform(scrollYProgress, [0, 1], [30, -30]);
+  // Everything visible from scroll 0 (no fade-in). The stack starts
+  // SHIFTED DOWN (+120px from centre) so it sits in the lower portion of
+  // the viewport — this keeps the headline out of the Hero slide-over zone
+  // during the first ~15% of scroll. As user scrolls further, the stack
+  // drifts UP to -140 (headline eventually at the top of viewport). Clock
+  // timing (data-tstart/data-tend) + phase thresholds (0.38, 0.65) are
+  // untouched since they live on scroll-progress fractions.
+  const stackY = useTransform(scrollYProgress, [0, 0.95], [120, -140]);
   // Phone starts slanted and straightens as the user scrolls.
   const phoneRotate = useTransform(scrollYProgress, [0, 0.45], [6, 0]);
 
@@ -74,7 +81,13 @@ export default function IntelligenceAndPeople() {
     <section
       ref={ref}
       className="relative"
-      style={{ height: "340vh", background: "#000000" }}
+      style={{
+        height: "420vh",
+        // Espresso → near-black body gradient so the section blends with
+        // Hero above and EveryConversation below — no visible seam.
+        background:
+          "linear-gradient(180deg, #0B0706 0%, #050302 40%, #000000 100%)",
+      }}
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Section-level atmospheric glows — sapphire top-left, amethyst
@@ -103,11 +116,23 @@ export default function IntelligenceAndPeople() {
           }}
         />
 
-        {/* Centered content stack: headline → pills → body → mockup */}
-        <div className="relative h-full w-full flex flex-col items-center pt-28 px-6 lg:px-10 overflow-y-auto">
-          {/* Headline — big, centered */}
+        {/* Centered content stack. justify-center + minimal padding so the
+            full stack vertically centres in the sticky viewport — phone
+            bottom stays inside the clip region on shorter viewports too.
+            Wrapped in a motion.div that fades in only once the Hero
+            slide-over is complete, so the headline isn't cut by Hero's
+            globe during the transition. */}
+        {/* Centered content stack. Entire stack parallaxes UP (−140px) as
+            user scrolls through the section, so everything is normally
+            visible from the start and the phone moves up/into focus as the
+            narrative progresses. */}
+        <motion.div
+          style={{ y: stackY }}
+          className="relative h-full w-full flex flex-col items-center justify-center py-6 px-6 lg:px-10"
+        >
+          {/* Headline */}
           <h2
-            className="headline text-[36px] md:text-[56px] leading-[1.05] text-center max-w-[900px]"
+            className="headline text-[36px] md:text-[56px] leading-[1.05] text-center max-w-[1000px]"
             style={{ color: "#FFFFFF", fontWeight: 700 }}
           >
             Intelligence handles the routine.
@@ -119,7 +144,7 @@ export default function IntelligenceAndPeople() {
 
           {/* Segmented pill control — centered */}
           <div
-            className="mt-10 inline-flex items-center rounded-full p-1 gap-1"
+            className="mt-5 inline-flex items-center rounded-full p-1 gap-1"
             style={{
               background: "rgba(255, 255, 255, 0.06)",
               border: "1px solid rgba(255, 255, 255, 0.14)",
@@ -145,7 +170,7 @@ export default function IntelligenceAndPeople() {
           </div>
 
           {/* Body copy — centered, swaps per phase */}
-          <div className="mt-5 min-h-[60px] max-w-[640px] text-center">
+          <div className="mt-4 min-h-[56px] max-w-[640px] text-center">
             <AnimatePresence mode="wait">
               <motion.p
                 key={phase}
@@ -153,7 +178,7 @@ export default function IntelligenceAndPeople() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.3 }}
-                className="text-[14px] md:text-[15px] leading-relaxed"
+                className="text-[13px] md:text-[14px] leading-relaxed"
                 style={{ color: "rgba(255, 255, 255, 0.7)" }}
               >
                 {phases.find((pp) => pp.key === phase)?.body}
@@ -161,10 +186,14 @@ export default function IntelligenceAndPeople() {
             </AnimatePresence>
           </div>
 
-          {/* Phone mockup — centered below the text */}
+          {/* Phone mockup — tilts upright as scroll progresses */}
           <motion.div
-            style={{ y: phoneY, rotate: phoneRotate, width: 275, transformOrigin: "50% 60%" }}
-            className="relative mt-8"
+            style={{
+              rotate: phoneRotate,
+              width: 260,
+              transformOrigin: "50% 60%",
+            }}
+            className="relative mt-5"
           >
             {/* Soft sapphire aura behind the phone */}
             <div
@@ -181,10 +210,10 @@ export default function IntelligenceAndPeople() {
 
             {/* 3D metallic phone body */}
             <div
-              className="relative mx-auto rounded-[40px] overflow-hidden"
+              className="relative mx-auto rounded-[38px] overflow-hidden"
               style={{
-                width: 275,
-                height: 520,
+                width: 260,
+                height: 500,
                 background:
                   "linear-gradient(145deg, #2a2a2e 0%, #141418 20%, #0a0a0d 50%, #141418 80%, #2a2a2e 100%)",
                 border: "1px solid rgba(255, 255, 255, 0.22)",
@@ -245,15 +274,21 @@ export default function IntelligenceAndPeople() {
                   <span className="text-white/60 text-[14px] leading-none">⋯</span>
                 </div>
 
-                {/* Today separator */}
-                <div className="flex justify-center py-3">
-                  <div className="rounded-full px-3 py-1 text-[10px] text-white/55" style={{ background: "rgba(255, 255, 255, 0.06)" }}>
-                    Today
+                {/* Chat stream — flows top-down normally; once the specialist
+                    (human) joins, switch to justify-end so the specialist's
+                    message is always visible at the bottom and the earlier
+                    AI messages slide up out of view. */}
+                <div
+                  className={`flex-1 overflow-hidden px-3 pt-3 flex flex-col space-y-3 ${
+                    phase === "human" ? "justify-end" : ""
+                  }`}
+                >
+                  {/* Today separator — sits right under the chat header */}
+                  <div className="flex justify-center">
+                    <div className="rounded-full px-3 py-1 text-[10px] text-white/55" style={{ background: "rgba(255, 255, 255, 0.06)" }}>
+                      Today
+                    </div>
                   </div>
-                </div>
-
-                {/* Chat stream */}
-                <div className="flex-1 overflow-hidden px-3 space-y-3">
                   <AnimatePresence initial={false}>
                     {messages.slice(0, visibleMsgs).map((m, i) => {
                       const isUser = m.from === "user";
@@ -313,7 +348,7 @@ export default function IntelligenceAndPeople() {
               </div>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

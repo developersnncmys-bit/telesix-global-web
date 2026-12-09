@@ -25,7 +25,7 @@ export default function FAQ() {
     return <StaticFAQ open={open} setOpen={setOpen} />;
   }
 
-  const { textStrong, textAccent, textMuted, textFaint, divider, dotsLightOpacity, dotsDarkOpacity, darkBgOpacity } = theme;
+  const { textStrong, textAccent, textMuted, textFaint, divider, dotsLightOpacity, dotsDarkOpacity } = theme;
 
   return (
     <section id="dark-again" className="relative py-28 overflow-hidden">
@@ -34,15 +34,12 @@ export default function FAQ() {
           Espresso→black gradient once the shared light→dark snap resolves.
           Fully transparent in the light state, so the ivory→dark crossfade
           is unaffected. */}
-      <motion.div
-        aria-hidden
-        style={{
-          opacity: darkBgOpacity,
-          background:
-            "linear-gradient(180deg, #1C1512 0%, #0B0706 35%, #050302 70%, #000000 100%)",
-        }}
-        className="absolute inset-0 pointer-events-none"
-      />
+      {/* No dedicated dark overlay — the SharedLightDarkProvider owns
+          both the dark bgColor AND the sapphire/amethyst atmospheric
+          glows now, so FAQ just needs to be transparent and the shared
+          treatment shows through. Painting black here would hide the
+          provider's glows and make FAQ read differently from the
+          other dark sections. */}
       {/* Shared bg is behind. Dots crossfade with the theme. */}
       <motion.div style={{ opacity: dotsLightOpacity }} className="absolute inset-0">
         <WorldMapBackground className="absolute inset-0 w-full h-full" dotFill="#181B3C" dotOpacity={0.045} />

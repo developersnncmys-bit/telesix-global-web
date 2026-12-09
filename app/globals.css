@@ -4,6 +4,10 @@
 
 /* --- Telesix Global design tokens (brand doc, Edition 01, Dec 2026) --- */
 :root {
+  /* Section headlines (.headline / .emphasis) share the Hero face —
+     Big Shoulders Display. One font load, one display voice sitewide. */
+  --font-display: var(--font-hero);
+
   /* Core + neutrals */
   --brand-gold:     #C8A855; /* Royal Gold — the core */
   --brand-ink:      #181B3C; /* Midnight Ink */

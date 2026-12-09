@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 const links: { label: string; href: string }[] = [
@@ -14,6 +14,10 @@ const links: { label: string; href: string }[] = [
 export default function Nav({ theme = "dark" }: { theme?: "dark" | "auto" }) {
   const [light, setLight] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // Directional-hide: slides out of view when the user scrolls DOWN,
+  // slides back in when they scroll UP. Always visible at scroll ~0.
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const onScroll = () => {
@@ -30,6 +34,20 @@ export default function Nav({ theme = "dark" }: { theme?: "dark" | "auto" }) {
       if (hero) {
         setScrolled(hero.getBoundingClientRect().bottom <= 80);
       }
+
+      // Direction-aware hide. Ignore the first ~80px of scroll (nav
+      // stays visible at the top of the page) and ignore tiny deltas to
+      // avoid jitter from touchpad inertia.
+      const y = window.scrollY;
+      const dy = y - lastScrollY.current;
+      if (y < 80) {
+        setHidden(false);
+      } else if (dy > 6) {
+        setHidden(true);
+      } else if (dy < -6) {
+        setHidden(false);
+      }
+      lastScrollY.current = y;
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -45,7 +63,12 @@ export default function Nav({ theme = "dark" }: { theme?: "dark" | "auto" }) {
     : "bg-transparent";
 
   return (
-    <header className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${bgClass}`}>
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ease-out ${bgClass}`}
+      style={{
+        transform: hidden ? "translateY(-100%)" : "translateY(0)",
+      }}
+    >
       <div className="w-full px-6 lg:px-10 py-2 flex items-center justify-between">
         <a href="#top" className="flex items-center" aria-label="Telesix Global home">
           {/* Light-section variant swaps to logo1.png (dark wordmark for
@@ -68,7 +91,15 @@ export default function Nav({ theme = "dark" }: { theme?: "dark" | "auto" }) {
           ))}
         </nav>
 
-        <a href="#enquiry" className="btn-primary !py-3 !px-6 text-[15px]">
+        <a
+          href="#enquiry"
+          style={
+            light
+              ? { background: "var(--brand-ink)", color: "var(--brand-ivory)" }
+              : undefined
+          }
+          className="btn-primary !py-3 !px-6 text-[15px]"
+        >
           Start your enquiry
         </a>
       </div>

@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { useSimTime } from "../SimTimeContext";
 import WorldMapBackground from "../WorldMapBackground";
+import { useSharedLightDark } from "../SharedLightDarkProvider";
 
 /* The six capabilities, in brand-doc order with their jewel hex codes.
    Hex values are used directly in inline styles so Tailwind's JIT can't
@@ -65,37 +66,87 @@ export default function EverythingOneTeam() {
   const [p, setP] = useState(0);
   useMotionValueEvent(scrollYProgress, "change", (v) => setP(v));
 
+  // Carousel X translation — measure the actual overflow (row width minus
+  // container width) using ResizeObserver so the shift stops EXACTLY when
+  // the last card aligns with the container's right edge. ResizeObserver
+  // catches late layout changes (fonts loading, sticky positioning) that
+  // the initial mount-time measurement might miss.
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [maxShift, setMaxShift] = useState(400);
+  useEffect(() => {
+    if (!rowRef.current) return;
+    const row = rowRef.current;
+    const container = row.parentElement;
+    if (!container) return;
+    const update = () => {
+      const overflow = row.scrollWidth - container.clientWidth;
+      // Extra 24px of pull so the last card clears the right padding.
+      setMaxShift(Math.max(0, overflow + 24));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(row);
+    ro.observe(container);
+    window.addEventListener("resize", update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  const carouselX = useTransform(scrollYProgress, [0.45, 0.95], [0, -maxShift]);
+
   const now = useSimTime();
   const nyHour12 = ((now.getHours() + 11) % 12) + 1;
   const nyMm = now.getMinutes().toString().padStart(2, "0");
   const nyAmPm = now.getHours() >= 12 ? "PM" : "AM";
 
+  // Shared theme — the section is wrapped in SharedLightDarkProvider
+  // (page.tsx) so headline + body text crossfade from Midnight Ink
+  // (light state) to Ivory (dark state) in sync with the bg.
+  const theme = useSharedLightDark();
+
   return (
     <section
       ref={ref}
-      className="relative bg-brand-ivory"
+      className="relative"
       style={{ height: "500vh" }}
     >
       <div
-        className="w-full flex items-center overflow-hidden bg-brand-ivory"
+        className="w-full flex flex-col items-center justify-center overflow-hidden pt-20 pb-10"
         style={{ position: "sticky", top: 0, height: "100vh" }}
       >
         <WorldMapBackground className="absolute inset-0 w-full h-full" dotFill="#181B3C" dotOpacity={0.045} />
-        <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start w-full">
-          <div className="lg:col-span-5 lg:pt-16">
-            <div className="text-eyebrow mb-3">New York · {nyHour12}:{nyMm} {nyAmPm}</div>
-            <h2 className="headline text-[40px] md:text-[56px] text-brand-ink font-normal leading-[1.05]">
-              Six capabilities.<br />
-              <span className="text-brand-gold">One global partner.</span>
-            </h2>
-            <p className="mt-8 max-w-sm text-brand-ink/65 text-sm leading-[1.6]">
-              From contact centre to analytics, run as one connected partnership with one point of contact and one standard of quality.
-            </p>
-          </div>
 
-          <div
-            className="lg:col-span-7 grid grid-cols-3 gap-5 lg:pt-28"
-            style={{ perspective: "1200px" }}
+        {/* Centered header — eyebrow → headline → description */}
+        <div className="relative w-full max-w-[1100px] px-6 lg:px-10 flex flex-col items-center text-center mb-10">
+          <div className="text-eyebrow mb-4">New York · {nyHour12}:{nyMm} {nyAmPm}</div>
+          <motion.h2
+            style={{ color: theme?.textStrong, fontWeight: 800 }}
+            className="headline text-[36px] md:text-[52px] lg:text-[56px] leading-[1.05] tracking-[-0.02em] max-w-[900px]"
+          >
+            Six capabilities. One global partner.
+          </motion.h2>
+          <motion.p
+            style={{ color: theme?.textMuted }}
+            className="mt-5 max-w-[620px] text-[14px] md:text-[15px] leading-[1.7] font-light"
+          >
+            From contact centre to analytics, run as one connected partnership with one point of contact and one standard of quality.
+          </motion.p>
+        </div>
+
+        {/* Single-row carousel of 6 cards — SCROLL-DRIVEN translation.
+            As user scrolls the pinned section, the whole card strip
+            shifts left (carouselX), so the first cards slide off the
+            left edge and the later cards come into view. No manual
+            overflow scroll — the page scroll controls everything. */}
+        <div
+          className="relative w-full overflow-hidden"
+          style={{ perspective: "1200px" }}
+        >
+          <motion.div
+            ref={rowRef}
+            className="flex gap-5 px-6 lg:px-10 pb-4"
+            style={{ width: "max-content", x: carouselX }}
           >
             {capabilities.map((c, i) => {
               const Icon = c.icon;
@@ -111,26 +162,45 @@ export default function EverythingOneTeam() {
                     transformOrigin: "right center",
                     transformStyle: "preserve-3d",
                     backfaceVisibility: "hidden",
+                    background: "rgba(14, 10, 18, 0.35)",
+                    border: `1px solid rgba(255, 255, 255, 0.2)`,
+                    backdropFilter: "blur(14px)",
+                    WebkitBackdropFilter: "blur(14px)",
+                    width: 260,
+                    flexShrink: 0,
+                    scrollSnapAlign: "start",
                   }}
-                  className="relative rounded-2xl bg-white border border-brand-ink/5 p-7 min-h-[230px] flex flex-col shadow-[0_10px_30px_-20px_rgba(24,27,60,0.3)]"
+                  className="group relative rounded-2xl p-6 min-h-[260px] flex flex-col overflow-hidden transition-all duration-500 hover:border-white/30"
                 >
-                  <div className="flex items-start justify-between">
-                    <div
-                      className="h-10 w-10 rounded-xl text-white flex items-center justify-center"
-                      style={{ backgroundColor: c.hex, boxShadow: `0 6px 16px -6px ${c.shadow}` }}
-                    >
-                      <Icon />
-                    </div>
-                    <div className="text-[10px] tracking-[0.18em] text-brand-ink/40 font-label">{c.num}</div>
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -bottom-16 -right-16 h-40 w-40 rounded-full opacity-35 blur-3xl"
+                    style={{ background: c.hex }}
+                  />
+                  <div
+                    className="relative h-12 w-12 rounded-xl text-white flex items-center justify-center"
+                    style={{
+                      background: `linear-gradient(135deg, ${c.hex} 0%, ${c.hex}AA 100%)`,
+                      boxShadow: `0 10px 24px -8px ${c.shadow}, inset 0 1px 0 rgba(255,255,255,0.2)`,
+                    }}
+                  >
+                    <Icon />
                   </div>
-                  <div className="mt-auto pt-10">
-                    <h3 className="text-brand-ink font-semibold text-[15px] leading-tight">{c.title}</h3>
-                    <p className="mt-2 text-brand-ink/60 text-[12px] leading-[1.6]">{c.body}</p>
+                  <div className="relative mt-auto pt-6">
+                    <h3 className="text-brand-ivory font-semibold text-[16px] leading-tight">{c.title}</h3>
+                    <p className="mt-2 text-brand-ivory/65 text-[12.5px] leading-[1.6]">{c.body}</p>
                   </div>
+                  <span
+                    aria-hidden
+                    className="absolute left-0 right-0 bottom-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    style={{
+                      background: `linear-gradient(90deg, ${c.hex}00 0%, ${c.hex} 50%, ${c.hex}00 100%)`,
+                    }}
+                  />
                 </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

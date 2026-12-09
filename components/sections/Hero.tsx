@@ -120,8 +120,8 @@ export default function Hero() {
                 across four lines so each word reads as its own beat and the
                 block fills the viewport vertically. */}
             <h1
-              style={{ fontFamily: "var(--font-hero), system-ui, sans-serif" }}
-              className="uppercase text-[30px] md:text-[44px] lg:text-[60px] leading-[1.1] tracking-[-0.02em] text-brand-ivory"
+              style={{ fontFamily: "var(--font-hero), system-ui, sans-serif", fontWeight: 700}}
+              className="uppercase text-[44px] md:text-[68px] lg:text-[96px] leading-[0.85] tracking-[-0.01em] text-brand-ivory"
             >
               {["Six", "Capabilities.", "One Global Partner."].map((line, lineIdx) => {
                 const words = line.split(" ");
@@ -148,6 +148,18 @@ export default function Hero() {
                               ease: [0.22, 1, 0.36, 1],
                             }}
                             className="inline-block"
+                            style={
+                              lineIdx === 2 && wordIdx >= 1
+                                ? {
+                                    backgroundImage:
+                                      "linear-gradient(90deg, #3D50D0, #6541BB, #9C2A4C, #C8A855, #488865, #437A8F)",
+                                    WebkitBackgroundClip: "text",
+                                    backgroundClip: "text",
+                                    color: "transparent",
+                                    WebkitTextFillColor: "transparent",
+                                  }
+                                : undefined
+                            }
                           >
                             {word}
                             {wordIdx < words.length - 1 ? " " : ""}

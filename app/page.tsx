@@ -50,14 +50,17 @@ export default function Page() {
         </div>
         <div data-tstart="27:00" data-tend="30:09"><EveryConversation /></div>
         <div data-tstart="30:09" data-tend="33:15"><MorningReport /></div>
-        <div id="capabilities" data-tstart="33:15" data-tend="34:20"><EverythingOneTeam /></div>
-        <div id="why" data-tstart="34:20" data-tend="37:00"><WhyBrands /></div>
-        <div data-tstart="37:00" data-tend="38:30"><Testimonials /></div>
-        <div id="industries" data-tstart="38:30" data-tend="40:00"><Industries /></div>
-        {/* Insights + FAQ share a single synchronized background: light while
-            Insights is being read, both snap to dark the instant Insights' top
-            crosses the viewport top. */}
+        {/* Light → dark snap fires at EverythingOneTeam's (Six
+            Capabilities) top, so the whole lower half of the page —
+            EverythingOneTeam, WhyBrands, Testimonials, Industries,
+            Insights, FAQ — shares one synchronized light→dark crossfade
+            triggered when "Six Capabilities" comes into view. The
+            provider's bgColor paints behind all of them. */}
         <SharedLightDarkProvider>
+          <div id="capabilities" data-tstart="33:15" data-tend="34:20"><EverythingOneTeam /></div>
+          <div id="why" data-tstart="34:20" data-tend="37:00"><WhyBrands /></div>
+          <div data-tstart="37:00" data-tend="38:30"><Testimonials /></div>
+          <div id="industries" data-tstart="38:30" data-tend="40:00"><Industries /></div>
           <div id="insights" data-tstart="40:00" data-tend="41:30"><Insights /></div>
           <div data-tstart="41:30" data-tend="43:00"><FAQ /></div>
         </SharedLightDarkProvider>

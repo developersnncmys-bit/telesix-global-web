@@ -66,33 +66,41 @@ export default function FinalCTA() {
             />
           ))}
         </div>
-        {/* Content aligned with the document grid (matches Footer:
-            w-full px-6 lg:px-10) so the CTA text, chips and button line
-            up with the "Services / Company / Contact" columns below
-            instead of floating centred in the viewport. */}
-        <div className="relative h-full w-full px-6 lg:px-10 pt-[18vh]">
-          {/* The ClockWidget flies in from the top-right and docks at this slot. */}
-          <div id="enquiry-clock-slot" className="absolute right-6 lg:right-10 top-[10vh] h-[260px] w-[220px]" />
+        {/* Centered stack: clock docks at the top, headline + chips +
+            button stack directly beneath it. ClockWidget drives its own
+            position via scroll; the slot below just reserves space so
+            the text doesn't jump into where the clock lands. */}
+        <div className="relative h-full flex flex-col items-center mx-auto max-w-[1280px] px-6 text-center pt-[8vh]">
+          {/* Space reserved for the docked ClockWidget (flies in from top-right). */}
+          <div id="enquiry-clock-slot" className="relative h-[260px] w-[220px] mb-10" />
 
           <motion.div
             style={{ opacity: contentOpacity, y: contentY }}
-            className="relative max-w-[720px]"
+            className="relative mt-10"
           >
-            <h2 className="headline text-[34px] md:text-[48px] text-white">
-              Ready for support<br />
-              <span className="text-brand-sky/80 font-light">that never sleeps?</span>
+            {/* Headline — brand slogan from the brand doc (p.3). Bold
+                Anton display face on a single line, white with Amethyst
+                accent on "AI scale." Top margin keeps it clear of the
+                clock's BENGALURU / city caption lines. */}
+            <h2
+              style={{ fontFamily: "var(--font-hero), system-ui, sans-serif" }}
+              className="uppercase text-[40px] md:text-[60px] lg:text-[80px] font-extrabold leading-[1.05] tracking-[-0.02em] text-white whitespace-nowrap"
+            >
+              Human expertise.{" "}
+              <span
+                style={{
+                  backgroundImage:
+                    "linear-gradient(90deg, #3D50D0 0%, #6541BB 18%, #9C2A4C 38%, #C8A855 58%, #488865 78%, #437A8F 100%)",
+                  WebkitBackgroundClip: "text",
+                  backgroundClip: "text",
+                  color: "transparent",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                AI scale.
+              </span>
             </h2>
-            <p className="mt-5 max-w-md text-white/55 text-[13px] leading-relaxed">
-              Tell us four things. We will come back with a clear plan and a transparent quote.
-            </p>
-            <div className="mt-6 flex items-center flex-wrap gap-2">
-              {["Industry", "Team size", "Geography", "Timeline"].map((n) => (
-                <span key={n} className="chip">
-                  {n}
-                </span>
-              ))}
-            </div>
-            <div className="mt-8">
+            <div className="mt-10">
               <a className="btn-primary">Start your enquiry</a>
             </div>
           </motion.div>

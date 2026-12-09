@@ -31,9 +31,9 @@ const CORE_D      = 1.05 * U;             // 33.6
 const NODE_RADIUS = 1.9  * U;             // 60.8 — centre-to-centre distance
 const ICON_SIZE   = 5.55 * U;             // 177.6
 
-const DURATION_S      = 1.8;
-const MIN_VISIBLE_MS  = 2800;
-const FADE_MS         = 650;
+const DURATION_S      = 1.1;
+const MIN_VISIBLE_MS  = 1000;
+const FADE_MS         = 350;
 
 // Six nodes, upright-first, clockwise. Order matches brand p.12 numbering.
 const NODES = [
@@ -88,7 +88,7 @@ export default function Preloader() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden"
       style={{
         background: "#000000",
         opacity: fading ? 0 : 1,
@@ -97,7 +97,30 @@ export default function Preloader() {
       }}
       aria-hidden
     >
-      <div className="flex flex-col items-center" style={{ gap: 40 }}>
+      {/* Sapphire + amethyst atmospheric glows — same treatment as the
+          IntelligenceAndPeople / MorningReport sections. */}
+      <div
+        className="pointer-events-none absolute -top-60 -left-60 rounded-full"
+        style={{
+          width: 900,
+          height: 900,
+          background:
+            "radial-gradient(circle, rgba(61, 80, 208, 0.28) 0%, rgba(61, 80, 208, 0.08) 40%, transparent 70%)",
+          filter: "blur(40px)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute -bottom-72 -right-60 rounded-full"
+        style={{
+          width: 900,
+          height: 900,
+          background:
+            "radial-gradient(circle, rgba(101, 65, 187, 0.22) 0%, rgba(101, 65, 187, 0.06) 40%, transparent 70%)",
+          filter: "blur(40px)",
+        }}
+      />
+
+      <div className="relative flex flex-col items-center" style={{ gap: 40 }}>
         {/* Brand mark — six jewel nodes + Royal Gold core, exact construction. */}
         <div
           className="relative"

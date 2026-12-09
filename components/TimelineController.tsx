@@ -64,17 +64,35 @@ export default function TimelineController() {
         return;
       }
 
-      for (let i = 0; i < ranges.length; i++) {
+      // Prefer ranges whose EFFECTIVE top sits after the previous
+      // range's bottom — handles sections that visually overlap via
+      // negative margin (e.g. IntelligenceAndPeople sliding over Hero).
+      // Without this correction, the overlap zone was being counted
+      // as "already 23% into IntelligenceAndPeople" the moment scroll
+      // left Hero's bottom, which skipped the 11 PM hour entirely.
+      // Iterate in REVERSE so if scroll is inside the overlap of two
+      // sections, we pick the LATER one only once we've crossed into
+      // its effective range (i.e. past the previous section's bottom).
+      for (let i = ranges.length - 1; i >= 0; i--) {
         const r = ranges[i];
-        if (scrollY >= r.top && scrollY < r.bottom) {
-          const totalSpan = r.bottom - r.top;
+        const prev = i > 0 ? ranges[i - 1] : null;
+        const effectiveTop = prev ? Math.max(r.top, prev.bottom) : r.top;
+        if (scrollY >= effectiveTop && scrollY < r.bottom) {
+          const totalSpan = r.bottom - effectiveTop;
           const tspan = totalSpan * r.thold;
-          const progress = tspan > 0 ? Math.min(1, (scrollY - r.top) / tspan) : 1;
+          const progress =
+            tspan > 0 ? Math.min(1, (scrollY - effectiveTop) / tspan) : 1;
           setGlobal(minutesToDate(r.tstart + (r.tend - r.tstart) * progress));
           return;
         }
-        if (i > 0 && scrollY >= ranges[i - 1].bottom && scrollY < r.top) {
-          const prev = ranges[i - 1];
+      }
+
+      // Gap handling — if scroll is BETWEEN two non-overlapping sections,
+      // interpolate across the gap so the clock doesn't freeze.
+      for (let i = 1; i < ranges.length; i++) {
+        const prev = ranges[i - 1];
+        const r = ranges[i];
+        if (scrollY >= prev.bottom && scrollY < r.top) {
           const span = r.top - prev.bottom;
           const progress = span > 0 ? (scrollY - prev.bottom) / span : 0;
           setGlobal(
