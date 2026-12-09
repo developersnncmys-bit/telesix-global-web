@@ -25,60 +25,109 @@ export default function FAQ() {
     return <StaticFAQ open={open} setOpen={setOpen} />;
   }
 
-  const { textStrong, textAccent, textMuted, textFaint, divider, dotsLightOpacity, dotsDarkOpacity } = theme;
+  const { textStrong, textAccent, textMuted, textFaint, divider, dotsLightOpacity, dotsDarkOpacity, darkBgOpacity } = theme;
 
   return (
     <section id="dark-again" className="relative py-28 overflow-hidden">
+      {/* Dark-state gradient — sits ABOVE the provider's flat Espresso fill
+          and BELOW the dot overlays, so the section matches the body's
+          Espresso→black gradient once the shared light→dark snap resolves.
+          Fully transparent in the light state, so the ivory→dark crossfade
+          is unaffected. */}
+      <motion.div
+        aria-hidden
+        style={{
+          opacity: darkBgOpacity,
+          background:
+            "linear-gradient(180deg, #1C1512 0%, #0B0706 35%, #050302 70%, #000000 100%)",
+        }}
+        className="absolute inset-0 pointer-events-none"
+      />
       {/* Shared bg is behind. Dots crossfade with the theme. */}
       <motion.div style={{ opacity: dotsLightOpacity }} className="absolute inset-0">
-        <WorldMapBackground className="absolute inset-0 w-full h-full" dotFill="#0a1a40" dotOpacity={0.045} />
+        <WorldMapBackground className="absolute inset-0 w-full h-full" dotFill="#181B3C" dotOpacity={0.045} />
       </motion.div>
       <motion.div style={{ opacity: dotsDarkOpacity }} className="absolute inset-0">
         <WorldMapBackground className="absolute inset-0 w-full h-full" />
       </motion.div>
 
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div className="lg:col-span-5 lg:sticky lg:top-28">
-          <motion.h2 style={{ color: textStrong }} className="headline text-[40px] md:text-[56px] leading-[1.05]">
-            Questions,
-            <br />
-            <motion.span style={{ color: textAccent }} className="font-light">
-              answered.
-            </motion.span>
+        {/* Left column — F.A.Q lockup + one-line intro, sticky so it stays
+            anchored while the long list scrolls. */}
+        <div className="lg:col-span-3 lg:sticky lg:top-28">
+          <motion.h2
+            style={{ color: textStrong, fontFamily: "var(--font-hero), system-ui, sans-serif" }}
+            className="text-[72px] md:text-[96px] leading-[0.95] tracking-[-0.03em] font-bold"
+          >
+            F.A.Q
           </motion.h2>
-          <motion.p style={{ color: textMuted }} className="mt-6 max-w-sm text-sm leading-relaxed">
+          <motion.p style={{ color: textMuted }} className="mt-6 max-w-[220px] text-sm leading-relaxed">
             Straightforward answers, so you can move forward with confidence.
           </motion.p>
         </div>
 
+        {/* Middle column — the list itself. Number · question · dot. The
+            dot is the open/closed affordance (solid when open, faint when
+            closed) rather than the old ± glyph. */}
         <motion.div
           style={{ borderColor: divider }}
-          className="lg:col-span-7 divide-y border-y"
+          className="lg:col-span-6 divide-y border-y"
         >
-          {faqs.map((f, i) => (
-            <motion.div key={i} style={{ borderColor: divider }}>
-              <button
-                onClick={() => setOpen(open === i ? null : i)}
-                className="w-full flex items-center gap-6 py-5 text-left"
-              >
-                <motion.span style={{ color: textFaint }} className="text-[11px] tracking-[0.2em] w-6">
-                  0{i + 1}
-                </motion.span>
-                <motion.span style={{ color: textStrong }} className="flex-1 text-[16px]">
-                  {f.q}
-                </motion.span>
-                <motion.span style={{ color: textMuted }} className="text-xl">
-                  {open === i ? "−" : "+"}
-                </motion.span>
-              </button>
-              {open === i && (
-                <motion.div style={{ color: textMuted }} className="pb-6 pl-12 pr-8 text-[13px] leading-relaxed">
-                  {f.a}
-                </motion.div>
-              )}
-            </motion.div>
-          ))}
+          {faqs.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <motion.div key={i} style={{ borderColor: divider }}>
+                <button
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  className="w-full flex items-center gap-6 py-5 text-left"
+                >
+                  <motion.span style={{ color: textFaint }} className="text-[11px] tracking-[0.2em] w-8">
+                    {String(i + 1).padStart(2, "0")}
+                  </motion.span>
+                  <motion.span
+                    style={{ color: textStrong }}
+                    className={`flex-1 text-[16px] ${isOpen ? "font-semibold" : "font-normal"}`}
+                  >
+                    {f.q}
+                  </motion.span>
+                  {/* Status dot — filled & slightly larger when open, hollow
+                      hairline otherwise. Pure visual; keeps row height stable. */}
+                  <motion.span
+                    aria-hidden
+                    style={{
+                      backgroundColor: isOpen ? textStrong : "transparent",
+                      borderColor: textFaint,
+                    }}
+                    className={`inline-block rounded-full border ${isOpen ? "w-2.5 h-2.5" : "w-1.5 h-1.5"}`}
+                  />
+                </button>
+                {isOpen && (
+                  <motion.div style={{ color: textMuted }} className="pb-6 pl-14 pr-8 text-[13px] leading-relaxed">
+                    {f.a}
+                  </motion.div>
+                )}
+              </motion.div>
+            );
+          })}
         </motion.div>
+
+        {/* Right column — contact fallback, lightly weighted so it reads as
+            a caption, not a second CTA. */}
+        <div className="lg:col-span-3 lg:sticky lg:top-28">
+          <motion.p
+            style={{ color: textStrong }}
+            className="text-[15px] leading-[1.45] max-w-[220px]"
+          >
+            Still have questions? Our team is here to help.
+          </motion.p>
+          <motion.a
+            href="mailto:hello@telesixglobal.com"
+            style={{ color: textAccent }}
+            className="mt-8 inline-flex items-center text-[11px] tracking-[0.3em] uppercase font-semibold"
+          >
+            Email us
+          </motion.a>
+        </div>
       </div>
     </section>
   );
@@ -87,35 +136,57 @@ export default function FAQ() {
 /* Dark-only fallback if rendered outside the shared provider. */
 function StaticFAQ({ open, setOpen }: { open: number | null; setOpen: (n: number | null) => void }) {
   return (
-    <section id="dark-again" className="relative bg-navy-950 py-28 overflow-hidden">
+    <section id="dark-again" className="relative py-28 overflow-hidden">
       <WorldMapBackground className="absolute inset-0 w-full h-full" />
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div className="lg:col-span-5 lg:sticky lg:top-28">
-          <h2 className="headline text-[40px] md:text-[56px] text-white leading-[1.05]">
-            Questions,
-            <br />
-            <span className="text-brand-sky/80 font-light">answered.</span>
+        <div className="lg:col-span-3 lg:sticky lg:top-28">
+          <h2
+            style={{ fontFamily: "var(--font-hero), system-ui, sans-serif" }}
+            className="text-[72px] md:text-[96px] leading-[0.95] tracking-[-0.03em] font-bold text-white"
+          >
+            F.A.Q
           </h2>
-          <p className="mt-6 max-w-sm text-white/55 text-sm leading-relaxed">
+          <p className="mt-6 max-w-[220px] text-white/55 text-sm leading-relaxed">
             Straightforward answers, so you can move forward with confidence.
           </p>
         </div>
-        <div className="lg:col-span-7 divide-y divide-white/10 border-y border-white/10">
-          {faqs.map((f, i) => (
-            <div key={i}>
-              <button
-                onClick={() => setOpen(open === i ? null : i)}
-                className="w-full flex items-center gap-6 py-5 text-left"
-              >
-                <span className="text-[11px] tracking-[0.2em] text-white/40 w-6">0{i + 1}</span>
-                <span className="flex-1 text-white text-[16px]">{f.q}</span>
-                <span className="text-white/60 text-xl">{open === i ? "−" : "+"}</span>
-              </button>
-              {open === i && (
-                <div className="pb-6 pl-12 pr-8 text-white/60 text-[13px] leading-relaxed">{f.a}</div>
-              )}
-            </div>
-          ))}
+        <div className="lg:col-span-6 divide-y divide-white/10 border-y border-white/10">
+          {faqs.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={i}>
+                <button
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  className="w-full flex items-center gap-6 py-5 text-left"
+                >
+                  <span className="text-[11px] tracking-[0.2em] text-white/40 w-8">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className={`flex-1 text-white text-[16px] ${isOpen ? "font-semibold" : "font-normal"}`}>
+                    {f.q}
+                  </span>
+                  <span
+                    aria-hidden
+                    className={`inline-block rounded-full border border-white/40 ${isOpen ? "w-2.5 h-2.5 bg-white" : "w-1.5 h-1.5"}`}
+                  />
+                </button>
+                {isOpen && (
+                  <div className="pb-6 pl-14 pr-8 text-white/60 text-[13px] leading-relaxed">{f.a}</div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <div className="lg:col-span-3 lg:sticky lg:top-28">
+          <p className="text-[15px] leading-[1.45] text-white max-w-[220px]">
+            Still have questions? Our team is here to help.
+          </p>
+          <a
+            href="mailto:hello@telesixglobal.com"
+            className="mt-8 inline-flex items-center text-[11px] tracking-[0.3em] uppercase font-semibold text-brand-gold"
+          >
+            Email us
+          </a>
         </div>
       </div>
     </section>

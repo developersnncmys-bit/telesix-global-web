@@ -41,7 +41,7 @@ const rotYaw = (v: V3, a: number): V3 => {
 
 /** Tilt the globe around the X axis by an arbitrary angle (radians).
  *  During the hero zoom we animate this from the default axial tilt
- *  (-23.4°) to +Gurugram's latitude (+28.46°) so Gurugram ends on the
+ *  (-23.4°) to +Bengaluru's latitude (+28.46°) so Bengaluru ends on the
  *  equator-facing line and sits at the globe's visual vertical center. */
 const rotPitch = (v: V3, pitch: number): V3 => {
   const c = Math.cos(pitch), s = Math.sin(pitch);
@@ -66,7 +66,7 @@ const CITIES = [
   { name: "tokyo",       lat: 35.68,  lon: 139.69, label: "Incoming call · Tokyo" },
   { name: "sydney",      lat: -33.87, lon: 151.21, label: "Email · Sydney" },
 ];
-const GURU = { lat: 28.46, lon: 77.03 }; // Gurugram, Haryana
+const GURU = { lat: 12.97, lon: 77.59 }; // Bengaluru, Karnataka — primary India hub
 
 /* ============================================================
    Component
@@ -97,11 +97,11 @@ export default function DottedGlobe({
 
 
   /* --- Globe orientation: yaw + pitch both animate during the expansion.
-   *  - yaw rotates from -0.35 to -1.344 rad (-77°) so Gurugram's longitude
+   *  - yaw rotates from -0.35 to -1.344 rad (-77°) so Bengaluru's longitude
    *    (77°E) comes around to face the viewer.
    *  - pitch rotates from -0.408 rad (axial tilt) to +0.497 rad (= +28.46°,
-   *    Gurugram's latitude) so Gurugram's latitude ends on the viewer-
-   *    facing equator. Combined, Gurugram lands at the globe's visual
+   *    Bengaluru's latitude) so Bengaluru's latitude ends on the viewer-
+   *    facing equator. Combined, Bengaluru lands at the globe's visual
    *    vertical+horizontal center. */
   const [yaw, setYaw] = useState(0);
   const [pitch, setPitch] = useState(-0.1);
@@ -174,19 +174,19 @@ export default function DottedGlobe({
   const globeScale = useTransform(scrollYProgress, [0, 0.43, 0.7, 0.95, 1.0], [1.15, 1.15, 2.2, 3.2, 4.5]);
   // Yaw: continent dots stay STATIC in the unexpanded state (no real
   // rotation). Scroll into the expansion phase (0.43 → 0.9) then animates
-  // yaw from -0.35 to the final docked position (-1.344). The illusion of
-  // rotation in the unexpanded state is handled below by a slowly
-  // revolving highlight on the sphere body — the dots themselves don't
-  // move until the user scrolls into the expansion.
+  // yaw from -0.35 to the final docked position (-1.356 — atan2(-x, z) of
+  // Bengaluru's unit vector on the sphere, so its 77.59°E longitude lands
+  // on the camera-facing +Z axis). The illusion of rotation in the
+  // unexpanded state is handled below by a slowly revolving highlight.
   const yawMotion = useTransform(
     scrollYProgress,
     [0, 0.43, 0.9],
-    [0, 0, -1.344],
+    [0, 0, -1.356],
   );
   useMotionValueEvent(yawMotion, "change", (v) => setYaw(v));
 
 
-  // Pitch rotation: tips the globe so Gurugram's 28°N latitude ends on the
+  // Pitch rotation: tips the globe so Bengaluru's 28°N latitude ends on the
   // equator-facing line (= globe's vertical center on screen).
   const pitchMotion = useTransform(scrollYProgress, [0.43, 0.9], [-0.1, (GURU.lat * Math.PI) / 180]);
   useMotionValueEvent(pitchMotion, "change", (v) => setPitch(v));
@@ -195,7 +195,7 @@ export default function DottedGlobe({
   // viewport center and spreads the continent dots across the full frame.
   const globeShiftX = useTransform(scrollYProgress, [0.7, 0.9], ["0vw", "-16vw"]);
   // Sphere body + atmospheric halo stay visible THROUGHOUT the expansion
-  // + rotation + translation. They only dissolve AFTER Gurugram has
+  // + rotation + translation. They only dissolve AFTER Bengaluru has
   // arrived at viewport center — revealing the continent-dot backdrop
   // + the Telesix dot at center. Matches the reference frames 7-8.
   const sphereOpacity = useTransform(scrollYProgress, [0.88, 0.98], [1, 0]);
@@ -206,10 +206,10 @@ export default function DottedGlobe({
   // Floating city pills vanish AS SOON AS the expansion starts.
   const cityUIOpacity = useTransform(scrollYProgress, [0.43, 0.5], [1, 0]);
   // TELESIX pill vanishes AS SOON AS the expansion starts — only the
-  // cyan dot remains attached to Gurugram through the zoom.
+  // cyan dot remains attached to Bengaluru through the zoom.
   const telesixPillOpacity = useTransform(scrollYProgress, [0.43, 0.5], [1, 0]);
   // Telesix dot stays visible throughout — pitch + yaw rotations bring
-  // Gurugram to the globe's visual center so the dot ends there naturally.
+  // Bengaluru to the globe's visual center so the dot ends there naturally.
   const telesixDotOpacity = useTransform(scrollYProgress, [0, 1], [1, 1]);
   // Once the globe starts zooming, freeze the dot's pulse / ping animations
   // so it reads as a single steady blue dot during expansion.
@@ -220,11 +220,11 @@ export default function DottedGlobe({
   });
   // Latitude arcs + traveling comets vanish AS SOON AS the expansion starts.
   const arcsOpacity = useTransform(scrollYProgress, [0.43, 0.5], [1, 0]);
-  // Pitch + yaw bias applied to land dots + the Gurugram marker, seating
+  // Pitch + yaw bias applied to land dots + the Bengaluru marker, seating
   // continents lower-left in the unexpanded state. Held flat through the
   // pre-expansion range (0 → 0.43) so the expansion STARTS from the biased
   // state (no snap-back), then smoothly fades to 0 across the expansion
-  // (0.43 → 0.95). This way Gurugram still lands at the viewport center
+  // (0.43 → 0.95). This way Bengaluru still lands at the viewport center
   // at the end instead of dragging the Telesix dot way off-screen.
   const [landPitchBias, setLandPitchBias] = useState(0.3);
   const [landYawBias, setLandYawBias] = useState(-0.15);
@@ -307,7 +307,7 @@ export default function DottedGlobe({
 
   /* Latitude band arcs — concentrated near the TOP of the sphere where the
      reference frames show the fire-dot comet trails. Each arc sweeps from
-     the left limb of its latitude circle to Gurugram's longitude, then the
+     the left limb of its latitude circle to Bengaluru's longitude, then the
      comet bends down onto the Telesix dot in its final few %. */
   const latBands = [70, 60, 50, 42, 34, 26, 18];
 
@@ -338,24 +338,30 @@ export default function DottedGlobe({
         style={{ opacity: haloOpacity }}
         className="pointer-events-none absolute inset-0"
       >
-        <div className="absolute inset-[-45%] rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(70,160,255,0.6)_0%,rgba(40,110,230,0.28)_28%,rgba(20,60,160,0.1)_55%,rgba(10,26,64,0)_72%)] blur-3xl" />
-        <div className="absolute inset-[-18%] rounded-full bg-[radial-gradient(circle_at_42%_38%,rgba(140,210,255,0.38)_0%,rgba(60,140,255,0.14)_35%,rgba(10,26,64,0)_60%)] blur-2xl" />
+        {/* Atmospheric halo recoloured to brand tones: Royal Gold core
+            fading through warm Umber. No blue anywhere. */}
+        <div className="absolute inset-[-45%] rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(200,168,85,0.45)_0%,rgba(156,120,60,0.22)_28%,rgba(64,44,30,0.1)_55%,rgba(28,21,18,0)_72%)] blur-3xl" />
+        <div className="absolute inset-[-18%] rounded-full bg-[radial-gradient(circle_at_42%_38%,rgba(216,201,178,0.3)_0%,rgba(200,168,85,0.12)_35%,rgba(28,21,18,0)_60%)] blur-2xl" />
       </motion.div>
 
       <svg viewBox="0 0 460 460" className="relative h-full w-full">
         <defs>
           {/* Sphere body: realistic spherical shading, light from upper-left */}
+          {/* Sphere body — warm dark brown tones (Umber → Espresso → deep)
+              instead of navy. Highlight at upper-left is a muted Royal Gold
+              tint so the sphere reads as lit by the brand's gold core. */}
           <radialGradient id="sphereBody" cx="38%" cy="32%" r="78%">
-            <stop offset="0%"  stopColor="#1a2e5a" />
-            <stop offset="25%" stopColor="#0f1f44" />
-            <stop offset="65%" stopColor="#060f2a" />
-            <stop offset="100%" stopColor="#02081a" />
+            <stop offset="0%"  stopColor="#3a2c21" />
+            <stop offset="25%" stopColor="#2A201C" />
+            <stop offset="65%" stopColor="#1C1512" />
+            <stop offset="100%" stopColor="#120C08" />
           </radialGradient>
           {/* Thin cyan rim light at the limb for atmosphere */}
+          {/* Rim light — Royal Gold atmospheric edge instead of cyan. */}
           <radialGradient id="rimLight" cx="50%" cy="50%" r="50%">
-            <stop offset="93%" stopColor="rgba(110,200,255,0)" />
-            <stop offset="98%" stopColor="rgba(140,210,255,0.28)" />
-            <stop offset="100%" stopColor="rgba(110,200,255,0)" />
+            <stop offset="93%" stopColor="rgba(200,168,85,0)" />
+            <stop offset="98%" stopColor="rgba(216,201,178,0.3)" />
+            <stop offset="100%" stopColor="rgba(200,168,85,0)" />
           </radialGradient>
           <filter id="dotGlow" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="1.6" result="b" />
@@ -381,9 +387,9 @@ export default function DottedGlobe({
           cy={CY}
           r={R}
           fill="none"
-          stroke="#6ed3ff"
+          stroke="#C8A855"
           strokeWidth={0.6}
-          strokeOpacity={0.53}
+          strokeOpacity={0.5}
           style={{ opacity: sphereOpacity }}
         />
 
@@ -407,7 +413,7 @@ export default function DottedGlobe({
               y={py - rad}
               width={rad * 2}
               height={rad * 2}
-              fill="#aed7ff"
+              fill="#F4ECDC"
               opacity={op}
             />
           );
@@ -432,10 +438,10 @@ export default function DottedGlobe({
             const dy = my - CY;
             const dist = Math.sqrt(dx * dx + dy * dy) || 1;
             // Bulge scales with chord length so long arcs (NY/Toronto →
-            // Gurugram) form a clear rainbow archway, short arcs stay
+            // Bengaluru) form a clear rainbow archway, short arcs stay
             // subtle. Back-of-globe cities (Singapore, Tokyo, Sydney) get
             // a MUCH larger bulge so the arc visibly wraps around the
-            // globe's limb instead of cutting a straight line to Gurugram.
+            // globe's limb instead of cutting a straight line to Bengaluru.
             const chordLen = Math.sqrt((ex - sx) * (ex - sx) + (ey - sy) * (ey - sy));
             const basePush = Math.max(40, chordLen * 0.35);
             // Back-of-globe cities still bulge slightly more so the arc
@@ -478,7 +484,7 @@ export default function DottedGlobe({
                 />
               );
             }
-            // Fade head dot out as it approaches Gurugram, so it doesn't
+            // Fade head dot out as it approaches Bengaluru, so it doesn't
             // compete with the Telesix dot sitting at the arc's endpoint.
             const headOpacity = Math.min(1, (1 - t) * 4);
             return (
@@ -501,13 +507,13 @@ export default function DottedGlobe({
             below is now the single blue dot — plain, no glow. */}
       </svg>
 
-      {/* TELESIX · GURUGRAM marker — a separate pulsing cyan dot sits
-          anchored at Gurugram, and the pill floats just to its right. The
-          whole marker hides when Gurugram rotates to the back of the globe
+      {/* TELESIX · BENGALURU marker — a separate pulsing cyan dot sits
+          anchored at Bengaluru, and the pill floats just to its right. The
+          whole marker hides when Bengaluru rotates to the back of the globe
           and fades as the globe dissolves. */}
       {guru.visible && (
         <>
-          {/* Cyan dot planted on Gurugram. Pulses + rings while the globe
+          {/* Cyan dot planted on Bengaluru. Pulses + rings while the globe
               is idle, but freezes into a steady blue dot once the zoom
               begins — so during expansion the user sees ONE calm dot that
               the globe zooms into. */}
@@ -522,15 +528,15 @@ export default function DottedGlobe({
             <span className="relative inline-flex h-2 w-2 items-center justify-center">
               {!zooming && (
                 <>
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-brand-blue opacity-70 animate-ping-dot" />
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-brand-gold opacity-70 animate-ping-dot" />
                   <span
-                    className="absolute inline-flex h-full w-full rounded-full bg-brand-blue opacity-70 animate-ping-dot"
+                    className="absolute inline-flex h-full w-full rounded-full bg-brand-gold opacity-70 animate-ping-dot"
                     style={{ animationDelay: "0.9s" }}
                   />
                 </>
               )}
               <span
-                className={`relative inline-flex h-2 w-2 rounded-full bg-brand-blue shadow-[0_0_6px_rgba(30,119,255,0.75)] ${
+                className={`relative inline-flex h-2 w-2 rounded-full bg-brand-gold shadow-[0_0_6px_rgba(200,168,85,0.85)] ${
                   zooming ? "" : "animate-pulse-dot"
                 }`}
               />
@@ -543,9 +549,9 @@ export default function DottedGlobe({
               left: `${((guru.px + 10) / 460) * 100}%`,
               top: `${((guru.py - 8) / 460) * 100}%`,
             }}
-            className="pointer-events-none absolute inline-flex items-center rounded-full bg-brand-blue text-white text-[11px] tracking-wide px-2.5 py-1 shadow-[0_0_22px_rgba(30,119,255,0.6)] whitespace-nowrap"
+            className="pointer-events-none absolute inline-flex items-center rounded-full bg-brand-gold text-brand-espresso text-[11px] tracking-wide px-2.5 py-1 shadow-[0_0_22px_rgba(200,168,85,0.5)] whitespace-nowrap font-medium"
           >
-            TELESIX · GURUGRAM
+            TELESIX · BENGALURU
           </motion.div>
         </>
       )}

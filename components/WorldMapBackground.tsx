@@ -40,16 +40,18 @@ function ensureDots(): void {
 
 export default function WorldMapBackground({
   className = "",
-  dotOpacity = 0.05,
-  dotRadius = 1.1,
-  dotFill = "#6ed3ff",
+  // The dot-styling props are accepted (so existing callers keep compiling)
+  // but intentionally unused while the background dots are commented out.
+  dotOpacity: _dotOpacity = 0.05,
+  dotRadius: _dotRadius = 1.1,
+  dotFill: _dotFill = "#C8A855",
 }: {
   className?: string;
   dotOpacity?: number;
   dotRadius?: number;
   dotFill?: string;
 }) {
-  const [dots, setDots] = useState<Dot[]>(() => _dots ?? []);
+  const [, setDots] = useState<Dot[]>(() => _dots ?? []);
 
   useEffect(() => {
     if (_dots) {
@@ -70,7 +72,10 @@ export default function WorldMapBackground({
       className={`pointer-events-none select-none ${className}`}
       aria-hidden
     >
-      {dots.map((d, i) => (
+      {/* World continent dots — commented out per brand direction.
+          The land-dot grid is still computed and cached in case another
+          component needs it, but nothing is rendered in the background. */}
+      {/* {dots.map((d, i) => (
         <rect
           key={i}
           x={d.x - dotRadius}
@@ -80,7 +85,7 @@ export default function WorldMapBackground({
           fill={dotFill}
           opacity={dotOpacity}
         />
-      ))}
+      ))} */}
     </svg>
   );
 }

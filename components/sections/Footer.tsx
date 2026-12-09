@@ -1,20 +1,26 @@
 "use client";
 
+import Image from "next/image";
 import WorldMapBackground from "../WorldMapBackground";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-navy-950 pt-12 overflow-hidden">
+    <footer className="relative pt-12 overflow-hidden">
       <WorldMapBackground className="absolute inset-0 w-full h-full" />
       <div className="relative w-full px-6 lg:px-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 border-t border-white/10 pt-10">
           <div>
-            <div className="flex items-center gap-2.5 mb-4">
-              <span className="h-4 w-4 rounded-full bg-brand-blue shadow-[0_0_14px_rgba(30,119,255,0.55)]" />
-              <span className="font-semibold text-white">Telesix Global</span>
+            <div className="flex items-center mb-4">
+              <Image
+                src="/logo.png"
+                alt="Telesix Global"
+                width={360}
+                height={88}
+                className="h-20 w-auto object-contain"
+              />
             </div>
             <p className="text-white/50 text-[13px] leading-relaxed max-w-xs">
-              AI-first customer support from Gurugram, India.
+              AI-first customer support from India.
               <br />
               Around the clock, for brands worldwide.
             </p>
@@ -27,7 +33,7 @@ export default function Footer() {
           <FooterCol title="Company" items={["About and leadership", "How we work", "Pricing models", "Careers"]} />
           <FooterCol
             title="Contact"
-            items={["[Office address], Gurugram, Haryana", "[Email address]", "[Phone number]"]}
+            items={["Bengaluru · Hyderabad · Mumbai", "[Email address]", "[Phone number]"]}
           />
         </div>
 

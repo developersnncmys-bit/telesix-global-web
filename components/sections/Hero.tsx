@@ -1,33 +1,62 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import DottedGlobe from "../DottedGlobe";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import WorldMapBackground from "../WorldMapBackground";
 
+/* Globe3D is client-only (WebGL needs `window`); dynamic + ssr:false
+   avoids a hydration mismatch on the <Canvas> element. */
+const Globe3D = dynamic(() => import("../Globe3D"), { ssr: false });
+
+/**
+ * Hero — rebuilt on brand surfaces (Edition 01, Dec 2026).
+ *
+ * Content follows the brand doc exactly:
+ *   • Eyebrow: Chivo caps, Royal Gold — locates the brand.
+ *   • Headline: Syne — the primary tagline
+ *     "Six Capabilities. One Global Partner."
+ *   • Supporting line: Chivo caps, Royal Gold, widely tracked —
+ *     "Human expertise. AI scale."
+ *   • Body: Jost Light — the "About Telesix Global" opener.
+ *
+ * Surface: Espresso (#1C1512) base that warms toward Umber (#2A201C) as
+ * the user scrolls into the expansion. No blue. No plain white. Globe
+ * accents sit on this warm-dark palette.
+ */
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
-  // Phase 1 (scroll 0 → 0.43 = 9:00 → 9:50 PM): everything stays put. Phase 2
-  // (0.43 → 1.0 = 9:50 → 10:55 PM): text drifts up/fades, background fades,
-  // and the globe zooms into Gurugram — its own continent dots + Telesix dot
-  // fill the screen (no flat-map takeover).
-  const yText = useTransform(scrollYProgress, [0.43, 0.55], [0, -40]);
-  // Hero text snaps out as soon as the expansion begins — a very short fade
-  // so the user doesn't see it ghosted through the growing globe.
-  const opacityText = useTransform(scrollYProgress, [0.42, 0.5], [1, 0]);
-  // Faint world-map backdrop stays visible, fading late.
-  const bgOpacity = useTransform(scrollYProgress, [0.85, 0.95], [1, 0]);
-  // Brighter continent-dot overlay fades in ONLY at the very end so it
-  // doesn't flood the screen while the globe is still expanding.
-  const starOpacity = useTransform(scrollYProgress, [0.88, 0.98], [0, 1]);
+  // Gate reveal animations on the Preloader finishing its minimum-visible
+  // window — otherwise the headline unmasks under the black overlay and
+  // the "animation" is gone the moment the user first sees the page.
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    const w = window as unknown as { __preloaderDone?: boolean };
+    if (w.__preloaderDone) {
+      setRevealed(true);
+      return;
+    }
+    const onDone = () => setRevealed(true);
+    window.addEventListener("telesix:preloader-done", onDone, { once: true });
+    return () => window.removeEventListener("telesix:preloader-done", onDone);
+  }, []);
 
-  // Section bg stays mostly dark navy with only a very faint blue shift.
+  // Timings aligned with Globe3D PUSH_IN_START = 0.15, PUSH_IN_END = 0.55
+  // so the hero animation (text fade + globe push-in + bg/star fade)
+  // completes well before the next section slides over the Hero.
+  const yText = useTransform(scrollYProgress, [0.15, 0.3], [0, -40]);
+  const opacityText = useTransform(scrollYProgress, [0.15, 0.25], [1, 0]);
+  const bgOpacity = useTransform(scrollYProgress, [0.45, 0.55], [1, 0]);
+  const starOpacity = useTransform(scrollYProgress, [0.48, 0.58], [0, 1]);
+
+  // Section bg: warm dark that drifts from Espresso toward Umber — the two
+  // brand "dark" neutrals, so even the colour shift stays on-palette.
   const bgColor = useTransform(
     scrollYProgress,
-    [0.43, 0.65, 0.85],
-    ["#040d26", "#051030", "#071536"],
+    [0.15, 0.35, 0.55],
+    ["#1C1512", "#231A16", "#2A201C"],
   );
 
   return (
@@ -35,103 +64,133 @@ export default function Hero() {
       ref={ref}
       id="top"
       className="relative w-full"
-      style={{ height: "320vh" }}
+      style={{ height: "420vh" }}
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <motion.div style={{ backgroundColor: bgColor }} className="absolute inset-0" />
+        {/* Hero no longer paints its own background — the body's
+            Espresso → near-black vertical gradient shows through so the
+            whole page shares one cinematic surface. */}
 
-        {/* Faint world-map backdrop — visible throughout; provides the
-            subtle continent-outline dots seen on the left in frames 1-5. */}
+        {/* Globe3D — now a full-viewport background layer behind the
+            text column, oversized (~110vh diameter) and positioned off
+            the right edge for the cinematic composition. */}
+        <div className="absolute inset-0 z-0">
+          <Globe3D scrollRef={ref} scrollYProgress={scrollYProgress} />
+        </div>
+
+        {/* Faint world-map backdrop — stays visible, fades late. */}
         <motion.div style={{ opacity: bgOpacity }} className="absolute inset-0">
           <WorldMapBackground className="absolute inset-0 w-full h-full" />
         </motion.div>
-        {/* Brighter continent-dot field — fades IN as the globe dissolves.
-            Same WorldMapBackground geometry but with higher opacity so the
-            dots read clearly, matching the scattered "continent dots" in
-            the reference end state (frame 4). */}
+        {/* Brighter continent-dot field — fades in as the globe dissolves,
+            tinted Royal Gold so it reads as the brand's "core". */}
         <motion.div
           style={{ opacity: starOpacity }}
           className="absolute inset-0 pointer-events-none"
         >
           <WorldMapBackground
             className="absolute inset-0 w-full h-full"
-            dotOpacity={0.03}
+            dotOpacity={0.04}
             dotRadius={0.7}
-            dotFill="#6ed3ff"
+            dotFill="#C8A855"
           />
         </motion.div>
 
-        {/* Hero content — pinned, drifts up and fades as transition begins */}
-        <div className="relative h-full mx-auto max-w-[1200px] px-6 lg:px-10 pt-24 lg:pt-32 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        {/* Hero content — pinned, drifts up and fades. z-10 so it sits
+            above the Globe3D background layer. */}
+        <div className="relative z-10 h-full mx-auto max-w-[1440px] px-6 lg:px-10 pt-24 lg:pt-32 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <motion.div
             style={{ y: yText, opacity: opacityText }}
-            className="lg:col-span-6 lg:-ml-[40px]"
+            className="lg:col-span-8 lg:ml-[90px] -mt-[30px]"
           >
+            {/* Eyebrow — small Chivo caps, Royal Gold. Locates the brand
+                above the massive display headline. */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
               transition={{ duration: 0.6, delay: 0.1, ease: [0.2, 0.8, 0.2, 1] }}
+              style={{ color: "#F4ECDC" }}
               className="text-eyebrow mb-6"
             >
-              AI-first customer support · Gurugram, India
+              Telesix Global · India
             </motion.div>
 
-            <h1 className="headline text-[40px] md:text-[52px] lg:text-[64px] text-white">
-              {[
-                { text: "Your customers", delay: 0.25, className: "" },
-                { text: "never stop.", delay: 0.4, className: "" },
-                { text: "Neither do we.", delay: 0.55, className: "text-brand-sky/80 font-light" },
-              ].map((line, i) => (
-                <span
-                  key={i}
-                  className="block overflow-hidden pb-[0.08em]"
-                >
-                  <motion.span
-                    initial={{ y: "110%" }}
-                    animate={{ y: "0%" }}
-                    transition={{ duration: 0.85, delay: line.delay, ease: [0.2, 0.8, 0.2, 1] }}
-                    className={`block ${line.className}`}
-                  >
-                    {line.text}
-                  </motion.span>
-                </span>
-              ))}
+            {/* Headline — massive caps, stacked line-by-line, extra-bold.
+                Primary tagline "Six Capabilities. One Global Partner." broken
+                across four lines so each word reads as its own beat and the
+                block fills the viewport vertically. */}
+            <h1
+              style={{ fontFamily: "var(--font-hero), system-ui, sans-serif" }}
+              className="uppercase text-[30px] md:text-[44px] lg:text-[60px] leading-[1.1] tracking-[-0.02em] text-brand-ivory"
+            >
+              {["Six", "Capabilities.", "One Global Partner."].map((line, lineIdx) => {
+                const words = line.split(" ");
+                return (
+                  <span key={lineIdx} className="block whitespace-nowrap">
+                    {words.map((word, wordIdx) => {
+                      const globalIdx =
+                        lineIdx === 0
+                          ? wordIdx
+                          : lineIdx === 1
+                            ? 1 + wordIdx
+                            : 2 + wordIdx;
+                      return (
+                        <span
+                          key={wordIdx}
+                          className="inline-block overflow-hidden align-bottom pb-[0.1em]"
+                        >
+                          <motion.span
+                            initial={{ y: "110%", opacity: 0 }}
+                            animate={revealed ? { y: "0%", opacity: 1 } : { y: "110%", opacity: 0 }}
+                            transition={{
+                              duration: 0.9,
+                              delay: 0.15 + globalIdx * 0.12,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                            className="inline-block"
+                          >
+                            {word}
+                            {wordIdx < words.length - 1 ? " " : ""}
+                          </motion.span>
+                        </span>
+                      );
+                    })}
+                  </span>
+                );
+              })}
             </h1>
 
+            {/* Body — one tight sentence under the headline, matches the
+                reference's minimal sub-copy. Brand tone: specific, calm. */}
             <motion.p
               initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.95, ease: [0.2, 0.8, 0.2, 1] }}
-              className="mt-8 max-w-md text-white/60 leading-relaxed"
+              animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.7, delay: 0.85, ease: [0.2, 0.8, 0.2, 1] }}
+              className="mt-10 max-w-sm text-brand-ivory leading-[1.6] text-[14px]"
             >
-              Telesix Global runs customer support for brands worldwide, around the clock, with AI
-              and trained people working as one team.
+              Six connected capabilities, delivered as one
+              accountable partnership. Across borders, around
+              the clock.
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1.1, ease: [0.2, 0.8, 0.2, 1] }}
+              animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.7, delay: 1, ease: [0.2, 0.8, 0.2, 1] }}
               className="mt-8 flex items-center gap-3"
             >
-              <a href="#enquiry" className="btn-primary">Talk with us</a>
-              <a href="#day" className="btn-ghost">See a day with Telesix ↓</a>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 1.3 }}
-              className="mt-16 flex items-center gap-2 text-eyebrow"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan animate-pulse-dot" />
-              Customers worldwide · One team in Gurugram
+              <a href="#enquiry" className="btn-primary text-[16px] px-8 py-4">
+                Talk with us
+              </a>
+              <a href="#day" className="btn-ghost text-[16px] px-8 py-4">
+                Our services
+              </a>
             </motion.div>
           </motion.div>
 
-          <div className="relative lg:col-span-6 flex justify-center">
-            <DottedGlobe scrollRef={ref} scrollYProgress={scrollYProgress} />
-          </div>
+          {/* Right grid column intentionally empty — the Globe3D now
+              renders as the full-viewport background behind this grid. */}
+          <div className="hidden lg:block lg:col-span-4" aria-hidden />
         </div>
       </div>
     </section>

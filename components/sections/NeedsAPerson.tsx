@@ -41,7 +41,7 @@ export default function NeedsAPerson() {
   });
 
   return (
-    <section ref={ref} className="relative bg-navy-950 border-t border-white/5" style={{ height: "280vh" }}>
+    <section ref={ref} className="relative border-t border-white/5" style={{ height: "280vh" }}>
       <div className="sticky top-0 h-screen w-full flex items-center overflow-hidden">
         <WorldMapBackground className="absolute inset-0 w-full h-full" />
         <div className="relative mx-auto max-w-[1200px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start w-full">
@@ -64,7 +64,7 @@ export default function NeedsAPerson() {
                 transition={{ duration: 0.7 }}
                 className="absolute inset-0 headline text-[34px] md:text-[42px] text-white"
               >
-                In Gurugram<br />
+                In Bengaluru<br />
                 <span>it&apos;s </span>
                 <span className="text-brand-sky/80 font-light">
                   {guruHour12}:{guruMm} {guruAmPm}.
@@ -122,7 +122,7 @@ export default function NeedsAPerson() {
                 </div>
                 <div>
                   <div className="text-white text-sm font-semibold">Arjun</div>
-                  <div className="text-white/50 text-[11px]">Senior specialist · Gurugram</div>
+                  <div className="text-white/50 text-[11px]">Senior specialist · Bengaluru</div>
                 </div>
               </div>
               <motion.div

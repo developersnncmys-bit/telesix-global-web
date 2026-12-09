@@ -18,50 +18,73 @@ export default function Insights() {
     return <StaticInsights />;
   }
 
-  const { textStrong, textMuted, textFaint, divider, dotsLightOpacity, dotsDarkOpacity } = theme;
+  const { textStrong, textAccent, textMuted, textFaint, divider, dotsLightOpacity, dotsDarkOpacity } = theme;
 
   return (
     <section className="relative py-24">
       {/* Background color comes from the shared provider; sections themselves
           are transparent so the single bg layer is visible through them. */}
       <motion.div style={{ opacity: dotsLightOpacity }} className="absolute inset-0">
-        <WorldMapBackground className="absolute inset-0 w-full h-full" dotFill="#0a1a40" dotOpacity={0.045} />
+        <WorldMapBackground className="absolute inset-0 w-full h-full" dotFill="#181B3C" dotOpacity={0.045} />
       </motion.div>
       <motion.div style={{ opacity: dotsDarkOpacity }} className="absolute inset-0">
         <WorldMapBackground className="absolute inset-0 w-full h-full" />
       </motion.div>
-      <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10">
-        <div className="flex items-end justify-between mb-8">
-          <motion.h2 style={{ color: textStrong }} className="headline text-[40px] md:text-[56px]">
-            What&apos;s changing in<br />
-            <span className="text-brand-blue/80 font-light">customer experience.</span>
-          </motion.h2>
-          <motion.a
-            style={{ color: textStrong, borderColor: divider }}
-            className="rounded-full border px-4 py-2 text-[12px] hover:bg-white/5"
+      <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        {/* Left — "INSIGHTS" wordmark + subcopy, matching the FAQ lockup. */}
+        <div className="lg:col-span-3 lg:sticky lg:top-28">
+          <motion.h2
+            style={{ color: textStrong, fontFamily: "var(--font-hero), system-ui, sans-serif" }}
+            className="text-[72px] md:text-[96px] leading-[0.95] tracking-[-0.03em] font-bold"
           >
-            View all insights
-          </motion.a>
+            Insights
+          </motion.h2>
+          <motion.p style={{ color: textMuted }} className="mt-6 max-w-[220px] text-sm leading-relaxed">
+            What&apos;s changing in customer experience, in short.
+          </motion.p>
         </div>
-        <motion.div style={{ borderColor: divider }} className="divide-y border-t border-b">
+
+        {/* Middle — post list. Date · Title · Tag, with a hairline dot that
+            fills on hover (parent `group` controls it). */}
+        <motion.div style={{ borderColor: divider }} className="lg:col-span-6 divide-y border-y">
           {posts.map((p) => (
             <motion.a
               key={p.title}
               style={{ borderColor: divider }}
-              className="flex items-center justify-between py-5 transition cursor-pointer"
+              className="group flex items-center gap-6 py-5 transition cursor-pointer"
             >
-              <motion.div style={{ color: textFaint }} className="text-[11px] tracking-[0.2em] uppercase w-28">
+              <motion.div style={{ color: textFaint }} className="text-[11px] tracking-[0.2em] uppercase w-24">
                 {p.date}
               </motion.div>
               <motion.div style={{ color: textStrong }} className="flex-1 text-[15px] font-medium">
                 {p.title}
               </motion.div>
-              <motion.div style={{ color: textMuted }} className="text-[10px] tracking-[0.2em]">
+              <motion.div style={{ color: textFaint }} className="text-[10px] tracking-[0.2em] hidden md:block">
                 {p.tag}
               </motion.div>
+              <motion.span
+                aria-hidden
+                style={{ backgroundColor: "transparent", borderColor: textFaint }}
+                className="inline-block w-1.5 h-1.5 rounded-full border group-hover:w-2.5 group-hover:h-2.5 transition-all"
+              />
             </motion.a>
           ))}
         </motion.div>
+
+        {/* Right — single CTA, styled as a light caption + uppercase link so
+            it mirrors the FAQ's contact column. */}
+        <div className="lg:col-span-3 lg:sticky lg:top-28">
+          <motion.p style={{ color: textStrong }} className="text-[15px] leading-[1.45] max-w-[220px]">
+            A longer read on each topic, in the full archive.
+          </motion.p>
+          <motion.a
+            href="#"
+            style={{ color: textAccent }}
+            className="mt-8 inline-flex items-center text-[11px] tracking-[0.3em] uppercase font-semibold"
+          >
+            View all insights
+          </motion.a>
+        </div>
       </div>
     </section>
   );
@@ -73,27 +96,44 @@ function StaticInsights() {
   return (
     <section className="relative bg-light-bg py-24">
       <div className="absolute inset-0 dotted-bg-light opacity-70" />
-      <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10">
-        <div className="flex items-end justify-between mb-8">
-          <h2 className="headline text-[40px] md:text-[56px] text-navy-950">
-            What&apos;s changing in<br />
-            <span className="text-brand-blue/80 font-light">customer experience.</span>
+      <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="lg:col-span-3 lg:sticky lg:top-28">
+          <h2
+            style={{ fontFamily: "var(--font-hero), system-ui, sans-serif" }}
+            className="text-[72px] md:text-[96px] leading-[0.95] tracking-[-0.03em] font-bold text-navy-950"
+          >
+            Insights
           </h2>
-          <a className="rounded-full border border-navy-950/15 px-4 py-2 text-[12px] text-navy-950/80 hover:bg-navy-950/5">
-            View all insights
-          </a>
+          <p className="mt-6 max-w-[220px] text-sm text-navy-950/55 leading-relaxed">
+            What&apos;s changing in customer experience, in short.
+          </p>
         </div>
-        <div className="divide-y divide-navy-950/10 border-t border-b border-navy-950/10">
+        <div className="lg:col-span-6 divide-y divide-navy-950/10 border-t border-b border-navy-950/10">
           {posts.map((p) => (
             <a
               key={p.title}
-              className="flex items-center justify-between py-5 hover:bg-navy-950/[0.03] transition cursor-pointer"
+              className="group flex items-center gap-6 py-5 hover:bg-navy-950/[0.03] transition cursor-pointer"
             >
-              <div className="text-[11px] tracking-[0.2em] text-navy-950/45 uppercase w-28">{p.date}</div>
+              <div className="text-[11px] tracking-[0.2em] text-navy-950/45 uppercase w-24">{p.date}</div>
               <div className="flex-1 text-navy-950 text-[15px] font-medium">{p.title}</div>
-              <div className="text-[10px] tracking-[0.2em] text-navy-950/45">{p.tag}</div>
+              <div className="text-[10px] tracking-[0.2em] text-navy-950/45 hidden md:block">{p.tag}</div>
+              <span
+                aria-hidden
+                className="inline-block w-1.5 h-1.5 rounded-full border border-navy-950/40 group-hover:w-2.5 group-hover:h-2.5 transition-all"
+              />
             </a>
           ))}
+        </div>
+        <div className="lg:col-span-3 lg:sticky lg:top-28">
+          <p className="text-[15px] text-navy-950 leading-[1.45] max-w-[220px]">
+            A longer read on each topic, in the full archive.
+          </p>
+          <a
+            href="#"
+            className="mt-8 inline-flex items-center text-[11px] tracking-[0.3em] uppercase font-semibold text-brand-gold"
+          >
+            View all insights
+          </a>
         </div>
       </div>
     </section>

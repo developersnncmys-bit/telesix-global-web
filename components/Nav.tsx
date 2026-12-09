@@ -1,8 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
-const links = ["Services", "AI capability", "Industries", "How we work", "Pricing", "Insights"];
+const links: { label: string; href: string }[] = [
+  { label: "Capabilities", href: "#capabilities" },
+  { label: "How it works", href: "#how-it-works" },
+  { label: "Industries", href: "#industries" },
+  { label: "Why Telesix", href: "#why" },
+  { label: "Insights", href: "#insights" },
+];
 
 export default function Nav({ theme = "dark" }: { theme?: "dark" | "auto" }) {
   const [light, setLight] = useState(false);
@@ -29,31 +36,39 @@ export default function Nav({ theme = "dark" }: { theme?: "dark" | "auto" }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [theme]);
 
-  const textClass = light ? "text-navy-950/80" : "text-white/80";
-  const hoverClass = light ? "hover:text-navy-950" : "hover:text-white";
-  const logoDot = light ? "bg-brand-blue" : "bg-brand-blue";
-  const logoText = light ? "text-navy-950" : "text-white";
+  // Brand-tone nav: Ivory text over Espresso surfaces, Ink text over
+  // Ivory paper sections (`light` toggle).
+  const textClass = light ? "text-brand-ink/80" : "text-brand-ivory/80";
+  const hoverClass = light ? "hover:text-brand-ink" : "hover:text-brand-ivory";
   const bgClass = scrolled
-    ? `${light ? "bg-white/60" : "bg-navy-950/60"} backdrop-blur-md`
+    ? `${light ? "bg-brand-ivory/60" : "bg-black/70"} backdrop-blur-md`
     : "bg-transparent";
 
   return (
     <header className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${bgClass}`}>
-      <div className="w-full px-6 lg:px-10 py-5 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2.5">
-          <span className={`inline-block h-4 w-4 rounded-full ${logoDot} shadow-[0_0_14px_rgba(30,119,255,0.55)]`} />
-          <span className={`font-semibold text-[15px] tracking-tight ${logoText}`}>Telesix Global</span>
+      <div className="w-full px-6 lg:px-10 py-2 flex items-center justify-between">
+        <a href="#top" className="flex items-center" aria-label="Telesix Global home">
+          {/* Light-section variant swaps to logo1.png (dark wordmark for
+              Ivory Linen surfaces); dark sections keep the default logo. */}
+          <Image
+            src={light ? "/logo1.png" : "/logo.png"}
+            alt="Telesix Global"
+            width={320}
+            height={80}
+            priority
+            className="h-16 w-auto object-contain"
+          />
         </a>
 
-        <nav className="hidden md:flex items-center gap-7 text-[15px]">
+        <nav className="hidden md:flex items-center gap-7 text-[15px] font-medium">
           {links.map((l) => (
-            <a key={l} href="#" className={`${textClass} ${hoverClass} transition`}>
-              {l}
+            <a key={l.href} href={l.href} className={`${textClass} ${hoverClass} transition`}>
+              {l.label}
             </a>
           ))}
         </nav>
 
-        <a href="#enquiry" className="btn-primary !py-2 !px-4 text-[13px]">
+        <a href="#enquiry" className="btn-primary !py-3 !px-6 text-[15px]">
           Start your enquiry
         </a>
       </div>

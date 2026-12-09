@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useSimTime } from "./SimTimeContext";
+import { ACTIVE_SCENARIO } from "@/lib/active-scenario";
 
 const SMALL = 100;
 const BIG = 220;
@@ -180,10 +181,34 @@ export default function ClockWidget() {
   const gmm = guru.getMinutes().toString().padStart(2, "0");
   const gAp = guru.getHours() >= 12 ? "PM" : "AM";
 
-  const ringStroke = dark ? "rgba(110,211,255,0.55)" : "rgba(30,119,255,0.85)";
-  const tickStroke = dark ? "rgba(255,255,255,0.35)" : "rgba(10,26,64,0.45)";
-  const textColor = dark ? "text-white" : "text-navy-950";
-  const subColor = dark ? "text-white/55" : "text-navy-950/65";
+  // Active-scenario city time — polled from ACTIVE_SCENARIO each tick so
+  // the clock stays in sync with whatever global business event is
+  // currently highlighted on the hero globe.
+  const [activeCity, setActiveCity] = useState({
+    name: ACTIVE_SCENARIO.cityName,
+    offset: ACTIVE_SCENARIO.utcOffsetHoursFromNY,
+  });
+  useEffect(() => {
+    const id = setInterval(() => {
+      setActiveCity({
+        name: ACTIVE_SCENARIO.cityName,
+        offset: ACTIVE_SCENARIO.utcOffsetHoursFromNY,
+      });
+    }, 500);
+    return () => clearInterval(id);
+  }, []);
+  const activeDate = new Date(t.getTime() + activeCity.offset * 3600_000);
+  const ah = ((activeDate.getHours() + 11) % 12) + 1;
+  const amm = activeDate.getMinutes().toString().padStart(2, "0");
+  const aAp = activeDate.getHours() >= 12 ? "PM" : "AM";
+  const showActive =
+    activeCity.name && activeCity.name.toLowerCase() !== "gurugram";
+
+  // Brand tones: Royal Gold ring on dark surfaces, Midnight Ink on Ivory.
+  const ringStroke = dark ? "rgba(200,168,85,0.65)" : "rgba(24,27,60,0.75)";
+  const tickStroke = dark ? "rgba(244,236,220,0.35)" : "rgba(24,27,60,0.45)";
+  const textColor = dark ? "text-brand-ivory" : "text-brand-ink";
+  const subColor = dark ? "text-brand-ivory/55" : "text-brand-ink/65";
 
   // Position the sweep dot right on the main dial ring (r = 42) so it reads
   // as "the current-minute indicator sitting on the clock face".
@@ -202,41 +227,87 @@ export default function ClockWidget() {
       className="fixed top-24 right-10 z-30 flex flex-col items-center pointer-events-none select-none"
     >
       <div className="relative h-[100px] w-[100px]">
-        <svg viewBox="0 0 100 100" className="h-full w-full">
-          {/* Decorative outer concentric rings — faint */}
-          <circle cx="50" cy="50" r="48" fill="none" stroke={ringStroke} strokeWidth="0.4" opacity="0.25" />
-          <circle cx="50" cy="50" r="46" fill="none" stroke={ringStroke} strokeWidth="0.5" opacity="0.4" />
-          {/* Main dial ring */}
-          <circle cx="50" cy="50" r="42" fill="none" stroke={ringStroke} strokeWidth="1" />
-          {/* 12 hour tick marks — cardinals (12/3/6/9) are longer & bolder,
-              other hours are short & subtle. */}
-          {Array.from({ length: 12 }).map((_, i) => {
-            const ta = (i / 12) * Math.PI * 2 - Math.PI / 2;
-            const isCardinal = i % 3 === 0; // 0 = 12, 3 = 3 o'clock, 6 = 6, 9 = 9
-            const innerR = isCardinal ? 32 : 37;
-            const strokeW = isCardinal ? 1.6 : 0.9;
-            const op = isCardinal ? 1 : 0.9;
-            const x1 = 50 + Math.cos(ta) * 40;
-            const y1 = 50 + Math.sin(ta) * 40;
-            const x2 = 50 + Math.cos(ta) * innerR;
-            const y2 = 50 + Math.sin(ta) * innerR;
+        <svg viewBox="0 0 100 100" className="h-full w-full overflow-visible">
+          <defs>
+            {/* Spherical body — darker at the base, slightly warmer up
+                top where ambient light catches it. */}
+            <radialGradient id="clockSphere" cx="50%" cy="38%" r="65%">
+              <stop offset="0%"   stopColor={dark ? "#1A120B" : "#F8F3E8"} />
+              <stop offset="55%"  stopColor={dark ? "#0C0906" : "#EDE5D2"} />
+              <stop offset="100%" stopColor={dark ? "#000000" : "#D8CDB5"} />
+            </radialGradient>
+            {/* Warm underglow — the "heat" radiating from beneath the
+                sphere. Pure brand Royal Gold fading into transparent. */}
+            <radialGradient id="clockUnderglow" cx="50%" cy="92%" r="58%">
+              <stop offset="0%"   stopColor="#F4B850" stopOpacity={dark ? "0.95" : "0.6"} />
+              <stop offset="30%"  stopColor="#C8691C" stopOpacity={dark ? "0.55" : "0.3"} />
+              <stop offset="60%"  stopColor="#7A2810" stopOpacity={dark ? "0.22" : "0.12"} />
+              <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+            </radialGradient>
+            {/* Top sheen — subtle specular highlight to sell the 3D orb. */}
+            <radialGradient id="clockSheen" cx="50%" cy="18%" r="38%">
+              <stop offset="0%"   stopColor="#FFFFFF" stopOpacity={dark ? "0.14" : "0.35"} />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </radialGradient>
+            {/* Soft outer halo around the sphere (atmosphere bleed). */}
+            <radialGradient id="clockHalo" cx="50%" cy="50%" r="55%">
+              <stop offset="60%"  stopColor="#F4B850" stopOpacity="0" />
+              <stop offset="80%"  stopColor="#F4B850" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#F4B850" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
+          {/* Outer warm halo — bleeds past the sphere silhouette. */}
+          <circle cx="50" cy="55" r="48" fill="url(#clockHalo)" />
+
+          {/* Sphere body */}
+          <circle
+            cx="50"
+            cy="50"
+            r="42"
+            fill="url(#clockSphere)"
+            stroke={dark ? "rgba(255,255,255,0.07)" : "rgba(24,27,60,0.12)"}
+            strokeWidth="0.6"
+          />
+
+          {/* Underglow — sits on top of the sphere body so the warm
+              light appears to emanate from the lower hemisphere. */}
+          <circle cx="50" cy="50" r="42" fill="url(#clockUnderglow)" />
+
+          {/* Faint inner tick ring — 60 very subtle ticks at the inner
+              edge so the orb reads as a dial, not a plain ball. The
+              current-hour ticks brighten slightly (soft indicator). */}
+          {Array.from({ length: 60 }).map((_, i) => {
+            const tickAngleDeg = i * 6;
+            const a = ((tickAngleDeg - 90) * Math.PI) / 180;
+            const dist = Math.min(
+              Math.abs(tickAngleDeg - minuteAngle),
+              360 - Math.abs(tickAngleDeg - minuteAngle),
+            );
+            const active = dist < 30;
+            const outerR = 39.5;
+            const innerR = active ? 35.5 : 37;
+            const x1 = 50 + Math.cos(a) * innerR;
+            const y1 = 50 + Math.sin(a) * innerR;
+            const x2 = 50 + Math.cos(a) * outerR;
+            const y2 = 50 + Math.sin(a) * outerR;
             return (
               <line
-                key={`h${i}`}
+                key={`t${i}`}
                 x1={x1}
                 y1={y1}
                 x2={x2}
                 y2={y2}
-                stroke={tickStroke}
-                strokeWidth={strokeW}
+                stroke={active ? "#F4B850" : tickStroke}
+                strokeWidth={active ? 0.7 : 0.5}
                 strokeLinecap="round"
-                opacity={op}
+                opacity={active ? 0.75 : 0.22}
               />
             );
           })}
-          {/* Sweep dot */}
-          <circle cx={sxDot} cy={syDot} r="5" fill={dark ? "#6ed3ff" : "#1e77ff"} opacity="0.3" />
-          <circle cx={sxDot} cy={syDot} r="2" fill="#ffffff" style={{ filter: "drop-shadow(0 0 6px rgba(255,255,255,0.95))" }} />
+
+          {/* Top specular sheen — glossy 3D finish. */}
+          <circle cx="50" cy="50" r="42" fill="url(#clockSheen)" />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
           <div className={`text-[16px] font-semibold tabular-nums ${textColor}`}>
@@ -248,8 +319,16 @@ export default function ClockWidget() {
         </div>
       </div>
       <div className={`mt-1.5 text-[7px] tracking-[0.22em] ${subColor}`}>
-        GURUGRAM {gh}:{gmm} {gAp}
+        BENGALURU {gh}:{gmm} {gAp}
       </div>
+      {showActive && (
+        <div
+          className={`mt-0.5 text-[6.5px] tracking-[0.22em] ${subColor}`}
+          style={{ color: "#C8A855" }}
+        >
+          {activeCity.name.toUpperCase()} {ah}:{amm} {aAp}
+        </div>
+      )}
     </motion.div>
   );
 }

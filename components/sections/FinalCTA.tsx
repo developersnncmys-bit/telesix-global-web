@@ -24,7 +24,7 @@ export default function FinalCTA() {
     <section
       id="enquiry"
       ref={ref}
-      className="relative bg-navy-950"
+      className="relative"
       style={{ height: "200vh" }}
     >
       {/* Time range markers (invisible). They split FinalCTA's 200vh into two
@@ -66,22 +66,26 @@ export default function FinalCTA() {
             />
           ))}
         </div>
-        <div className="relative h-full flex flex-col items-center mx-auto max-w-[900px] px-6 text-center pt-[18vh]">
+        {/* Content aligned with the document grid (matches Footer:
+            w-full px-6 lg:px-10) so the CTA text, chips and button line
+            up with the "Services / Company / Contact" columns below
+            instead of floating centred in the viewport. */}
+        <div className="relative h-full w-full px-6 lg:px-10 pt-[18vh]">
           {/* The ClockWidget flies in from the top-right and docks at this slot. */}
-          <div id="enquiry-clock-slot" className="relative h-[260px] w-[220px] mb-10" />
+          <div id="enquiry-clock-slot" className="absolute right-6 lg:right-10 top-[10vh] h-[260px] w-[220px]" />
 
           <motion.div
             style={{ opacity: contentOpacity, y: contentY }}
-            className="relative"
+            className="relative max-w-[720px]"
           >
             <h2 className="headline text-[34px] md:text-[48px] text-white">
               Ready for support<br />
               <span className="text-brand-sky/80 font-light">that never sleeps?</span>
             </h2>
-            <p className="mt-5 max-w-md mx-auto text-white/55 text-[13px] leading-relaxed">
+            <p className="mt-5 max-w-md text-white/55 text-[13px] leading-relaxed">
               Tell us four things. We will come back with a clear plan and a transparent quote.
             </p>
-            <div className="mt-6 flex items-center justify-center flex-wrap gap-2">
+            <div className="mt-6 flex items-center flex-wrap gap-2">
               {["Industry", "Team size", "Geography", "Timeline"].map((n) => (
                 <span key={n} className="chip">
                   {n}

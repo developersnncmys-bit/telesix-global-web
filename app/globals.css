@@ -2,52 +2,151 @@
 @tailwind components;
 @tailwind utilities;
 
+/* --- Telesix Global design tokens (brand doc, Edition 01, Dec 2026) --- */
 :root {
-  --navy: #040d26;
-  --navy-800: #0a1a40;
-  --brand: #1e77ff;
-  --cyan: #6ed3ff;
+  /* Core + neutrals */
+  --brand-gold:     #C8A855; /* Royal Gold — the core */
+  --brand-ink:      #181B3C; /* Midnight Ink */
+  --brand-espresso: #1C1512;
+  --brand-umber:    #2A201C;
+  --brand-sand:     #D8C9B2;
+  --brand-ivory:    #F4ECDC;
+
+  /* Six jewel accents */
+  --jewel-sapphire: #3D50D0;
+  --jewel-amethyst: #6541BB;
+  --jewel-ruby:     #9C2A4C;
+  --jewel-gold:     #C8A855;
+  --jewel-emerald:  #488865;
+  --jewel-teal:     #437A8F;
 }
 
+/* Default page surface = Espresso (premium dark, 40% of layouts per the
+   brand proportion rule), text = Ivory Linen. Ivory-surface sections can
+   opt in via a `.on-ivory` wrapper (see utilities). Brand rule: never
+   plain white, never a blue background. */
 html,
 body {
-  background: #040d26;
-  color: #e6edf8;
-  font-family: var(--font-jakarta), system-ui, sans-serif;
+  background:
+    linear-gradient(180deg,
+      #0B0706 0%,
+      #050302 25%,
+      #000000 60%,
+      #000000 100%)
+    fixed;
+  color: var(--brand-ivory);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 300; /* Jost Light per the brand doc */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+body { min-height: 100vh; }
 
-* {
-  box-sizing: border-box;
+/* Opt-in paper surface — Ivory Linen background + Midnight Ink text.
+   Use on long-form content blocks that should feel like printed pages. */
+.on-ivory {
+  background: var(--brand-ivory);
+  color: var(--brand-ink);
 }
 
+* { box-sizing: border-box; }
+
 @layer utilities {
+  /* --- Section label / eyebrow ---
+       Chivo, capitals, Royal Gold, tracking +400 (≈ 0.4em). */
   .text-eyebrow {
-    @apply uppercase tracking-[0.22em] text-[11px] text-white/50 font-medium;
+    font-family: var(--font-label), system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--brand-gold);
   }
-  .text-eyebrow-dark {
-    @apply uppercase tracking-[0.22em] text-[11px] text-navy-950/50 font-medium;
-  }
+  /* Dark-on-dark surfaces still use the gold eyebrow — same class works. */
+  .text-eyebrow-dark { @apply text-eyebrow; }
+
+  /* --- Headline ---
+       Syne SemiBold (600) — display typeface. Sentence case, tracking 0. */
   .headline {
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.05;
   }
+
+  /* --- Italic emphasis line (quotes / pull-quotes) ---
+       Syne faux-italic, Ruby or Royal Gold per the brand doc. */
+  .emphasis {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--brand-gold);
+  }
+
+  /* --- Supporting tagline ("HUMAN EXPERTISE. AI SCALE.") ---
+       Brand doc p.25: all caps, widely tracked, Royal Gold, Chivo. Scaled
+       up from the label role on p.32 (same font, just bigger). */
+  .supporting-line {
+    font-family: var(--font-label), system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-weight: 600;
+    color: var(--brand-gold);
+  }
+
+  /* --- Buttons — tuned for DARK (Espresso) surfaces ---
+       Primary action = Ivory Linen surface, Espresso type.
+       Confident, non-salesy — gold is reserved for the brand core. */
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-brand-blue text-white px-5 py-2.5 text-sm font-medium transition hover:brightness-110;
+    @apply inline-flex items-center justify-center rounded-full
+           px-6 py-3 text-sm font-medium transition;
+    background: var(--brand-ivory);
+    color: var(--brand-espresso);
+    letter-spacing: 0.02em;
   }
+  .btn-primary:hover { background: #ebe2cf; }
+
+  /* Secondary = ghost on dark, ivory outline. */
   .btn-ghost {
-    @apply inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/85 px-5 py-2.5 text-sm font-medium transition hover:bg-white/10;
+    @apply inline-flex items-center justify-center rounded-full
+           px-6 py-3 text-sm font-medium transition;
+    background: transparent;
+    color: var(--brand-ivory);
+    border: 1px solid rgba(244, 236, 220, 0.25);
+    letter-spacing: 0.02em;
   }
+  .btn-ghost:hover { background: rgba(244, 236, 220, 0.06); }
+
+  /* Inverse variants — use INSIDE an `.on-ivory` paper surface so
+     primary/ghost flip to Ink on Ivory. */
+  .on-ivory .btn-primary {
+    background: var(--brand-ink);
+    color: var(--brand-ivory);
+  }
+  .on-ivory .btn-primary:hover { background: #22275a; }
+  .on-ivory .btn-ghost {
+    color: var(--brand-ink);
+    border: 1px solid rgba(24, 27, 60, 0.22);
+  }
+  .on-ivory .btn-ghost:hover { background: rgba(24, 27, 60, 0.05); }
+
+  /* Chips — subtle translucent ivory for dark surfaces. */
   .chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/85;
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm;
+    background: rgba(244, 236, 220, 0.06);
+    border: 1px solid rgba(244, 236, 220, 0.14);
+    color: rgba(244, 236, 220, 0.85);
   }
-  .chip-light {
-    @apply inline-flex items-center gap-2 rounded-full border border-navy-950/10 bg-white px-4 py-2 text-sm text-navy-950/80;
+  .chip-light { @apply chip; }
+  .on-ivory .chip {
+    background: rgba(24, 27, 60, 0.04);
+    border: 1px solid rgba(24, 27, 60, 0.12);
+    color: rgba(24, 27, 60, 0.85);
   }
+
+  /* --- World-dot overlays — Ivory-tinted so they read on Espresso. --- */
   .world-dots {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(244, 236, 220, 0.12) 1px, transparent 1px);
     background-size: 14px 14px;
     background-position: 0 0;
     mask-image: url("/world-mask.svg");
@@ -60,7 +159,7 @@ body {
     -webkit-mask-position: center;
   }
   .world-dots-light {
-    background-image: radial-gradient(rgba(10, 26, 64, 0.18) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(24, 27, 60, 0.22) 1px, transparent 1px);
     background-size: 14px 14px;
     mask-image: url("/world-mask.svg");
     -webkit-mask-image: url("/world-mask.svg");
@@ -70,48 +169,64 @@ body {
     -webkit-mask-size: 100% 100%;
   }
   .dotted-bg {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(244, 236, 220, 0.12) 1px, transparent 1px);
     background-size: 16px 16px;
   }
   .dotted-bg-light {
-    background-image: radial-gradient(rgba(10, 26, 64, 0.22) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(24, 27, 60, 0.22) 1px, transparent 1px);
     background-size: 16px 16px;
   }
+
   .scrollbar-hide::-webkit-scrollbar { display: none; }
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 }
 
-/* Marquee */
+/* --- Animations kept from before --- */
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  to   { transform: rotate(360deg); }
 }
 .animate-spin-slow { animation: spin-slow 60s linear infinite; }
 
 @keyframes pulse-dot {
   0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.15); }
+  50%      { opacity: 1;   transform: scale(1.15); }
 }
 .animate-pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
 
 @keyframes ping-dot {
-  0% { transform: scale(1); opacity: 0.9; }
+  0%        { transform: scale(1);   opacity: 0.9; }
   80%, 100% { transform: scale(4.2); opacity: 0; }
 }
 .animate-ping-dot { animation: ping-dot 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
 
 @keyframes beam-flow {
-  0% { transform: translateY(-100%); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateY(100%); opacity: 0; }
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(100%);  opacity: 0; }
 }
 
 @keyframes ring-emit {
   0%   { transform: translate(-50%, -50%) scale(0.35); opacity: 0; }
   15%  { opacity: 0.6; }
-  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1.5);  opacity: 0; }
 }
-.ring-emit {
-  animation: ring-emit 4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+.ring-emit { animation: ring-emit 4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite; }
+
+/* Preloader pill-ring comet — short bright flash, long dim trail. Each
+   pill is staggered by -i * (duration / N) so the bright head rotates
+   around the ring. Opacity-only so inline transform (rotate + translate)
+   is preserved. */
+@keyframes preloader-pulse {
+  0%   { opacity: 1; }
+  8%   { opacity: 1; }
+  25%  { opacity: 0.12; }
+  100% { opacity: 0.12; }
+}
+
+/* Gold core — slow, subtle breath (never competes with the comet). */
+@keyframes preloader-core-pulse {
+  0%, 100% { opacity: 1;   transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 0.8; transform: translate(-50%, -50%) scale(0.92); }
 }

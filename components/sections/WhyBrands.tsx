@@ -45,7 +45,7 @@ export default function WhyBrands() {
             Why brands<br />choose <span className="text-brand-blue">Telesix.</span>
           </h2>
           <div className="text-[10px] tracking-[0.22em] text-navy-950/50 uppercase hidden md:block">
-            New York · 11:04 AM | Gurugram · 9:34 PM
+            New York · 11:04 AM | Bengaluru · 9:34 PM
           </div>
         </div>
 

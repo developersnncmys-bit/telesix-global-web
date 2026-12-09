@@ -72,7 +72,7 @@ export default function CustomerNeedsHelp() {
   const phoneRotate = useTransform(scrollYProgress, [0, 1], [8, 2]);
 
   return (
-    <section id="day" ref={ref} className="relative bg-navy-950" style={{ height: "300vh" }}>
+    <section id="day" ref={ref} className="relative" style={{ height: "300vh" }}>
       <div className="sticky top-0 h-screen w-full flex items-center overflow-hidden pt-24">
         <WorldMapBackground className="absolute inset-0 w-full h-full" />
 
