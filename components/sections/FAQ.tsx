@@ -7,14 +7,33 @@ import { useSharedLightDark } from "../SharedLightDarkProvider";
 
 const faqs = [
   {
-    q: "How does Telesix combine AI and people?",
-    a: "The AI handles repetitive questions instantly, and writes a handover note for every complex case so your customer never repeats themselves.",
+    q: "What SLAs do you commit to, and how are they reported?",
+    a: "Service-level agreements are set per engagement — typical commitments cover first-response time, resolution time, quality score and compliance adherence. Reported every week to your named sponsor; a monthly outcome narrative rolls up the four-week pattern with variance commentary.",
   },
-  { q: "Can you work in our brand voice?", a: "Yes — we train the AI on your tone, policies and help center before go-live." },
-  { q: "Which channels do you support?", a: "Voice, chat, email, and in-app messaging. We can add SMS and WhatsApp on request." },
-  { q: "How fast can you start?", a: "Most pilots launch in 2–3 weeks. A full ramp takes 4–8 weeks depending on channel mix." },
-  { q: "How is pricing calculated?", a: "Outcome based: you pay per resolved conversation or qualified lead. A flat retainer covers the delivery manager." },
-  { q: "How do you keep our customer data secure?", a: "SOC 2-aligned controls, access-restricted floors, no personal phones on the floor, and region-locked data processing." },
+  {
+    q: "What is your security and compliance posture?",
+    a: "SOC 2 Type II controls, ISO 27001-aligned information security, PCI DSS for payment flows, and HIPAA-aligned handling for healthcare engagements. Access-restricted floors, role-based access control, no personal devices on the delivery floor, and region-locked data processing by default.",
+  },
+  {
+    q: "How do you handle data residency across regions?",
+    a: "Data is processed in the region of your choice — US, EU, UK, India, Philippines — with no cross-border transfer unless contractually authorised. Delivery centres in each region are staffed locally; follow-the-sun handovers pass workload metadata only, never raw customer data.",
+  },
+  {
+    q: "What's the onboarding and transition timeline?",
+    a: "Most engagements reach steady-state inside 90 days — pilot in 2–3 weeks, phased ramp over 6–10 weeks, full operational handover by day 90. Each milestone has a named deliverable and a documented sign-off; no big-bang cutovers.",
+  },
+  {
+    q: "How does your commercial model work?",
+    a: "Three options: per-seat (traditional FTE pricing), per-outcome (resolved conversation, qualified lead, processed record), or hybrid (seat-covered baseline + outcome-based upside). Delivery management is always a flat retainer so ownership isn't tied to volume.",
+  },
+  {
+    q: "Do you offshore, nearshore or onshore?",
+    a: "All three — you pick the mix. Onshore for regulated-sector escalations and premium brand voice; nearshore for timezone-aligned mid-market work; offshore for scale economics on back-office processing. Most clients run a blended delivery footprint by capability.",
+  },
+  {
+    q: "How do you integrate with our existing tech stack?",
+    a: "Standard connectors into every major CRM, telephony platform, ticketing system and data warehouse — plus API-first integration for in-house tooling. Our AI layer sits alongside your stack, not inside it; no forced platform migrations.",
+  },
 ];
 
 export default function FAQ() {
@@ -28,7 +47,7 @@ export default function FAQ() {
   const { textStrong, textAccent, textMuted, textFaint, divider, dotsLightOpacity, dotsDarkOpacity } = theme;
 
   return (
-    <section id="dark-again" className="relative py-28 overflow-hidden">
+    <section id="dark-again" className="relative py-28 overflow-hidden" style={{ background: "#000000" }}>
       {/* Dark-state gradient — sits ABOVE the provider's flat Espresso fill
           and BELOW the dot overlays, so the section matches the body's
           Espresso→black gradient once the shared light→dark snap resolves.
@@ -53,12 +72,12 @@ export default function FAQ() {
             anchored while the long list scrolls. */}
         <div className="lg:col-span-3 lg:sticky lg:top-28">
           <motion.h2
-            style={{ color: textStrong, fontFamily: "var(--font-hero), system-ui, sans-serif" }}
-            className="text-[72px] md:text-[96px] leading-[0.95] tracking-[-0.03em] font-bold"
+            style={{ fontFamily: "var(--font-hero), system-ui, sans-serif" }}
+            className="text-[72px] md:text-[96px] leading-[0.95] tracking-[-0.03em] font-bold bg-gradient-to-r from-[#3D50D0] to-white bg-clip-text text-transparent"
           >
             F.A.Q
           </motion.h2>
-          <motion.p style={{ color: textMuted }} className="mt-6 max-w-[220px] text-sm leading-relaxed">
+          <motion.p style={{ color: "rgba(255,255,255,0.65)" }} className="mt-6 max-w-[220px] text-sm leading-relaxed">
             Straightforward answers, so you can move forward with confidence.
           </motion.p>
         </div>
@@ -78,11 +97,11 @@ export default function FAQ() {
                   onClick={() => setOpen(isOpen ? null : i)}
                   className="w-full flex items-center gap-6 py-5 text-left"
                 >
-                  <motion.span style={{ color: textFaint }} className="text-[11px] tracking-[0.2em] w-8">
+                  <motion.span style={{ color: "rgba(255,255,255,0.5)" }} className="text-[11px] tracking-[0.2em] w-8">
                     {String(i + 1).padStart(2, "0")}
                   </motion.span>
                   <motion.span
-                    style={{ color: textStrong }}
+                    style={{ color: "#FFFFFF" }}
                     className={`flex-1 text-[16px] ${isOpen ? "font-semibold" : "font-normal"}`}
                   >
                     {f.q}
@@ -92,14 +111,14 @@ export default function FAQ() {
                   <motion.span
                     aria-hidden
                     style={{
-                      backgroundColor: isOpen ? textStrong : "transparent",
-                      borderColor: textFaint,
+                      backgroundColor: isOpen ? "#FFFFFF" : "transparent",
+                      borderColor: "rgba(255,255,255,0.5)",
                     }}
                     className={`inline-block rounded-full border ${isOpen ? "w-2.5 h-2.5" : "w-1.5 h-1.5"}`}
                   />
                 </button>
                 {isOpen && (
-                  <motion.div style={{ color: textMuted }} className="pb-6 pl-14 pr-8 text-[13px] leading-relaxed">
+                  <motion.div style={{ color: "rgba(255,255,255,0.65)" }} className="pb-6 pl-14 pr-8 text-[13px] leading-relaxed">
                     {f.a}
                   </motion.div>
                 )}
@@ -112,7 +131,7 @@ export default function FAQ() {
             a caption, not a second CTA. */}
         <div className="lg:col-span-3 lg:sticky lg:top-28">
           <motion.p
-            style={{ color: textStrong }}
+            style={{ color: "#FFFFFF" }}
             className="text-[15px] leading-[1.45] max-w-[220px]"
           >
             Still have questions? Our team is here to help.

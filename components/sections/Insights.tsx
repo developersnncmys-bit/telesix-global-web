@@ -5,9 +5,10 @@ import WorldMapBackground from "../WorldMapBackground";
 import { useSharedLightDark } from "../SharedLightDarkProvider";
 
 const posts = [
-  { date: "Nov 24, 2026", title: "AI agents or human agents? Why the answer is both", tag: "AI OPERATIONS" },
-  { date: "Nov 18, 2026", title: "Outcome based pricing, explained for support leaders", tag: "PRICING" },
-  { date: "Nov 12, 2026", title: "How to plan a 90-day support transition", tag: "OPERATIONS" },
+  { date: "Dec 02, 2026", title: "AI agents in regulated industries: what the governance frameworks actually require", tag: "COMPLIANCE" },
+  { date: "Nov 24, 2026", title: "The first-hour paradox: why real-time payment ops need hybrid resolution", tag: "BANKING" },
+  { date: "Nov 18, 2026", title: "Outcome-based commercials — a procurement playbook for BPO contracts", tag: "PROCUREMENT" },
+  { date: "Nov 12, 2026", title: "Planning a 90-day support transition without a cutover weekend", tag: "OPERATIONS" },
 ];
 
 export default function Insights() {
@@ -21,9 +22,9 @@ export default function Insights() {
   const { textStrong, textAccent, textMuted, textFaint, divider, dotsLightOpacity, dotsDarkOpacity } = theme;
 
   return (
-    <section className="relative py-24">
-      {/* Background color comes from the shared provider; sections themselves
-          are transparent so the single bg layer is visible through them. */}
+    <section className="relative py-24" style={{ background: "#000000" }}>
+      {/* Hard black bg so the shared ScrollBackground/hero streaks don't
+          bleed through this section. */}
       <motion.div style={{ opacity: dotsLightOpacity }} className="absolute inset-0">
         <WorldMapBackground className="absolute inset-0 w-full h-full" dotFill="#181B3C" dotOpacity={0.045} />
       </motion.div>
@@ -34,12 +35,12 @@ export default function Insights() {
         {/* Left — "INSIGHTS" wordmark + subcopy, matching the FAQ lockup. */}
         <div className="lg:col-span-3 lg:sticky lg:top-28">
           <motion.h2
-            style={{ color: textStrong, fontFamily: "var(--font-hero), system-ui, sans-serif" }}
-            className="text-[72px] md:text-[96px] leading-[0.95] tracking-[-0.03em] font-bold"
+            style={{ fontFamily: "var(--font-hero), system-ui, sans-serif" }}
+            className="text-[72px] md:text-[96px] leading-[0.95] tracking-[-0.03em] font-bold bg-gradient-to-r from-[#3D50D0] to-white bg-clip-text text-transparent"
           >
             Insights
           </motion.h2>
-          <motion.p style={{ color: textMuted }} className="mt-6 max-w-[220px] text-sm leading-relaxed">
+          <motion.p style={{ color: "rgba(255,255,255,0.65)" }} className="mt-6 max-w-[220px] text-sm leading-relaxed">
             What&apos;s changing in customer experience, in short.
           </motion.p>
         </div>
@@ -53,13 +54,13 @@ export default function Insights() {
               style={{ borderColor: divider }}
               className="group flex items-center gap-6 py-5 transition cursor-pointer"
             >
-              <motion.div style={{ color: textFaint }} className="text-[11px] tracking-[0.2em] uppercase w-24">
+              <motion.div style={{ color: "rgba(255,255,255,0.5)" }} className="text-[11px] tracking-[0.2em] uppercase w-24">
                 {p.date}
               </motion.div>
-              <motion.div style={{ color: textStrong }} className="flex-1 text-[15px] font-medium">
+              <motion.div style={{ color: "#FFFFFF" }} className="flex-1 text-[15px] font-medium">
                 {p.title}
               </motion.div>
-              <motion.div style={{ color: textFaint }} className="text-[10px] tracking-[0.2em] hidden md:block">
+              <motion.div style={{ color: "rgba(255,255,255,0.5)" }} className="text-[10px] tracking-[0.2em] hidden md:block">
                 {p.tag}
               </motion.div>
               <motion.span
@@ -74,7 +75,7 @@ export default function Insights() {
         {/* Right — single CTA, styled as a light caption + uppercase link so
             it mirrors the FAQ's contact column. */}
         <div className="lg:col-span-3 lg:sticky lg:top-28">
-          <motion.p style={{ color: textStrong }} className="text-[15px] leading-[1.45] max-w-[220px]">
+          <motion.p style={{ color: "#FFFFFF" }} className="text-[15px] leading-[1.45] max-w-[220px]">
             A longer read on each topic, in the full archive.
           </motion.p>
           <motion.a

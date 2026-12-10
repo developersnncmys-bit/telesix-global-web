@@ -97,29 +97,6 @@ export default function Preloader() {
       }}
       aria-hidden
     >
-      {/* Sapphire + amethyst atmospheric glows — same treatment as the
-          IntelligenceAndPeople / MorningReport sections. */}
-      <div
-        className="pointer-events-none absolute -top-60 -left-60 rounded-full"
-        style={{
-          width: 900,
-          height: 900,
-          background:
-            "radial-gradient(circle, rgba(61, 80, 208, 0.28) 0%, rgba(61, 80, 208, 0.08) 40%, transparent 70%)",
-          filter: "blur(40px)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute -bottom-72 -right-60 rounded-full"
-        style={{
-          width: 900,
-          height: 900,
-          background:
-            "radial-gradient(circle, rgba(101, 65, 187, 0.22) 0%, rgba(101, 65, 187, 0.06) 40%, transparent 70%)",
-          filter: "blur(40px)",
-        }}
-      />
-
       <div className="relative flex flex-col items-center" style={{ gap: 40 }}>
         {/* Brand mark — six jewel nodes + Royal Gold core, exact construction. */}
         <div

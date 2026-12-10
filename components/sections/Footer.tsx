@@ -71,7 +71,7 @@ export default function Footer() {
   return (
     <footer
       className="relative pt-10 pb-6"
-      style={{ background: "var(--brand-ivory)", color: "var(--brand-ink)" }}
+      style={{ background: "#FFFFFF", color: "var(--brand-ink)" }}
     >
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10">
         {/* Row 1 — oversized brand lockup. logo1.png is the dark wordmark

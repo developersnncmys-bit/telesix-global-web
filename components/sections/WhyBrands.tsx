@@ -2,80 +2,64 @@
 
 import { motion } from "framer-motion";
 
-/* Each reason carries the colour of the capability / core value it
-   expresses. Brand doc §2.1 + §4.3: each capability keeps its colour
-   everywhere it appears, so these jewel markers tie the "why" back
-   to the six-node mark. */
+/* WhyBrands — mono white/glass theme.
+   All jewel colours stripped. Cards are frosted white glass, headings
+   and proof lines render in white/ivory, left accent bar is a subtle
+   white line. Six reasons still carry their numbered identity (01–06)
+   but visually read as one unified set rather than a jewel palette
+   swatch. */
 const points = [
   {
     num: "01",
-    title: "One point of contact",
+    title: "Single accountable owner",
     body:
-      "A dedicated delivery manager owns your account, from transition to every weekly report.",
-    proof: "One owner. Six capabilities.",
-    color: "#3D50D0", // Sapphire · Contact Centre & CX
+      "One named delivery manager owns your SLA from transition to the weekly scorecard — no vendor-management overhead, no finger-pointing across teams.",
+    proof: "One owner. One invoice.",
   },
   {
     num: "02",
-    title: "A named AI capability",
+    title: "Enterprise AI, in production",
     body:
-      "AI that reads, routes and resolves, working alongside trained people — not instead of them.",
+      "Our AI resolves customer conversations and processes transactions today, in regulated industries — with full audit trails and human-in-the-loop by default.",
     proof: "Human expertise. AI scale.",
-    color: "#6541BB", // Amethyst · Artificial Intelligence
   },
   {
     num: "03",
-    title: "Outcome based pricing",
+    title: "Outcome-based commercials",
     body:
-      "Pay for results such as resolved conversations and qualified leads, not just seats.",
+      "Pricing tied to resolved conversations, qualified leads and processed records — so you pay for what moved the business, not for chairs filled.",
     proof: "You buy outcomes, not hours.",
-    color: "#9C2A4C", // Ruby · Transaction Processing
   },
   {
     num: "04",
-    title: "Fast, measured transition",
+    title: "Live inside a quarter",
     body:
-      "A clear week-by-week ramp-up plan, so your customers never feel the switch.",
-    proof: "Live inside a quarter.",
-    color: "#C8A855", // Royal Gold · Digital Transformation & Automation
+      "A measured week-by-week transition plan with named milestones and clean handovers at each stage. No big-bang cutovers, no unmonitored risk.",
+    proof: "90 days to steady-state.",
   },
   {
     num: "05",
-    title: "Quality you can measure",
+    title: "Weekly scorecard, not quarterly review",
     body:
-      "Satisfaction, resolution time and first contact resolution — reported every week.",
-    proof: "Weekly scorecard, not quarterly review.",
-    color: "#437A8F", // Teal Stone · Analytics & Intelligence
+      "Satisfaction, resolution time and first-contact resolution reported every week to your named sponsor — with a monthly outcome narrative you can take upstairs.",
+    proof: "Weekly sign-off. Monthly narrative.",
   },
   {
     num: "06",
-    title: "Security by design",
+    title: "Compliance-first, from day one",
     body:
-      "Controlled access, clean-desk floors and careful data handling, designed in from day one.",
+      "Clean-desk floors, role-based access, SOC 2 and ISO-aligned controls and sector-specific governance — baked into the delivery pattern, not retro-fitted later.",
     proof: "Governance before go-live.",
-    color: "#488865", // Emerald · Trust, Safety & Compliance
   },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/* --- WhyBrands — redesigned.
-       Clean non-sticky section with a proper 3×2 grid. Cards stagger in
-       once on viewport entry (whileInView) instead of being tied to
-       scrollYProgress — so the grid STAYS aligned at every scroll
-       position (the previous scroll-driven Y stagger made cards float
-       at different heights depending on scroll, which looked messy).
-
-       Each row of 3 is one visual "band" — numbered index on the left,
-       jewel vertical accent bar beside it, then title + body + proof
-       stacked. Frosted dark fill with a thin jewel border and soft
-       outer bloom keeps the brand palette signature visible. */
-
 export default function WhyBrands() {
   return (
     <section className="relative py-32">
       <div className="relative mx-auto max-w-[1360px] px-6 lg:px-10 lg:pr-[140px]">
-        {/* Section header — centered stack: eyebrow → headline → pull-quote → description. */}
+        {/* Section header — centered stack: eyebrow → headline → description. */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -83,25 +67,22 @@ export default function WhyBrands() {
           transition={{ duration: 0.8, ease: EASE }}
           className="flex flex-col items-center text-center"
         >
-          <div className="text-eyebrow mb-5" style={{ color: "#C8A855" }}>
+          <div className="text-eyebrow mb-5" style={{ color: "#FFFFFF" }}>
             Why Telesix
           </div>
           <h2
-            className="headline text-[44px] md:text-[64px] lg:text-[72px] text-brand-ivory leading-[1.02] tracking-[-0.02em] max-w-[1100px]"
+            className="headline text-[44px] md:text-[64px] lg:text-[72px] text-white leading-[1.02] tracking-[-0.02em] max-w-[1100px]"
             style={{ fontWeight: 800 }}
           >
             Why brands choose{" "}
-            <span style={{ color: "#9C2A4C" }} className="font-light">
+            <span className="font-extrabold bg-gradient-to-r from-[#3D50D0] to-[#488865] bg-clip-text text-transparent">
               Telesix.
             </span>
           </h2>
-          <p
-            className="mt-5 italic text-[16px] md:text-[18px] leading-snug"
-            style={{ color: "#9C2A4C" }}
-          >
+          <p className="mt-5 text-[16px] md:text-[18px] leading-snug text-white/70">
             &ldquo;Six reasons, one accountable partner.&rdquo;
           </p>
-          <p className="mt-6 text-brand-ivory/65 text-[15px] md:text-[16px] leading-[1.7] max-w-[620px] font-light">
+          <p className="mt-6 text-white/65 text-[15px] md:text-[16px] leading-[1.7] max-w-[620px] font-light">
             Enterprises pick Telesix when they want human expertise and
             intelligent automation held together by one named owner — and
             the six reasons below are how that promise shows up, week after
@@ -109,9 +90,7 @@ export default function WhyBrands() {
           </p>
         </motion.div>
 
-        {/* 3×2 grid — one-time stagger reveal on viewport entry. Each
-            card fades + rises + scales up slightly, delayed per index
-            so they cascade in. */}
+        {/* 3×2 grid — one-time stagger reveal on viewport entry. */}
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {points.map((p, i) => (
             <motion.article
@@ -127,54 +106,46 @@ export default function WhyBrands() {
               whileHover={{ y: -6 }}
               className="group relative rounded-2xl overflow-hidden"
               style={{
-                perspective: 1000,
-                transformStyle: "preserve-3d",
-                background: "rgba(14, 10, 18, 0.5)",
-                border: `1px solid ${p.color}40`,
+                // Frosted white glass — translucent ivory fill, thin
+                // white border, soft backdrop blur. No jewel tint.
+                background: "rgba(255, 255, 255, 0.06)",
+                border: "1px solid rgba(255, 255, 255, 0.15)",
                 backdropFilter: "blur(16px)",
                 WebkitBackdropFilter: "blur(16px)",
-                boxShadow: `0 20px 60px -30px ${p.color}55, inset 0 1px 0 rgba(255,255,255,0.05)`,
+                boxShadow:
+                  "0 20px 40px -20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08)",
               }}
             >
-              {/* Vertical jewel accent bar — runs down the left side of
-                  the card, colour-coding each reason. */}
+              {/* Vertical white accent bar — runs down the left side,
+                  thickens slightly on hover. Index-neutral. */}
               <span
                 aria-hidden
-                className="absolute left-0 top-0 bottom-0 w-[3px] transition-all duration-500 group-hover:w-[5px]"
+                className="absolute left-0 top-0 bottom-0 w-[2px] transition-all duration-500 group-hover:w-[3px]"
                 style={{
-                  background: p.color,
-                  boxShadow: `0 0 18px ${p.color}aa`,
+                  background: "rgba(255, 255, 255, 0.4)",
                 }}
               />
 
               <div className="relative p-7 pl-9">
-                <h3 className="text-brand-ivory font-semibold text-[20px] leading-tight mt-3">
+                <h3 className="text-white font-semibold text-[20px] leading-tight mt-3">
                   {p.title}
                 </h3>
-                <p className="mt-3 text-brand-ivory/65 text-[13.5px] leading-[1.65]">
+                <p className="mt-3 text-white/65 text-[13.5px] leading-[1.65]">
                   {p.body}
                 </p>
                 <div className="mt-6 pt-4 border-t border-white/10">
-                  <span
-                    className="text-[10.5px] tracking-[0.22em] uppercase font-semibold"
-                    style={{ color: p.color }}
-                  >
+                  <span className="text-[10.5px] tracking-[0.22em] uppercase font-semibold text-white/85">
                     {p.proof}
                   </span>
                 </div>
               </div>
-
-              {/* Subtle corner glow on hover */}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -bottom-20 -right-20 h-48 w-48 rounded-full opacity-0 group-hover:opacity-35 transition-opacity duration-500 blur-3xl"
-                style={{ background: p.color }}
-              />
             </motion.article>
           ))}
         </div>
 
-        {/* Six jewel strip — brand doc pg 33 quiet signature */}
+        {/* Six-dot strip — brand doc pg 33 quiet signature, now in
+            uniform white so it reads as a structural accent rather than
+            a palette swatch. */}
         <motion.div
           initial={{ opacity: 0, scaleX: 0 }}
           whileInView={{ opacity: 1, scaleX: 1 }}
@@ -182,16 +153,13 @@ export default function WhyBrands() {
           transition={{ duration: 1, delay: 0.3, ease: EASE }}
           className="mt-14 flex items-center justify-center origin-center"
         >
-          <div className="flex gap-[2px] rounded-full overflow-hidden w-[220px] h-[4px]">
-            {[
-              "#3D50D0",
-              "#6541BB",
-              "#9C2A4C",
-              "#C8A855",
-              "#488865",
-              "#437A8F",
-            ].map((c) => (
-              <span key={c} className="flex-1" style={{ background: c }} />
+          <div className="flex gap-[3px] rounded-full overflow-hidden w-[220px] h-[4px]">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <span
+                key={i}
+                className="flex-1"
+                style={{ background: "rgba(255, 255, 255, 0.45)" }}
+              />
             ))}
           </div>
         </motion.div>

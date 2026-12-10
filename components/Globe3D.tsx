@@ -10,7 +10,7 @@
  *   ✅ Continents       → Raised bronze / muted Royal Gold       — Stage 2
  *   ✅ Rim halo         → Royal Gold Fresnel atmosphere          — Stage 3
  *   ✅ Cities           → Illuminated Royal Gold points           — Stage 4
- *   ✅ Hub              → Bengaluru glow + pulse rings             — Stage 5
+ *   ✅ Hub              → Gurugram glow + pulse rings             — Stage 5
  *   ✅ Signal journeys  → Jewel-tone in / Royal Gold return       — Stage 6
  *   ✅ Camera           → Scroll-driven cinematic push-in         — Stage 7
  */
@@ -470,7 +470,7 @@ function ContinentParticles() {
    Each is a small MeshBasicMaterial sphere (fully lit, always visible
    regardless of the lighting rig) at the real lat/lon.
 
-   Bengaluru is rendered with a brighter, slightly larger marker — this
+   Gurugram is rendered with a brighter, slightly larger marker — this
    is the Telesix hub. Stage 5 will layer the pulse rings + glow onto it.
 ===================================================================== */
 const CITIES: { name: string; lat: number; lon: number }[] = [
@@ -485,7 +485,7 @@ const CITIES: { name: string; lat: number; lon: number }[] = [
   { name: "Tokyo",        lat:  35.68, lon: 139.69 },
   { name: "Sydney",       lat: -33.87, lon: 151.21 },
 ];
-const BENGALURU = { lat: 12.97, lon: 77.59 };
+const GURUGRAM = { lat: 28.46, lon: 77.03 };
 const CITY_SURFACE_R = 1.014; // Just above continents (1.008).
 
 function CityPoint({ lat, lon }: { lat: number; lon: number }) {
@@ -552,7 +552,7 @@ function CityMarker({ name, lat, lon }: { name: string; lat: number; lon: number
 }
 
 /* =====================================================================
-   BENGALURU HUB — the "Telesix" node. Brighter core + three pulse rings
+   GURUGRAM HUB — the "Telesix" node. Brighter core + three pulse rings
    that expand outward, lying tangent to the sphere surface.
 ===================================================================== */
 
@@ -580,7 +580,7 @@ function PulseRing({
     //   Peak opacity 0.55 — subtle but clearly visible against the dark body.
     //   zoomFade multiplier — ring fades out as the camera pushes in
     //   (SCROLL_STATE.pushIn) so it doesn't fill the whole viewport
-    //   during the Bengaluru close-up. Fully hidden by pushIn ≥ 0.5.
+    //   during the Gurugram close-up. Fully hidden by pushIn ≥ 0.5.
     const ease = (1 - t) * (1 - t);
     const zoomFade = Math.max(0, 1 - SCROLL_STATE.pushIn * 2);
     const scale   = 1 + t * 1.2;
@@ -614,7 +614,7 @@ const EARTH_STATE = {
   yaw: 0,
   /** Set by the scheduler whenever the active scenario changes. Earth
    *  smoothly lerps `yaw` toward this value so the active origin city
-   *  AND Bengaluru both stay visible on the front hemisphere. */
+   *  AND Gurugram both stay visible on the front hemisphere. */
   targetYaw: -(30 * Math.PI) / 180,
 };
 
@@ -650,11 +650,11 @@ function globeLabelStyle(_isHub: boolean): React.CSSProperties {
   };
 }
 
-function BengaluruHub() {
-  const pos = useMemo(() => latLonToVec3(BENGALURU.lat, BENGALURU.lon, CITY_SURFACE_R), []);
+function GurugramHub() {
+  const pos = useMemo(() => latLonToVec3(GURUGRAM.lat, GURUGRAM.lon, CITY_SURFACE_R), []);
   const [visible, setVisible] = useState(true);
 
-  // Hide the hub label when Bengaluru rotates behind the globe.
+  // Hide the hub label when Gurugram rotates behind the globe.
   useFrame(() => {
     const yRot = EARTH_STATE.yaw;
     const cosY = Math.cos(yRot);
@@ -663,7 +663,7 @@ function BengaluruHub() {
     setVisible(worldZ > 0.15);
   });
   // Orient the rings so their local +Z axis points along the surface
-  // outward normal — makes them lie flat on the sphere at Bengaluru.
+  // outward normal — makes them lie flat on the sphere at Gurugram.
   const quat = useMemo(() => {
     const normal = pos.clone().normalize();
     return new THREE.Quaternion().setFromUnitVectors(
@@ -699,7 +699,7 @@ function BengaluruHub() {
           >
             <div style={globeLabelStyle(true)}>
               <span style={{ color: "#C8A855" }}>Telesix</span>
-              {" · Bengaluru"}
+              {" · Gurugram"}
             </div>
           </Html>
         )}
@@ -714,11 +714,11 @@ function Cities() {
   // Persistent gold markers + name pills for every city in the globe's
   // CITIES roster (all 10) — not just the 6 scenario origins — so the
   // globe reads as a dense named network (United Carriers reference)
-  // regardless of which scenarios are currently animating. Bengaluru
+  // regardless of which scenarios are currently animating. Gurugram
   // stays as the hub anchor.
   return (
     <>
-      <BengaluruHub />
+      <GurugramHub />
       {CITIES.map((c) => (
         <CityMarker key={c.name} name={c.name} lat={c.lat} lon={c.lon} />
       ))}
@@ -730,14 +730,14 @@ function Cities() {
    SIGNAL NETWORK — two-way journeys for each of the six capabilities.
 
    For every city:
-     1. Precompute a great-circle arc to Bengaluru, raised above the
+     1. Precompute a great-circle arc to Gurugram, raised above the
         sphere (sin-curve lift so the midpoint hovers highest).
      2. Draw the arc as a faint Royal Gold tube — always visible, hints
         at the network.
      3. Animate a signal particle through a four-phase cycle:
-        a. INCOMING  — jewel-tone particle travels from city → Bengaluru.
+        a. INCOMING  — jewel-tone particle travels from city → Gurugram.
         b. HUB PAUSE — brief moment while the hub "processes".
-        c. OUTGOING  — Royal Gold particle travels back from Bengaluru
+        c. OUTGOING  — Royal Gold particle travels back from Gurugram
                        → the originating city.
         d. REST      — invisible until the next cycle.
 
@@ -857,7 +857,7 @@ function ArcPath({
 
      • ONE primary event at a time, with a visible label floating near
        the origin city ("Customer enquiry · New York"), a bright arc and
-       a jewel-coloured signal that travels to Bengaluru, pauses, then
+       a jewel-coloured signal that travels to Gurugram, pauses, then
        returns as a Royal Gold response ("Query resolved").
      • TWO secondary events at any given moment — same arc + signal but
        dimmer and label-less, so there's background activity without
@@ -1088,7 +1088,7 @@ function PrimaryEvent({ link }: { link: EventLink }) {
 
       {/* Travelling comet head — bright white core + soft white glow.
           Kept small so the signal still reads as a pin even at the
-          Bengaluru close-up zoom. */}
+          Gurugram close-up zoom. */}
       <group ref={group} visible={false}>
         <mesh>
           <sphereGeometry args={[0.007, 16, 16]} />
@@ -1108,7 +1108,7 @@ function PrimaryEvent({ link }: { link: EventLink }) {
 
       {/* Comet trail — thin white dots trailing the head, falling off
           in both size and opacity. Base radius 0.004 so the trail stays
-          hair-thin even when the camera zooms in on Bengaluru. */}
+          hair-thin even when the camera zooms in on Gurugram. */}
       {Array.from({ length: PRIMARY_TRAIL_LEN }).map((_, i) => {
         const falloff = 1 - i / PRIMARY_TRAIL_LEN;
         return (
@@ -1226,7 +1226,7 @@ function SecondaryEvent({
 
 function SignalNetwork() {
   const dstN = useMemo(
-    () => latLonToVec3(BENGALURU.lat, BENGALURU.lon, 1).normalize(),
+    () => latLonToVec3(GURUGRAM.lat, GURUGRAM.lon, 1).normalize(),
     [],
   );
   const links = useMemo(() => buildEventLinks(dstN), [dstN]);
@@ -1258,13 +1258,13 @@ function SignalNetwork() {
     ACTIVE_SCENARIO.outcome = primary.labels.outcome;
     ACTIVE_SCENARIO.utcOffsetHoursFromNY =
       CITY_UTC_OFFSET_FROM_NY[primary.name] ?? 0;
-    // Compute a target yaw that keeps BOTH the active city and Bengaluru
+    // Compute a target yaw that keeps BOTH the active city and Gurugram
     // comfortably on the front hemisphere — midpoint of their longitudes,
-    // biased toward Bengaluru (hub stays dominant).
+    // biased toward Gurugram (hub stays dominant).
     const srcC = CITIES.find((c) => c.name === primary.name);
     if (srcC) {
-      // Shortest-arc midpoint longitude between city and Bengaluru.
-      let dLon = BENGALURU.lon - srcC.lon;
+      // Shortest-arc midpoint longitude between city and Gurugram.
+      let dLon = GURUGRAM.lon - srcC.lon;
       if (dLon > 180) dLon -= 360;
       if (dLon < -180) dLon += 360;
       const midLon = srcC.lon + dLon * 0.65; // 65% biased toward hub
@@ -1532,15 +1532,15 @@ function Atmosphere() {
    Y-axis drift so landmasses stay planted on the globe.
 --------------------------------------------------------------------- */
 /**
- * Target yaw that brings Bengaluru (lat 12.97°N, lon 77.59°E) onto the
- * camera-facing +Z axis. Derived once: atan2(-x, z) of Bengaluru's unit
+ * Target yaw that brings Gurugram (lat 12.97°N, lon 77.59°E) onto the
+ * camera-facing +Z axis. Derived once: atan2(-x, z) of Gurugram's unit
  * vector ≈ -1.356 rad (≈ -77.7°). The push-in lerps the globe's Y rotation
  * to this value as the scroll advances.
  */
-const BENGALURU_TARGET_YAW = -1.356;
+const GURUGRAM_TARGET_YAW = -1.356;
 
 /* Push-in happens over this scroll range: before 0.43 the globe idles
-   freely, after 0.95 everything is fully locked on Bengaluru. */
+   freely, after 0.95 everything is fully locked on Gurugram. */
 const PUSH_IN_START = 0.15;
 // Push-in completes well before the Hero's end so the globe has fully
 // settled (pins released) BEFORE the next section slides over the top.
@@ -1555,11 +1555,11 @@ function smoothstep(t: number): number {
 }
 
 /** Initial yaw so the viewer first sees Europe/Africa/Middle East/India
- *  with Bengaluru just right of centre. Longitude 30°E ≈ Egypt/Turkey is
- *  framed on the +Z axis, Bengaluru (77°E) sits ~47° to the right. */
+ *  with Gurugram just right of centre. Longitude 30°E ≈ Egypt/Turkey is
+ *  framed on the +Z axis, Gurugram (77°E) sits ~47° to the right. */
 const INITIAL_YAW = -(30 * Math.PI) / 180; // ≈ -0.52 rad
 
-function Earth({ scrollRef }: { scrollRef: React.RefObject<number> }) {
+function Earth({ scrollRef, showCities = true, showArcs = true }: { scrollRef: React.RefObject<number>; showCities?: boolean; showArcs?: boolean }) {
   const globeRef = useRef<THREE.Group>(null);
   // Snapshot of rotation.y at the instant we cross into push-in phase,
   // so the lerp starts from wherever idle rotation happened to be.
@@ -1594,7 +1594,7 @@ function Earth({ scrollRef }: { scrollRef: React.RefObject<number> }) {
       return;
     }
 
-    // Push-in phase — lerp rotation from the snapshot to the Bengaluru
+    // Push-in phase — lerp rotation from the snapshot to the Gurugram
     // target along the shortest angular path.
     if (rotSnapshot.current === null) {
       rotSnapshot.current = globeRef.current.rotation.y;
@@ -1602,7 +1602,7 @@ function Earth({ scrollRef }: { scrollRef: React.RefObject<number> }) {
     const u = smoothstep((scroll - PUSH_IN_START) / (PUSH_IN_END - PUSH_IN_START));
     const start = rotSnapshot.current;
     // Shortest-path delta in (-π, π].
-    let dyaw = (BENGALURU_TARGET_YAW - start) % (Math.PI * 2);
+    let dyaw = (GURUGRAM_TARGET_YAW - start) % (Math.PI * 2);
     if (dyaw > Math.PI) dyaw -= Math.PI * 2;
     if (dyaw < -Math.PI) dyaw += Math.PI * 2;
     globeRef.current.rotation.y = start + dyaw * u;
@@ -1626,8 +1626,8 @@ function Earth({ scrollRef }: { scrollRef: React.RefObject<number> }) {
         />
       </mesh>
       <ContinentParticles />
-      <Cities />
-      <SignalNetwork />
+      {showCities && <Cities />}
+      {showArcs && <SignalNetwork />}
     </group>
   );
 }
@@ -1636,7 +1636,7 @@ function Earth({ scrollRef }: { scrollRef: React.RefObject<number> }) {
    CAMERA RIG — cinematic push-in. As scroll advances past PUSH_IN_START
    the camera dollies from the overview distance (z = 3.2) toward a
    close-up on the hub (z = 1.75), with a slight upward tilt that lifts
-   the lookAt target so Bengaluru's 28°N latitude ends up near the vertical
+   the lookAt target so Gurugram's 28°N latitude ends up near the vertical
    centre of the frame.
 ===================================================================== */
 function CameraRig({ scrollRef }: { scrollRef: React.RefObject<number> }) {
@@ -1669,7 +1669,7 @@ function CameraRig({ scrollRef }: { scrollRef: React.RefObject<number> }) {
     // Publish push-in progress so other components (hub pulse ring,
     // etc.) can fade based on close-up state.
     SCROLL_STATE.pushIn = u;
-    // Base path: overview → Bengaluru close-up.
+    // Base path: overview → Gurugram close-up.
     working.current.lerpVectors(startPos, endPos, u);
 
     const idleWeight = 1.0 - u;
@@ -1731,9 +1731,19 @@ function LightingRig() {
 type Globe3DProps = {
   scrollRef?: React.RefObject<HTMLElement | null>;
   scrollYProgress?: MotionValue<number>;
+  /** Override the world-space x-offset of the globe. Defaults to the
+   *  Hero's right-biased GLOBE_OFFSET_X. Pass 0 to render the globe
+   *  centred in its container (used by the Industries background). */
+  offsetX?: number;
+  /** Hide the city markers + Gurugram hub + name pills. Defaults to
+   *  true (Hero behaviour). Pass false for a plain globe backdrop. */
+  showCities?: boolean;
+  /** Hide the signal arc network. Defaults to true. */
+  showArcs?: boolean;
 };
 
-export default function Globe3D({ scrollYProgress }: Globe3DProps) {
+export default function Globe3D({ scrollYProgress, offsetX, showCities = true, showArcs = true }: Globe3DProps) {
+  const globeX = offsetX ?? GLOBE_OFFSET_X;
   /* Bridge Framer Motion's scroll MotionValue into a plain ref that the
      Three.js useFrame loop can poll each tick. Updating a ref doesn't
      re-render the Canvas, so the render loop stays cheap. */
@@ -1778,9 +1788,9 @@ export default function Globe3D({ scrollYProgress }: Globe3DProps) {
         {/* Globe scene translated to the right of world origin so it
             appears off-centre toward the viewport's right side (with
             the hero headline text on the left) — no DOM box required. */}
-        <group position={[GLOBE_OFFSET_X, 0, 0]}>
+        <group position={[globeX, 0, 0]}>
           <Atmosphere />
-          <Earth scrollRef={scrollRef} />
+          <Earth scrollRef={scrollRef} showCities={showCities} showArcs={showArcs} />
         </group>
         <CameraRig scrollRef={scrollRef} />
       </Canvas>
