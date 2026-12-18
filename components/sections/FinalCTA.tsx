@@ -98,7 +98,7 @@ export default function FinalCTA() {
           >
             Connect with our{" "}
             <span
-              className="font-extrabold bg-gradient-to-r from-[#3D50D0] to-[#488865] bg-clip-text text-transparent"
+              className="font-extrabold bg-gradient-to-r from-[#3D50D0] to-[#50C878] bg-clip-text text-transparent"
             >
               delivery team.
             </span>

@@ -59,21 +59,7 @@ export default function WhyBrands() {
   return (
     <section
       className="relative isolate py-16 lg:py-20"
-      style={{
-        background: `
-          radial-gradient(
-            ellipse at 50% 10%,
-            rgba(61, 80, 208, 0.08),
-            transparent 60%
-          ),
-          linear-gradient(
-            160deg,
-            #FFFFFF 0%,
-            #e4e8fa 50%,
-            #adc2eb 100%
-          )
-        `,
-      }}
+      style={{ background: "transparent" }}
     >
       <div className="relative mx-auto max-w-[1360px] px-6 lg:px-10">
 
@@ -87,26 +73,26 @@ export default function WhyBrands() {
         >
           <div
             className="text-eyebrow mb-5"
-            style={{ color: "#0B1221" }}
+            style={{ color: "#E4EDFF" }}
           >
             Why Telesix
           </div>
 
           <h2
-            className="headline text-[44px] md:text-[64px] lg:text-[72px] text-[#0B1221] leading-[1.02] tracking-[-0.02em] max-w-[1100px]"
+            className="headline text-[44px] md:text-[64px] lg:text-[72px] text-white leading-[1.02] tracking-[-0.02em] max-w-[1100px]"
             style={{ fontWeight: 800 }}
           >
             Why brands choose{" "}
-            <span className="font-extrabold bg-gradient-to-r from-[#3D50D0] to-[#488865] bg-clip-text text-transparent">
+            <span className="font-extrabold bg-gradient-to-r from-[#3D50D0] to-[#50C878] bg-clip-text text-transparent">
               Telesix.
             </span>
           </h2>
 
-          <p className="mt-5 text-[16px] md:text-[18px] leading-snug text-[#0B1221]/70">
+          <p className="mt-5 text-[16px] md:text-[18px] leading-snug text-white/60">
             &ldquo;Six reasons, one accountable partner.&rdquo;
           </p>
 
-          <p className="mt-6 text-black text-[15px] md:text-[16px] leading-[1.7] max-w-[680px] font-medium">
+          <p className="mt-6 text-white/75 text-[15px] md:text-[16px] leading-[1.7] max-w-[680px] font-medium">
             Enterprises pick Telesix when they want human expertise and
             intelligent automation held together by one named owner — and
             the six reasons below are how that promise shows up, week after
@@ -150,10 +136,10 @@ export default function WhyBrands() {
                   rounded-[10px]
                   p-6
                   lg:p-7
-                  bg-white/70
+                  bg-white/[0.04]
                   backdrop-blur-[12px]
                   border
-                  border-[#3D50D0]/20
+                  border-white/10
                   hover:border-[#3D50D0]
                   hover:bg-[#3D50D0]
                   transition-colors
@@ -171,8 +157,8 @@ export default function WhyBrands() {
                     rounded-full
                     shrink-0
                     mb-5
-                    bg-[#3D50D0]/10
-                    text-[#3D50D0]
+                    bg-white/10
+                    text-[#8FA0FF]
                     group-hover:bg-white
                     group-hover:text-[#3D50D0]
                     transition-colors
@@ -185,7 +171,7 @@ export default function WhyBrands() {
                 {/* Card title */}
                 <h3
                   className="
-                    text-[#0B1221]
+                    text-white
                     group-hover:text-white
                     font-semibold
                     text-[19px]
@@ -201,7 +187,7 @@ export default function WhyBrands() {
                 {/* Card description */}
                 <p
                   className="
-                    text-black
+                    text-white/70
                     group-hover:text-white
                     text-[14px]
                     leading-[1.7]
@@ -221,7 +207,7 @@ export default function WhyBrands() {
                       text-[12px]
                       font-medium
                       leading-[1.5]
-                      text-[#0B1221]
+                      text-white
                       group-hover:text-white
                       transition-colors
                       duration-300
@@ -242,7 +228,7 @@ export default function WhyBrands() {
                     aria-hidden="true"
                     className="
                       shrink-0
-                      text-[#0B1221]
+                      text-white
                       group-hover:text-white
                       group-hover:translate-x-1
                       transition-all

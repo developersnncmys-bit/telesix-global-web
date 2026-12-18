@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
-import ScrollBackground from "@/components/ScrollBackground";
+// import ScrollBackground from "@/components/ScrollBackground"; // Parallax backdrop removed — see page body
+import PageReveal from "@/components/PageReveal";
 import { SharedLightDarkProvider } from "@/components/SharedLightDarkProvider";
 import Hero from "@/components/sections/Hero";
 import ScaleMetrics from "@/components/sections/ScaleMetrics";
@@ -24,11 +25,15 @@ export default function Page() {
       {/* Hero section */}
       <Hero />
 
-      <ScrollBackground>
+      <PageReveal>
 
-        {/* Shared dark background:
-            Beyond Numbers + AI Shift + Value Pillars */}
+        {/* Shared dark background — OUTSIDE ScrollBackground so the
+            sapphire parallax does not start here. Beyond Numbers + AI
+            Shift + Value Pillars sit on their own self-contained dark
+            gradient surface. */}
         <div
+          data-page-reveal
+          data-nav-theme="dark"
           className="relative isolate overflow-hidden rounded-none"
           style={{
             borderRadius: 0,
@@ -46,10 +51,10 @@ export default function Page() {
               linear-gradient(
                 180deg,
                 #000000 0%,
-                #040143 20%,
-                #232B5E 55%,
-                #19204A 80%,
-                #111632 100%
+                #03012f 20%,
+                #02030a 55%,
+                #000628 80%,
+                #000000 100%
               )
             `,
           }}
@@ -69,48 +74,52 @@ export default function Page() {
           <ValuePillars />
         </div>
 
-        {/* Capabilities, Industries, Outcomes, Why Telesix */}
+        {/* NOTE: ScrollBackground (sapphire /hero.png sticky parallax) was
+            removed per client request. If restoring, wrap the two blocks
+            below in <ScrollBackground>...</ScrollBackground>. Each section
+            now carries its own self-contained background. */}
         <SharedLightDarkProvider>
+          <div data-page-reveal data-nav-theme="dark">
+            <div id="capabilities">
+              <EverythingOneTeam />
+            </div>
 
-          <div id="capabilities">
-            <EverythingOneTeam />
+            <div id="industries">
+              <Industries />
+            </div>
+
+            <div id="why">
+              <WhyBrands />
+            </div>
+
+            <div id="outcomes">
+              <Outcomes />
+            </div>
+
+            <Testimonials />
           </div>
-
-          <div id="industries">
-            <Industries />
-          </div>
-
-          <div id="outcomes">
-            <Outcomes />
-          </div>
-
-          <div id="why">
-            <WhyBrands />
-          </div>
-
-          <Testimonials />
-
         </SharedLightDarkProvider>
 
         {/* Shared light background:
             Insights + FAQ + Life at Telesix */}
         <div
+          data-page-reveal
           className="relative"
           style={{
             background:
               "linear-gradient(180deg, #FFFFFF 0%, #e4edfb 100%)",
           }}
         >
+          <FAQ />
+
           <div id="insights">
             <Insights />
           </div>
 
-          <FAQ />
-
           <LifeAtTelesix />
         </div>
 
-      </ScrollBackground>
+       </PageReveal>
 
       <Footer />
     </main>

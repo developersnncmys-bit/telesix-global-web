@@ -3,7 +3,7 @@
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 
 const INK = "#181B3C";
-const TEAL = "#7FB8CE";
+const TEAL = "#ffffff";
 
 export default function WhoWeAre() {
   return (

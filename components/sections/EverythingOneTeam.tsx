@@ -58,12 +58,13 @@ function ServiceCard({
         group relative isolate
         w-full min-w-0 min-h-[220px]
         overflow-hidden rounded-[6px]
-        border border-[#3D50D0]/[0.14]
+        border border-white/20
+        bg-white/[0.03]
         p-6 lg:p-7
         flex flex-col items-start
         transition-all duration-500 ease-out
         hover:border-[#3D50D0]
-        hover:shadow-[0_15px_35px_rgba(61,80,208,0.18)]
+        hover:shadow-[0_15px_35px_rgba(61,80,208,0.35)]
         focus-within:border-[#3D50D0]
       "
     >
@@ -89,7 +90,7 @@ function ServiceCard({
           mb-4
           flex items-center justify-center
           w-12 h-12
-          text-[#3D50D0]
+          text-[#8FA0FF]
           group-hover:text-white
           group-focus-within:text-white
           transition-colors duration-500
@@ -101,7 +102,7 @@ function ServiceCard({
       {/* Service title */}
       <h3
         className="
-          text-[#0B1221]
+          text-white
           text-[18px] lg:text-[19px]
           font-semibold
           leading-[1.3]
@@ -117,7 +118,7 @@ function ServiceCard({
       {/* Description */}
       <p
         className="
-          text-black
+          text-white/70
           text-[14px]
           font-medium
           leading-[1.65]
@@ -139,10 +140,10 @@ function ServiceCard({
           mt-auto self-start
           inline-flex items-center gap-2
           rounded-full
-          bg-[#3D50D0]/[0.07]
+          bg-white/[0.08]
           px-4 py-2
           text-[12px] font-medium
-          text-[#3D50D0]
+          text-[#8FA0FF]
           group-hover:bg-white
           group-hover:text-[#3D50D0]
           group-focus-within:bg-white
@@ -180,21 +181,7 @@ export default function EverythingOneTeam() {
   return (
     <section
       className="relative isolate overflow-hidden py-14 lg:py-20"
-      style={{
-        background: `
-          radial-gradient(
-            ellipse at 15% 80%,
-            rgba(61, 80, 208, 0.08),
-            transparent 50%
-          ),
-          linear-gradient(
-            135deg,
-            #FFFFFF 0%,
-            #F5F7FF 50%,
-            #E4EDFF 100%
-          )
-        `,
-      }}
+      style={{ background: "transparent" }}
     >
       <div className="relative mx-auto w-full max-w-[1360px] px-6 md:px-8 lg:px-10">
 
@@ -208,7 +195,7 @@ export default function EverythingOneTeam() {
           <RevealItem
             as="div"
             className="text-eyebrow mb-4"
-            style={{ color: "#0B1221" }}
+            style={{ color: "#E4EDFF" }}
           >
             What we do
           </RevealItem>
@@ -225,7 +212,7 @@ export default function EverythingOneTeam() {
               lg:text-[60px]
               leading-[1.03]
               tracking-[-0.02em]
-              text-[#0B1221]
+              text-white
               max-w-[1100px]
             "
             style={{
@@ -238,7 +225,7 @@ export default function EverythingOneTeam() {
                 font-extrabold
                 bg-gradient-to-r
                 from-[#3D50D0]
-                to-[#488865]
+                to-[#50C878]
                 bg-clip-text
                 text-transparent
               "
@@ -252,7 +239,7 @@ export default function EverythingOneTeam() {
             as="p"
             className="
               mt-5
-              text-black
+              text-white/75
               font-medium
               text-[15px]
               leading-[1.75]
@@ -319,7 +306,6 @@ export default function EverythingOneTeam() {
               lg:row-start-1
               lg:min-h-0
               bg-[#DCE5F0]
-              border border-white/70
             "
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}

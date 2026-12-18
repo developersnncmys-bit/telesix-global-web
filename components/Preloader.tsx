@@ -63,6 +63,14 @@ export default function Preloader() {
     const MAX_WAIT_MS = 1500;
     const mountedAt = performance.now();
 
+    // Reset the done-flag + globe-ready flag at the start of THIS
+    // preloader's lifecycle so listeners don't get a stale `true` from
+    // a previous mount (SPA navigation / HMR) and skip their animation,
+    // and the preloader doesn't instantly dismiss because of a flag
+    // that was set during a prior globe mount.
+    (window as unknown as { __preloaderDone?: boolean; __globeReady?: boolean }).__preloaderDone = false;
+    (window as unknown as { __globeReady?: boolean }).__globeReady = false;
+
     document.body.style.overflow = "hidden";
 
     let dismissed = false;

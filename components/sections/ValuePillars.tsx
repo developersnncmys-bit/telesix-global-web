@@ -167,34 +167,25 @@ export default function ValuePillars() {
                 className="group relative rounded-[28px] overflow-hidden flex flex-col items-center justify-center p-6 h-[170px]"
                 style={{
                   background:
-                    "linear-gradient(145deg, rgba(20,30,70,0.28) 0%, rgba(10,18,50,0.32) 100%)",
+                    "linear-gradient(145deg, rgba(8,10,22,0.62) 0%, rgba(4,6,16,0.9) 100%)",
 
                   border:
-                    "1px solid rgba(255,255,255,0.18)",
+                    "1px solid rgba(255,255,255,0.2)",
 
                   backdropFilter: "blur(28px) saturate(140%)",
                   WebkitBackdropFilter: "blur(28px) saturate(140%)",
 
                   boxShadow:
-                    "0 8px 32px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(255,255,255,0.06)",
+                    "0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 0 rgba(255,255,255,0.03)",
                 }}
                 whileHover={{
                   y: -4,
-                  borderColor: "rgba(255,255,255,0.4)",
+                  borderColor: "#437A8F",
                   boxShadow:
-                    "0 18px 44px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.12)",
+                    "0 18px 44px rgba(0,0,0,0.6), 0 0 0 1px rgba(61,80,208,0.4)",
                   transition: { duration: 0.4, ease: EASE },
                 }}
               >
-                {/* Subtle glass reflection — top edge only, does not wash icons */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 100%)",
-                  }}
-                />
 
                 {/* Gradient icon */}
                 <motion.div

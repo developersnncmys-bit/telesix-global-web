@@ -114,7 +114,7 @@ function OutcomeCard({
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(5,12,24,0.04) 0%, rgba(5,12,24,0.10) 25%, rgba(5,12,24,0.38) 48%, rgba(5,12,24,0.78) 75%, rgba(5,12,24,0.95) 100%)",
+            "linear-gradient(180deg, rgba(5,12,24,0.04) 0%, rgba(5,12,24,0.10) 25%, rgba(5,12,24,0.38) 48%, rgba(5,12,24,0.78) 75%, rgba(1, 10, 24, 0.95) 100%)",
         }}
         animate={{
           opacity: isActive ? 0 : 1,
@@ -287,19 +287,15 @@ export default function Outcomes() {
 
   return (
     <section
-      className="relative isolate overflow-hidden py-24 lg:py-28"
+      className="relative overflow-hidden py-24 lg:py-28"
       style={{
         background: `
-          radial-gradient(
-            ellipse at 80% 20%,
-            rgba(61, 80, 208, 0.08),
-            transparent 55%
-          ),
           linear-gradient(
-            120deg,
-            #0a023c 0%,
-            #020b35 50%,
-            #020c21 100%
+            180deg,
+            #000000 0%,
+            #000000 25%,
+            #010734 70%,
+            #010622 100%
           )
         `,
       }}
@@ -346,7 +342,7 @@ export default function Outcomes() {
               style={{ fontWeight: 800 }}
             >
               What that looks like{" "}
-              <span className="font-extrabold bg-gradient-to-r from-[#3D50D0] to-[#488865] bg-clip-text text-transparent">
+              <span className="font-extrabold bg-gradient-to-r from-[#3D50D0] to-[#50C878] bg-clip-text text-transparent">
                 in practice.
               </span>
             </h2>

@@ -21,9 +21,9 @@ export default function LifeAtTelesix() {
           ),
           linear-gradient(
             180deg,
-            #040143 0%,
-            #0B1A5C 40%,
-            #1A3B8E 100%
+            #000000 0%,
+            #000000 40%,
+            #04184c 100%
           )
         `,
         color: "#FFFFFF",
@@ -58,8 +58,8 @@ export default function LifeAtTelesix() {
             <span
               className="
                 bg-gradient-to-r
-                from-[#7FB8CE]
-                to-[#9BAEE6]
+                from-[#3D50D0]
+                to-[#50C878]
                 bg-clip-text
                 text-transparent
                 pb-[0.1em]

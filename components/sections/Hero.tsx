@@ -2,7 +2,17 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import Globe3D from "../Globe3D";
+import dynamic from "next/dynamic";
+
+/* Globe3D is loaded via next/dynamic with `ssr: false` so its massive
+   dependency graph (three.js + react-three-fiber + drei + world-atlas +
+   topojson) ends up in its OWN chunk, not bundled with the main page.
+   Impact: the Hero text paints as soon as the main chunk hydrates; the
+   globe chunk streams in afterwards and mounts when ready. */
+const Globe3D = dynamic(() => import("../Globe3D"), {
+  ssr: false,
+  loading: () => null,
+});
 
 /**
  * Hero — B2B BPO declarative pitch (Dec 2026 rewrite).
@@ -136,7 +146,7 @@ export default function Hero() {
               </a>
               <a
                 href="#enquiry"
-                className="btn-ghost !rounded-[10px] text-[15px] px-7 py-3.5"
+                className="btn-ghost !rounded-[10px] text-[15px] px-7 py-3.5 hover:!bg-white hover:!text-[#0A0810] hover:!border-white transition-colors"
               >
                 Talk to an expert
               </a>

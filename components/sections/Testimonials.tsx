@@ -31,7 +31,7 @@ const quotes: Quote[] = [
     capHex: "#3D50D0",
     industry: "Retail",
     image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&auto=format&fit=crop&q=70",
   },
   {
     quote:
@@ -42,7 +42,7 @@ const quotes: Quote[] = [
     capHex: "#6541BB",
     industry: "Technology",
     image:
-      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1400&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&auto=format&fit=crop&q=70",
   },
   {
     quote:
@@ -53,7 +53,7 @@ const quotes: Quote[] = [
     capHex: "#437A8F",
     industry: "Services",
     image:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1400&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=900&auto=format&fit=crop&q=70",
   },
 ];
 
@@ -94,7 +94,7 @@ export default function Testimonials() {
         // pitch-black at the bottom. Keeps the section quiet without
         // feeling like a dead black panel.
         background:
-          "linear-gradient(180deg, #000000 0%, #000000 40%, #040a45 100%)",
+          "linear-gradient(180deg, #000000 0%, #000000 40%, #00031b 100%)",
       }}
     >
       {/* Very subtle teal/amethyst breath on the floor */}
@@ -110,10 +110,10 @@ export default function Testimonials() {
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10">
         {/* Section header — centered stack: eyebrow → headline → lead */}
         <motion.div
-          initial={{ opacity: 0, y: 60, scale: 0.95, filter: "blur(10px)" }}
-          whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col items-center text-center mb-10"
         >
           <div className="text-eyebrow mb-5" style={{ color: "#FFFFFF" }}>
@@ -125,7 +125,7 @@ export default function Testimonials() {
           >
             What our clients{" "}
             <span
-              className="font-extrabold bg-gradient-to-r from-[#3D50D0] via-[#437A8F] to-[#488865] bg-clip-text text-transparent"
+              className="font-extrabold bg-gradient-to-r from-[#3D50D0] to-[#50C878] bg-clip-text text-transparent"
             >
               tell their boards.
             </span>
@@ -163,11 +163,10 @@ export default function Testimonials() {
                   x: `calc(-50% + ${pos * 46}%)`,
                   scale: isMain ? 1 : 0.78,
                   opacity: visible ? (isMain ? 1 : 0.45) : 0,
-                  filter: isMain ? "blur(0px)" : "blur(1px)",
                   zIndex: isMain ? 10 : 5,
                   pointerEvents: visible ? "auto" : "none",
                 }}
-                transition={{ duration: 0.65, ease: EASE }}
+                transition={{ duration: 0.55, ease: EASE }}
                 className="absolute top-0 left-1/2 rounded-2xl overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
                 style={{
                   width: "min(640px, 55vw)",
@@ -184,6 +183,9 @@ export default function Testimonials() {
                   <img
                     src={q.image}
                     alt=""
+                    loading={isMain ? "eager" : "lazy"}
+                    decoding="async"
+                    fetchPriority={isMain ? "high" : "low"}
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                 )}

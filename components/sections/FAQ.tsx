@@ -41,21 +41,18 @@ export default function FAQ() {
   // pinned to a white→pale-sapphire light theme regardless of global state.
   useSharedLightDark();
 
-  // Light-theme palette — this section now sits on the shared
-  // white→pale-sapphire gradient wrapper in app/page.tsx along with
-  // Insights and LifeAtTelesix, so copy reads ink-on-light.
-  const strong = "#0B1221";
-  const muted = "rgba(11,18,33,0.6)";
-  const faint = "rgba(11,18,33,0.45)";
-  const divider = "rgba(11,18,33,0.12)";
-  const accent = "#3D50D0";
+  const strong = "#FFFFFF";
+  const muted = "rgba(255,255,255,0.7)";
+  const faint = "rgba(255,255,255,0.45)";
+  const divider = "rgba(255,255,255,0.14)";
+  const accent = "#8FA0FF";
 
   return (
     <section
       id="dark-again"
-      data-nav-theme="light"
+      data-nav-theme="dark"
       className="relative py-28 overflow-hidden"
-      style={{ background: "transparent" }}
+      style={{ background: "#000000" }}
     >
 
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -68,7 +65,7 @@ export default function FAQ() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
             style={{ fontFamily: "var(--font-hero), system-ui, sans-serif" }}
-            className="text-[72px] md:text-[96px] leading-[0.95] tracking-[-0.03em] font-bold bg-gradient-to-r from-[#3D50D0] to-[#488865] bg-clip-text text-transparent"
+            className="text-[72px] md:text-[96px] leading-[0.95] tracking-[-0.03em] font-bold bg-gradient-to-r from-[#3D50D0] to-[#50C878] bg-clip-text text-transparent"
           >
             F.A.Q
           </motion.h2>
@@ -77,7 +74,7 @@ export default function FAQ() {
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            style={{ color: "#595959" }}
+            style={{ color: "rgba(255,255,255,0.7)" }}
             className="mt-6 max-w-[220px] text-sm leading-relaxed font-medium"
           >
             Straightforward answers, so you can move forward with confidence.
@@ -144,7 +141,7 @@ export default function FAQ() {
                   />
                 </button>
                 {isOpen && (
-                  <motion.div style={{ color: "#595959" }} className="pb-6 pl-14 pr-8 text-[13px] leading-relaxed font-medium">
+                  <motion.div style={{ color: "rgba(255,255,255,0.7)" }} className="pb-6 pl-14 pr-8 text-[13px] leading-relaxed font-medium">
                     {f.a}
                   </motion.div>
                 )}

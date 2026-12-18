@@ -17,8 +17,8 @@ const METRICS = [
 const ICON_COLOR = "#437A8F";
 
 function interpolateHex(t: number): string {
-  const from = [61, 80, 208];
-  const to = [72, 136, 101];
+  const from = [61, 80, 208];    // #3D50D0  Sapphire
+  const to   = [80, 200, 120];   // #50C878  Emerald
 
   const r = Math.round(from[0] + (to[0] - from[0]) * t);
   const g = Math.round(from[1] + (to[1] - from[1]) * t);

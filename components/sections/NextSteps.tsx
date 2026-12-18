@@ -15,12 +15,7 @@ export default function NextSteps() {
   return (
     <section
       className="relative pt-24 lg:pt-32 pb-8 lg:pb-10 overflow-hidden"
-      style={{
-        // Vertical dark gradient — pure black top, deep sapphire-ink
-        // middle, slightly-amethyst ink at the floor.
-        background:
-          "linear-gradient(180deg, #000000 0%, #000000 35%, #0B0E1C 70%, #171738 100%)",
-      }}
+      style={{ background: "#000000" }}
     >
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-10">
         <motion.h2

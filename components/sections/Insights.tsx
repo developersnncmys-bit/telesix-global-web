@@ -15,14 +15,18 @@ export default function Insights() {
   // pinned to a white→pale-sapphire light theme regardless of global state.
   useSharedLightDark();
 
-  const strong = "#0B1221";
-  const muted = "rgba(11,18,33,0.6)";
-  const faint = "rgba(11,18,33,0.45)";
-  const divider = "rgba(11,18,33,0.12)";
-  const accent = "#3D50D0";
+  const strong = "#FFFFFF";
+  const muted = "rgba(255,255,255,0.7)";
+  const faint = "rgba(255,255,255,0.45)";
+  const divider = "rgba(255,255,255,0.14)";
+  const accent = "#8FA0FF";
 
   return (
-    <section className="relative py-24" style={{ background: "transparent" }}>
+    <section
+      data-nav-theme="dark"
+      className="relative py-24"
+      style={{ background: "#000000" }}
+    >
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Left — "INSIGHTS" wordmark + subcopy, matching the FAQ lockup. */}
         <div className="lg:col-span-3 lg:sticky lg:top-28">
@@ -32,7 +36,7 @@ export default function Insights() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
             style={{ fontFamily: "var(--font-hero), system-ui, sans-serif" }}
-            className="text-[72px] md:text-[96px] leading-[0.95] tracking-[-0.03em] font-bold bg-gradient-to-r from-[#3D50D0] to-[#488865] bg-clip-text text-transparent pb-[0.15em]"
+            className="text-[72px] md:text-[96px] leading-[0.95] tracking-[-0.03em] font-bold bg-gradient-to-r from-[#3D50D0] to-[#50C878] bg-clip-text text-transparent pb-[0.15em]"
           >
             Insights
           </motion.h2>
@@ -41,7 +45,7 @@ export default function Insights() {
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            style={{ color: "#595959" }}
+            style={{ color: "rgba(255,255,255,0.7)" }}
             className="mt-6 max-w-[220px] text-sm leading-relaxed font-medium"
           >
             What&apos;s changing in customer experience, in short.

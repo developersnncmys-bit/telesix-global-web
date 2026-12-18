@@ -88,21 +88,7 @@ export default function Industries() {
   return (
     <section
       className="relative isolate py-20 lg:py-24 overflow-hidden"
-      style={{
-        background: `
-          radial-gradient(
-            ellipse at 85% 80%,
-            rgba(61, 80, 208, 0.10),
-            transparent 55%
-          ),
-          linear-gradient(
-            145deg,
-            #FFFFFF 0%,
-            #eff2fe 45%,
-            #c9d9fa 100%
-          )
-        `,
-      }}
+      style={{ background: "transparent" }}
     >
       <div className="relative mx-auto max-w-[1360px] px-6 lg:px-10">
 
@@ -116,23 +102,23 @@ export default function Industries() {
         >
           <div
             className="text-eyebrow mb-5"
-            style={{ color: "#0B1221" }}
+            style={{ color: "#E4EDFF" }}
           >
             Industries we serve
           </div>
 
           <h2
-            className="headline text-[40px] md:text-[52px] lg:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#0B1221] max-w-[1100px]"
+            className="headline text-[40px] md:text-[52px] lg:text-[60px] leading-[1.05] tracking-[-0.02em] text-white max-w-[1100px]"
             style={{ fontWeight: 600 }}
           >
             Deep expertise, people, processes and regulated-grade delivery,{" "}
-            <span className="font-extrabold bg-gradient-to-r from-[#3D50D0] to-[#488865] bg-clip-text text-transparent">
+            <span className="font-extrabold bg-gradient-to-r from-[#3D50D0] to-[#50C878] bg-clip-text text-transparent">
               orchestrated as one.
             </span>
           </h2>
 
           {/* Updated section description */}
-          <p className="mt-6 text-black text-[15px] leading-[1.7] max-w-[620px] font-medium">
+          <p className="mt-6 text-white/75 text-[15px] leading-[1.7] max-w-[620px] font-medium">
             Ten industries where we run named enterprise operations today,
             each with its own sector-specific governance, language mix and
             SLA profile. Built for the complexity of your vertical — not
@@ -146,8 +132,8 @@ export default function Industries() {
             const Icon = ind.icon;
 
             return (
+              <div key={ind.name} className="flex flex-col h-full">
               <motion.article
-                key={ind.name}
                 initial={{
                   opacity: 0,
                   y: 50,
@@ -170,41 +156,42 @@ export default function Industries() {
                 className="
                   group
                   relative
-                  h-full
+                  flex-1
                   flex
                   flex-col
-                  rounded-[16px]
-                  p-6
-                  bg-white/65
-                  hover:bg-white/85
-                  border
-                  border-[#3D50D0]/15
+                  rounded-[20px]
+                  p-7
+                  overflow-hidden
+                  bg-white/[0.04]
+                  hover:bg-white/[0.07]
+                  border border-white/10
                   backdrop-blur-[12px]
-                  shadow-[0_2px_0_0_transparent]
-                  hover:shadow-[0_2px_0_0_#3D50D0]
-                  transition-[background-color,box-shadow]
+                  transition-[background-color,transform]
                   duration-300
                 "
               >
 
-                {/* Sapphire icon container */}
+                {/* Circular icon pill — frosted glass */}
                 <div
                   className="
-                    w-[54px]
-                    h-[54px]
-                    rounded-[11px]
+                    w-[48px]
+                    h-[48px]
+                    rounded-full
                     flex
                     items-center
                     justify-center
                     text-white
                     mb-5
                     shrink-0
-                    [&>svg]:w-[25px]
-                    [&>svg]:h-[25px]
+                    border border-white/15
+                    backdrop-blur-xl
+                    shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_6px_20px_rgba(0,0,0,0.35)]
+                    [&>svg]:w-[22px]
+                    [&>svg]:h-[22px]
                   "
                   style={{
                     background:
-                      "linear-gradient(145deg, #4C66E5 0%, #3D50D0 100%)",
+                      "linear-gradient(145deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.04) 100%)",
                   }}
                 >
                   <Icon />
@@ -213,21 +200,20 @@ export default function Industries() {
                 {/* Industry title */}
                 <h3
                   className="
-                    text-[#0B1221]
+                    text-white
                     font-semibold
                     text-[17px]
                     leading-[1.3]
-                    mb-3
-                    min-h-[44px]
+                    mb-2
                   "
                 >
                   {ind.name}
                 </h3>
 
-                {/* Updated industry description */}
+                {/* Industry description */}
                 <p
                   className="
-                    text-black
+                    text-white/60
                     text-[13px]
                     leading-[1.65]
                     font-medium
@@ -238,26 +224,30 @@ export default function Industries() {
                   {ind.spec}
                 </p>
 
-                {/* Outcome metric */}
-                <div className="flex items-center justify-between gap-2 mt-auto">
-                  <span
-                    className="
-                      text-[11px]
-                      leading-[1.5]
-                      font-semibold
-                      text-[#0B1221]
-                      group-hover:text-[#3D50D0]
-                      transition-colors
-                      duration-300
-                      flex-1
-                    "
-                  >
+                {/* Edge-to-edge bottom metric strip — full-width
+                    colored footer with metric + arrow. */}
+                <a
+                  href="#"
+                  aria-label={`${ind.name} — ${ind.metric}`}
+                  className="
+                    group/link
+                    -mx-7 -mb-7 mt-auto
+                    flex items-center justify-between gap-3
+                    px-6
+                    min-h-[72px]
+                    border-t border-white/10
+                    bg-gradient-to-r from-[#3D50D0]/15 to-[#488865]/15
+                    hover:from-[#3D50D0]/30 hover:to-[#488865]/30
+                    transition-colors duration-300
+                  "
+                >
+                  <span className="text-[12px] font-semibold text-white leading-[1.35]">
                     {ind.metric}
                   </span>
 
                   <svg
-                    width="15"
-                    height="15"
+                    width="16"
+                    height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -265,20 +255,37 @@ export default function Industries() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"
-                    className="
-                      shrink-0
-                      text-[#0B1221]
-                      group-hover:text-[#3D50D0]
-                      group-hover:translate-x-1
-                      transition-all
-                      duration-300
-                    "
+                    className="shrink-0 text-white transition-transform duration-300 group-hover/link:translate-x-1"
                   >
                     <path d="M5 12h14M13 5l7 7-7 7" />
                   </svg>
-                </div>
+                </a>
 
               </motion.article>
+
+              {/* Timeline bar - sits OUTSIDE the card, below its bottom
+                  edge like a drop-shadow reflection. Edge-to-edge of
+                  the wrapper, soft glow, draws left to right on
+                  scroll-in. */}
+              <motion.div
+                aria-hidden="true"
+                className="mt-2 h-[3px] rounded-full origin-left"
+                style={{
+                  background:
+                    "linear-gradient(90deg, #4C66E5 0%, #5BB07A 100%)",
+                  boxShadow:
+                    "0 0 14px rgba(76, 102, 229, 0.45), 0 0 22px rgba(91, 176, 122, 0.3)",
+                }}
+                initial={{ scaleX: 0, opacity: 0 }}
+                whileInView={{ scaleX: 1, opacity: 1 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{
+                  duration: 0.9,
+                  delay: (i % 5) * 0.09 + 0.25,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              />
+              </div>
             );
           })}
         </div>

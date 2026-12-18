@@ -713,22 +713,21 @@ function PulseRing({
     //   at the hub then glides smoothly to invisible, instead of a flat
     //   linear fade that looks mechanical.
     //   Peak opacity 0.55 — subtle but clearly visible against the dark body.
-    //   zoomFade multiplier — ring fades out as the camera pushes in
-    //   (SCROLL_STATE.pushIn) so it doesn't fill the whole viewport
-    //   during the Gurugram close-up. Fully hidden by pushIn ≥ 0.5.
+    //   Rings now keep flowing even at the settled/close-up camera
+    //   position (previously hidden via SCROLL_STATE.pushIn fade).
     const ease = (1 - t) * (1 - t);
-    const zoomFade = Math.max(0, 1 - SCROLL_STATE.pushIn * 2);
     const scale   = 1 + t * 1.2;
-    const opacity = ease * 0.55 * zoomFade;
+    const opacity = ease * 1.0;
     if (meshRef.current) meshRef.current.scale.set(scale, scale, 1);
     if (matRef.current) matRef.current.opacity = opacity;
   });
 
   return (
     <mesh ref={meshRef} position={position} quaternion={orientation}>
-      {/* Thin ring, tangent to sphere. 0.028 → 0.033 = 5-unit stroke so
-          it reads as a visible outline, not a hairline. */}
-      <ringGeometry args={[0.028, 0.033, 64]} />
+      {/* Hairline ring, tangent to sphere. 0.0305 → 0.0315 = 1-unit
+          stroke so it reads as a delicate radar pulse, not a thick
+          band — the three staggered rings carry the "flowing" effect. */}
+      <ringGeometry args={[0.0305, 0.0315, 64]} />
       <meshBasicMaterial
         ref={matRef}
         color="#C8A855"
@@ -813,12 +812,11 @@ function GurugramHub() {
 
   return (
     <>
-      {/* Hub core — a single bright Ivory dot. No bloom bubble around
-          it: the breathing ring is the only secondary element. Cleaner,
-          less jewel-like, matches the minimal signal/comet styling. */}
+      {/* Hub core — small bright Ivory dot. Reduced size so the pulse
+          rings are the dominant signal, not the dot itself. */}
       <group position={pos}>
         <mesh>
-          <sphereGeometry args={[0.02, 20, 20]} />
+          <sphereGeometry args={[0.012, 20, 20]} />
           <meshBasicMaterial color="#F4ECDC" toneMapped={false} />
         </mesh>
         {/* Persistent HUB identity label — same pill styling as the
@@ -839,8 +837,12 @@ function GurugramHub() {
           </Html>
         )}
       </group>
-      {/* Single breathing pulse ring on the tangent plane. */}
+      {/* Three staggered pulse rings — delays spread across 1/3 of the
+          cycle each so there's always a ring in motion, producing a
+          continuous "radar / sonar" flow outward from the hub. */}
       <PulseRing position={pos} orientation={quat} delay={0} />
+      <PulseRing position={pos} orientation={quat} delay={PULSE_CYCLE_S / 3} />
+      <PulseRing position={pos} orientation={quat} delay={(PULSE_CYCLE_S * 2) / 3} />
     </>
   );
 }
@@ -932,7 +934,7 @@ const ARC_MAX_LIFT  = 0.09;      // Reduced so arc peaks stay closer to the
 // 28° telephoto FOV keeps off-centre perspective distortion mild
 // (~8% ellipse stretch at this offset — not the ~18% it would be at
 // 40° FOV, where the sphere visibly stretched during the slide).
-const GLOBE_OFFSET_X  = 1.5;  // globe world position — strongly right
+const GLOBE_OFFSET_X  = 1.3;  // globe world position — right-biased; most of the globe visible with a portion bleeding past the viewport right edge
 const CAMERA_OFFSET_X = 0.0;  // camera stays at scene centre
 /* Spherical linear interpolation + lift → a raised great-circle arc. */
 function arcPoint(srcN: THREE.Vector3, dstN: THREE.Vector3, t: number): THREE.Vector3 {
@@ -1774,13 +1776,14 @@ function Earth({ scrollRef, showCities = true, showArcs = true }: { scrollRef: R
           the luminance comes from the rim atmosphere, not the body.
           Depth write ON so rear-hemisphere particles are correctly
           occluded. */}
+      {/* meshBasicMaterial — the sphere is near-black and flat enough
+          that we don't need PBR lighting on it (the visible globe is
+          the atmosphere rim + continent dots, not the body). Basic
+          material's shader is tiny vs meshStandardMaterial's ~2000-line
+          PBR shader, cutting first-frame compile time significantly. */}
       <mesh>
         <sphereGeometry args={[1, 64, 64]} />
-        <meshStandardMaterial
-          color="#08050E"
-          metalness={0}
-          roughness={1}
-        />
+        <meshBasicMaterial color="#08050E" toneMapped={false} />
       </mesh>
       <ContinentParticles />
       {heavyMounted && showCities && <Cities />}
@@ -1938,10 +1941,10 @@ export default function Globe3D({ scrollYProgress, offsetX, showCities = true, s
         }}
         style={{ background: "transparent" }}
       >
-        {/* Starfield — scattered white points behind the globe. Radius
-            far enough that camera push-in doesn't fly through them. */}
-        <Stars radius={60} depth={30} count={900} factor={3} fade speed={0.5} />
-        <LightingRig />
+        {/* Stars + LightingRig both deferred past first frame.
+            Stars uses drei's custom shader material (shader compile cost);
+            Lighting is only needed by PBR materials (none on first frame). */}
+        <DeferredStarsAndLighting />
         {/* Globe scene translated to the right of world origin so it
             appears off-centre toward the viewport's right side (with
             the hero headline text on the left) — no DOM box required. */}
@@ -1975,6 +1978,28 @@ function DeferredAtmosphere() {
   }, []);
   if (!show) return null;
   return <Atmosphere />;
+}
+
+/* DeferredStarsAndLighting — Stars (drei's shader-based <points>) and
+   the LightingRig are both unnecessary on first frame (the sphere is
+   meshBasicMaterial so it ignores lights, and the starfield is a nice-
+   to-have background). Mount after the first frame paints so the Canvas
+   can hit `globe-ready` on frame 1. */
+function DeferredStarsAndLighting() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      requestAnimationFrame(() => setShow(true));
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+  if (!show) return null;
+  return (
+    <>
+      <Stars radius={60} depth={30} count={900} factor={3} fade speed={0.5} />
+      <LightingRig />
+    </>
+  );
 }
 
 function ReadySignaller() {
