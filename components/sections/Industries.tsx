@@ -132,8 +132,8 @@ export default function Industries() {
             const Icon = ind.icon;
 
             return (
-              <div key={ind.name} className="flex flex-col h-full">
               <motion.article
+                key={ind.name}
                 initial={{
                   opacity: 0,
                   y: 50,
@@ -156,7 +156,7 @@ export default function Industries() {
                 className="
                   group
                   relative
-                  flex-1
+                  h-full
                   flex
                   flex-col
                   rounded-[20px]
@@ -261,31 +261,28 @@ export default function Industries() {
                   </svg>
                 </a>
 
-              </motion.article>
+                {/* Timeline bar - the card's actual bottom border.
+                    Absolutely positioned inside the card at bottom-0,
+                    full width, acts as the card's gradient bottom
+                    border. z-20 so it sits above the metric strip. */}
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute left-0 right-0 bottom-0 h-[3px] origin-left z-20 pointer-events-none"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, #4C66E5 0%, #5BB07A 100%)",
+                  }}
+                  initial={{ scaleX: 0, opacity: 0 }}
+                  whileInView={{ scaleX: 1, opacity: 1 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{
+                    duration: 0.9,
+                    delay: (i % 5) * 0.09 + 0.25,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                />
 
-              {/* Timeline bar - sits OUTSIDE the card, below its bottom
-                  edge like a drop-shadow reflection. Edge-to-edge of
-                  the wrapper, soft glow, draws left to right on
-                  scroll-in. */}
-              <motion.div
-                aria-hidden="true"
-                className="mt-2 h-[3px] rounded-full origin-left"
-                style={{
-                  background:
-                    "linear-gradient(90deg, #4C66E5 0%, #5BB07A 100%)",
-                  boxShadow:
-                    "0 0 14px rgba(76, 102, 229, 0.45), 0 0 22px rgba(91, 176, 122, 0.3)",
-                }}
-                initial={{ scaleX: 0, opacity: 0 }}
-                whileInView={{ scaleX: 1, opacity: 1 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{
-                  duration: 0.9,
-                  delay: (i % 5) * 0.09 + 0.25,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              />
-              </div>
+              </motion.article>
             );
           })}
         </div>
