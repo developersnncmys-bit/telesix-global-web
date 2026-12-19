@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef, useState } from "react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -285,8 +285,23 @@ export default function Outcomes() {
   const [selectedCase, setSelectedCase] =
     useState<CaseStudy | null>(null);
 
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const orb1Y = useTransform(scrollYProgress, [0, 1], [-120, 220]);
+  const orb2Y = useTransform(scrollYProgress, [0, 1], [140, -240]);
+  const headingParallaxY = useTransform(scrollYProgress, [0, 1], [50, -50]);
+  const gridParallaxY = useTransform(scrollYProgress, [0, 1], [0, -70]);
+
   return (
-    <section
+    <motion.section
+      ref={sectionRef}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.9, ease: EASE }}
       className="relative overflow-hidden py-24 lg:py-28"
       style={{
         background: `
@@ -295,15 +310,36 @@ export default function Outcomes() {
             #000000 0%,
             #000000 25%,
             #000000 70%,
-            #0000000 100%
+            #000000 100%
           )
         `,
       }}
     >
+      {/* Parallax decorative orbs — drift as the section scrolls past */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[6%] top-[18%] h-[380px] w-[380px] rounded-full blur-[120px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(61,80,208,0.22) 0%, transparent 70%)",
+          y: orb1Y,
+        }}
+      />
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[4%] bottom-[12%] h-[420px] w-[420px] rounded-full blur-[130px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(80,200,120,0.14) 0%, transparent 70%)",
+          y: orb2Y,
+        }}
+      />
+
       <div className="relative mx-auto max-w-[1360px] px-6 lg:px-10">
 
         {/* Section heading — updated white text */}
 
+        <motion.div style={{ y: headingParallaxY }}>
         <motion.div
           initial={{
             opacity: 0,
@@ -353,19 +389,22 @@ export default function Outcomes() {
             quarter-end outcome reviews.
           </p>
         </motion.div>
+        </motion.div>
 
         {/* Full-image case study cards */}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {CASES.map((item, index) => (
-            <OutcomeCard
-              key={item.industry}
-              item={item}
-              index={index}
-              onRead={() => setSelectedCase(item)}
-            />
-          ))}
-        </div>
+        <motion.div style={{ y: gridParallaxY }}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {CASES.map((item, index) => (
+              <OutcomeCard
+                key={item.industry}
+                item={item}
+                index={index}
+                onRead={() => setSelectedCase(item)}
+              />
+            ))}
+          </div>
+        </motion.div>
 
         {/* Case study details */}
 
@@ -421,6 +460,6 @@ export default function Outcomes() {
           packs on request
         </p>
       </div>
-    </section>
+    </motion.section>
   );
 }

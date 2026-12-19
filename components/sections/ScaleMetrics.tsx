@@ -1,9 +1,8 @@
 "use client";
 
-import { motion, useAnimation } from "framer-motion";
-import { useEffect, useRef } from "react";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { motion } from "framer-motion";
+import { useRef } from "react";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 const METRICS = [
   { n: "6", l: "Capabilities, one partner.", icon: NodesIcon },
@@ -28,41 +27,12 @@ function interpolateHex(t: number): string {
 }
 
 export default function ScaleMetrics() {
-  const h2Ref = useRef<HTMLHeadingElement>(null);
-  const controls = useAnimation();
-
-  useEffect(() => {
-    let active = true;
-
-    const run = async () => {
-      try {
-        while (active) {
-          await controls.start("visible");
-          if (!active) return;
-
-          await new Promise((r) => setTimeout(r, 1200));
-          if (!active) return;
-
-          await controls.start("hidden");
-          if (!active) return;
-
-          await new Promise((r) => setTimeout(r, 300));
-        }
-      } catch {
-        /* Animation cancelled */
-      }
-    };
-
-    run();
-
-    return () => {
-      active = false;
-      controls.stop();
-    };
-  }, [controls]);
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapReveal(sectionRef);
 
   return (
     <motion.section
+      ref={sectionRef}
       initial={{ y: 180, opacity: 0.4 }}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, margin: "-10%" }}
@@ -75,6 +45,26 @@ export default function ScaleMetrics() {
           "0 -20px 50px -20px rgba(0,0,0,0.6), 0 -1px 0 rgba(255,255,255,0.08) inset",
       }}
     >
+      <div
+        data-parallax
+        data-parallax-speed="0.4"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[5%] top-[15%] h-[380px] w-[380px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(61,80,208,0.14) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        data-parallax
+        data-parallax-speed="0.6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[6%] bottom-[10%] h-[420px] w-[420px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(80,200,120,0.10) 0%, transparent 70%)",
+        }}
+      />
       <div className="relative mx-auto max-w-[1360px] px-6 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 60, scale: 0.94, filter: "blur(10px)" }}
@@ -90,64 +80,20 @@ export default function ScaleMetrics() {
             Beyond numbers
           </div>
 
-          <motion.h2
-            ref={h2Ref}
-            initial="hidden"
-            animate={controls}
-            variants={{
-              hidden: {
-                transition: {
-                  staggerChildren: 0.015,
-                  staggerDirection: -1,
-                },
-              },
-              visible: {
-                transition: {
-                  staggerChildren: 0.025,
-                  delayChildren: 0.05,
-                },
-              },
-            }}
+          <h2
             className="headline text-[40px] md:text-[52px] lg:text-[60px] leading-[1.03] tracking-[-0.02em] text-white max-w-[1000px]"
             style={{ fontWeight: 800 }}
           >
-            {(() => {
-              const L1 = "Built for the enterprise. ";
-              const L2 = "Proven at scale.";
-
-              const chars = [
-                ...Array.from(L1).map((c) => ({
-                  c,
-                  color: "#FFFFFF",
-                })),
-                ...Array.from(L2).map((c, i) => ({
-                  c,
-                  color: interpolateHex(
-                    i / Math.max(1, L2.length - 1)
-                  ),
-                })),
-              ];
-
-              return chars.map((item, i) => (
-                <motion.span
-                  key={i}
-                  variants={{
-                    hidden: { opacity: 0 },
-                    visible: {
-                      opacity: 1,
-                      transition: {
-                        duration: 0.15,
-                        ease: EASE,
-                      },
-                    },
-                  }}
-                  style={{ color: item.color }}
-                >
-                  {item.c}
-                </motion.span>
-              ));
-            })()}
-          </motion.h2>
+            <span style={{ color: "#FFFFFF" }}>Built for the enterprise. </span>
+            {Array.from("Proven at scale.").map((c, i, arr) => (
+              <span
+                key={i}
+                style={{ color: interpolateHex(i / Math.max(1, arr.length - 1)) }}
+              >
+                {c}
+              </span>
+            ))}
+          </h2>
 
           <p className="mt-4 text-white/70 text-[14.5px] leading-[1.6] max-w-[620px] font-light">
             Hundreds of millions of customer interactions handled every year,

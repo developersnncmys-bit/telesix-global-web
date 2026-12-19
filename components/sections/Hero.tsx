@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 /* Globe3D is loaded via next/dynamic with `ssr: false` so its massive
    dependency graph (three.js + react-three-fiber + drei + world-atlas +
@@ -36,6 +37,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
+  useGsapReveal(ref);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],

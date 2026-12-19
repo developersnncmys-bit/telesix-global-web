@@ -1,13 +1,38 @@
 "use client";
 
+import { useRef } from "react";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 const INK = "#000000";
 const TEAL = "#ffffff";
 
 export default function WhoWeAre() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapReveal(sectionRef);
+
   return (
-    <section className="relative py-20 lg:py-28 overflow-hidden bg-transparent">
+    <section ref={sectionRef} className="relative py-20 lg:py-28 overflow-hidden bg-transparent">
+      <div
+        data-parallax
+        data-parallax-speed="0.4"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[6%] top-[18%] h-[380px] w-[380px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(61,80,208,0.14) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        data-parallax
+        data-parallax-speed="0.6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[8%] bottom-[12%] h-[420px] w-[420px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(80,200,120,0.10) 0%, transparent 70%)",
+        }}
+      />
       <div className="relative mx-auto max-w-[1360px] px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-28 items-start">
 

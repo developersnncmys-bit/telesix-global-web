@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 const capabilities = [
   {
@@ -166,11 +168,35 @@ function ServiceCard({
 /* Main section */
 
 export default function EverythingOneTeam() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapReveal(sectionRef);
+
   return (
     <section
+      ref={sectionRef}
       className="relative isolate overflow-hidden py-14 lg:py-20"
       style={{ background:"linear-gradient(180deg, #101010 0%, #101010 60%, #101010 100%)",}}
     >
+      <div
+        data-parallax
+        data-parallax-speed="0.4"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[4%] top-[12%] h-[400px] w-[400px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(61,80,208,0.14) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        data-parallax
+        data-parallax-speed="0.6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[5%] bottom-[10%] h-[440px] w-[440px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(80,200,120,0.10) 0%, transparent 70%)",
+        }}
+      />
       <div className="relative mx-auto w-full max-w-[1360px] px-6 md:px-8 lg:px-10">
 
         {/* Centred section heading */}

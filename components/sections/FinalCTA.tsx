@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 /* FinalCTA — rebuilt as a flat enquiry block (Dec 2026 BPO pivot).
    Replaces the earlier 200vh pinned/un-dock scroll choreography with a
@@ -65,6 +66,8 @@ const SOURCE_OPTIONS = [
 ];
 
 export default function FinalCTA() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapReveal(sectionRef);
   const [submitted, setSubmitted] = useState(false);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -77,10 +80,31 @@ export default function FinalCTA() {
 
   return (
     <section
+      ref={sectionRef}
       id="enquiry"
-      className="relative py-24 lg:py-32"
+      className="relative py-24 lg:py-32 overflow-hidden"
       style={{ background: "#000000" }}
     >
+      <div
+        data-parallax
+        data-parallax-speed="0.4"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[4%] top-[12%] h-[400px] w-[400px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(61,80,208,0.14) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        data-parallax
+        data-parallax-speed="0.6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[5%] bottom-[10%] h-[440px] w-[440px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(80,200,120,0.10) 0%, transparent 70%)",
+        }}
+      />
 
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Left column — pitch + trust signals */}

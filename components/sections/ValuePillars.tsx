@@ -2,6 +2,7 @@
 
 import { motion, useAnimation } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -37,6 +38,8 @@ const PILLARS = [
 ];
 
 export default function ValuePillars() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapReveal(sectionRef);
   const h2Ref = useRef<HTMLHeadingElement>(null);
   const controls = useAnimation();
 
@@ -72,6 +75,7 @@ export default function ValuePillars() {
 
   return (
     <section
+      ref={sectionRef}
       className="relative pt-16 lg:pt-20 pb-12 lg:pb-16 overflow-hidden bg-transparent rounded-none"
       style={{
         borderRadius: 0,
@@ -79,6 +83,26 @@ export default function ValuePillars() {
         borderBottomRightRadius: 0,
       }}
     >
+      <div
+        data-parallax
+        data-parallax-speed="0.4"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[5%] top-[14%] h-[380px] w-[380px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(61,80,208,0.14) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        data-parallax
+        data-parallax-speed="0.6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[6%] bottom-[10%] h-[420px] w-[420px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(101,65,187,0.12) 0%, transparent 70%)",
+        }}
+      />
       <div className="relative mx-auto max-w-[1360px] px-6 lg:px-10">
 
         {/* Section heading */}

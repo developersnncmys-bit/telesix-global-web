@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { ReactElement } from "react";
+import { useRef, type ReactElement } from "react";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 type Industry = {
   name: string;
@@ -85,11 +86,35 @@ const INDUSTRIES: Industry[] = [
 ];
 
 export default function Industries() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapReveal(sectionRef);
+
   return (
     <section
+      ref={sectionRef}
       className="relative isolate py-20 lg:py-24 overflow-hidden"
       style={{ background: "transparent" }}
     >
+      <div
+        data-parallax
+        data-parallax-speed="0.4"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[4%] top-[10%] h-[400px] w-[400px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(61,80,208,0.14) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        data-parallax
+        data-parallax-speed="0.6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[5%] bottom-[8%] h-[440px] w-[440px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(80,200,120,0.10) 0%, transparent 70%)",
+        }}
+      />
       <div className="relative mx-auto max-w-[1360px] px-6 lg:px-10">
 
         {/* Section header */}

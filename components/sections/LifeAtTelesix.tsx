@@ -1,10 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRef } from "react";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 export default function LifeAtTelesix() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapReveal(sectionRef);
+
   return (
     <section
+      ref={sectionRef}
       data-nav-theme="dark"
       className="relative py-20 lg:py-28 overflow-hidden"
       style={{
@@ -22,13 +28,33 @@ export default function LifeAtTelesix() {
           linear-gradient(
             180deg,
             #000000 0%,
-            #101010 40%,
+            #000000 40%,
             #000000 100%
           )
         `,
         color: "#FFFFFF",
       }}
     >
+      <div
+        data-parallax
+        data-parallax-speed="0.4"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[6%] top-[15%] h-[380px] w-[380px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(67,122,143,0.18) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        data-parallax
+        data-parallax-speed="0.6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[7%] bottom-[12%] h-[420px] w-[420px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(101,65,187,0.14) 0%, transparent 70%)",
+        }}
+      />
       <div className="relative mx-auto max-w-[1360px] px-6 lg:px-10">
 
         {/* Closing CTA */}

@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 /* Testimonials — TP-style 3-up carousel (Dec 2026).
    Three scene images visible at once: one large in the centre, two
@@ -66,6 +67,8 @@ function relativePosition(i: number, active: number, total: number): number {
 }
 
 export default function Testimonials() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapReveal(sectionRef);
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -88,6 +91,7 @@ export default function Testimonials() {
 
   return (
     <section
+      ref={sectionRef}
       className="relative py-20 lg:py-24 overflow-hidden"
       style={{
         // Mostly black with a soft deep-ink blend at the floor — not
@@ -97,6 +101,26 @@ export default function Testimonials() {
          "linear-gradient(180deg, #101010 0%, #101010 60%, #101010 100%)",
       }}
     >
+      <div
+        data-parallax
+        data-parallax-speed="0.4"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[4%] top-[14%] h-[400px] w-[400px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(61,80,208,0.14) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        data-parallax
+        data-parallax-speed="0.6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[5%] bottom-[8%] h-[440px] w-[440px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(101,65,187,0.12) 0%, transparent 70%)",
+        }}
+      />
 
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10">
         {/* Section header — centered stack: eyebrow → headline → lead */}

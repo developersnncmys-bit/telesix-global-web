@@ -1,7 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRef } from "react";
 import { useSharedLightDark } from "../SharedLightDarkProvider";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 const posts = [
   { date: "Dec 02, 2026", title: "AI agents in regulated industries: what the governance frameworks actually require", tag: "COMPLIANCE" },
@@ -11,6 +13,8 @@ const posts = [
 ];
 
 export default function Insights() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapReveal(sectionRef);
   // Intentionally bypass the shared light/dark provider — this section is
   // pinned to a white→pale-sapphire light theme regardless of global state.
   useSharedLightDark();
@@ -23,10 +27,31 @@ export default function Insights() {
 
   return (
     <section
+      ref={sectionRef}
       data-nav-theme="dark"
-      className="relative py-24"
+      className="relative py-24 overflow-hidden"
       style={{ background: "#000000" }}
     >
+      <div
+        data-parallax
+        data-parallax-speed="0.4"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[4%] top-[12%] h-[380px] w-[380px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(61,80,208,0.14) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        data-parallax
+        data-parallax-speed="0.6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[5%] bottom-[10%] h-[420px] w-[420px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(80,200,120,0.10) 0%, transparent 70%)",
+        }}
+      />
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Left — "INSIGHTS" wordmark + subcopy, matching the FAQ lockup. */}
         <div className="lg:col-span-3 lg:sticky lg:top-28">

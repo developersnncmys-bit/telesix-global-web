@@ -2,6 +2,7 @@
 
 import { motion, useAnimation } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -9,6 +10,8 @@ const INK = "#181B3C";
 const TEAL = "#437A8F";
 
 export default function AIShift() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapReveal(sectionRef);
   const h2Ref = useRef<HTMLHeadingElement>(null);
   const controls = useAnimation();
 
@@ -44,6 +47,7 @@ export default function AIShift() {
 
   return (
     <section
+      ref={sectionRef}
       className="relative isolate overflow-hidden rounded-[28px]"
       style={{
         backgroundImage: "url('/card.png')",
@@ -52,6 +56,26 @@ export default function AIShift() {
         backgroundRepeat: "no-repeat",
       }}
     >
+      <div
+        data-parallax
+        data-parallax-speed="0.4"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[4%] top-[10%] h-[360px] w-[360px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(67,122,143,0.10) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        data-parallax
+        data-parallax-speed="0.6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[5%] bottom-[8%] h-[400px] w-[400px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(101,65,187,0.08) 0%, transparent 70%)",
+        }}
+      />
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 pt-12 lg:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
         {/* Left column */}
         <motion.div

@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRef } from "react";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -56,11 +58,35 @@ const points = [
 ];
 
 export default function WhyBrands() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapReveal(sectionRef);
+
   return (
     <section
-      className="relative isolate py-16 lg:py-20"
+      ref={sectionRef}
+      className="relative isolate py-16 lg:py-20 overflow-hidden"
       style={{ background: "linear-gradient(180deg, #101010 0%, #101010 60%, #101010 100%)" }}
     >
+      <div
+        data-parallax
+        data-parallax-speed="0.4"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[5%] top-[12%] h-[400px] w-[400px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(61,80,208,0.14) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        data-parallax
+        data-parallax-speed="0.6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[6%] bottom-[10%] h-[440px] w-[440px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(80,200,120,0.10) 0%, transparent 70%)",
+        }}
+      />
       <div className="relative mx-auto max-w-[1360px] px-6 lg:px-10">
 
         {/* Section header */}

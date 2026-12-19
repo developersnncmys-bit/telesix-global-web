@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useSharedLightDark } from "../SharedLightDarkProvider";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 const faqs = [
   {
@@ -36,6 +37,8 @@ const faqs = [
 ];
 
 export default function FAQ() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapReveal(sectionRef);
   const [open, setOpen] = useState<number | null>(0);
   // Intentionally bypass the shared light/dark provider — this section is
   // pinned to a white→pale-sapphire light theme regardless of global state.
@@ -49,11 +52,32 @@ export default function FAQ() {
 
   return (
     <section
+      ref={sectionRef}
       id="dark-again"
       data-nav-theme="dark"
       className="relative py-28 overflow-hidden"
       style={{ background: "#000000" }}
     >
+      <div
+        data-parallax
+        data-parallax-speed="0.4"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[4%] top-[12%] h-[380px] w-[380px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(101,65,187,0.14) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        data-parallax
+        data-parallax-speed="0.6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[5%] bottom-[10%] h-[420px] w-[420px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(61,80,208,0.14) 0%, transparent 70%)",
+        }}
+      />
 
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Left column — F.A.Q lockup + one-line intro, sticky so it stays

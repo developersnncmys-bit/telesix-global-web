@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRef } from "react";
+import { useGsapReveal } from "@/lib/useGsapReveal";
 
 /* NextSteps — Cisco-style "Take your next steps" closing block, sits
    above the Footer as a secondary CTA strip. Centered headline + two
@@ -12,11 +14,35 @@ import { motion } from "framer-motion";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function NextSteps() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapReveal(sectionRef);
+
   return (
     <section
+      ref={sectionRef}
       className="relative pt-24 lg:pt-32 pb-8 lg:pb-10 overflow-hidden"
       style={{ background: "#000000" }}
     >
+      <div
+        data-parallax
+        data-parallax-speed="0.4"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[6%] top-[20%] h-[320px] w-[320px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(61,80,208,0.14) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        data-parallax
+        data-parallax-speed="0.6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[8%] bottom-[15%] h-[360px] w-[360px] rounded-full blur-[130px] z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(80,200,120,0.10) 0%, transparent 70%)",
+        }}
+      />
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-10">
         <motion.h2
           initial={{ opacity: 0, y: 24 }}
