@@ -152,47 +152,38 @@ export default function Industries() {
                   delay: (i % 5) * 0.09,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                whileHover={{ y: -4, transition: { duration: 0.3 } }}
                 className="
                   group
                   relative
                   h-full
                   flex
                   flex-col
-                  rounded-[20px]
-                  p-7
-                  overflow-hidden
-                  bg-white/[0.04]
-                  hover:bg-white/[0.07]
-                  border border-white/10
+                  p-7 lg:p-8
+                  bg-white/[0.08]
                   backdrop-blur-[12px]
-                  transition-[background-color,transform]
+                  hover:bg-[#3D50D0]
+                  transition-colors
                   duration-300
                 "
               >
 
-                {/* Circular icon pill — frosted glass */}
+                {/* Outlined icon tile (top-left) — matches WhyBrands */}
                 <div
                   className="
-                    w-[48px]
-                    h-[48px]
-                    rounded-full
-                    flex
-                    items-center
-                    justify-center
-                    text-white
-                    mb-5
+                    flex items-center justify-center
+                    w-[56px] h-[56px]
+                    rounded-[10px]
                     shrink-0
-                    border border-white/15
-                    backdrop-blur-xl
-                    shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_6px_20px_rgba(0,0,0,0.35)]
-                    [&>svg]:w-[22px]
-                    [&>svg]:h-[22px]
+                    mb-10 lg:mb-12
+                    border border-white/20
+                    bg-white/[0.03]
+                    text-white
+                    group-hover:border-white/50
+                    group-hover:bg-white/10
+                    transition-colors duration-300
+                    [&>svg]:w-[24px]
+                    [&>svg]:h-[24px]
                   "
-                  style={{
-                    background:
-                      "linear-gradient(145deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.04) 100%)",
-                  }}
                 >
                   <Icon />
                 </div>
@@ -202,9 +193,11 @@ export default function Industries() {
                   className="
                     text-white
                     font-semibold
-                    text-[17px]
+                    text-[20px]
                     leading-[1.3]
-                    mb-2
+                    mb-3
+                    transition-colors
+                    duration-300
                   "
                 >
                   {ind.name}
@@ -213,74 +206,55 @@ export default function Industries() {
                 {/* Industry description */}
                 <p
                   className="
-                    text-white/60
-                    text-[13px]
-                    leading-[1.65]
+                    text-white/70
+                    group-hover:text-white/95
+                    text-[14px]
+                    leading-[1.7]
                     font-medium
-                    mb-6
                     flex-1
+                    transition-colors
+                    duration-300
                   "
                 >
                   {ind.spec}
                 </p>
 
-                {/* Edge-to-edge bottom metric strip — full-width
-                    colored footer with metric + arrow. */}
-                <a
-                  href="#"
-                  aria-label={`${ind.name} — ${ind.metric}`}
-                  className="
-                    group/link
-                    -mx-7 -mb-7 mt-auto
-                    flex items-center justify-between gap-3
-                    px-6
-                    min-h-[72px]
-                    border-t border-white/10
-                    bg-gradient-to-r from-[#3D50D0]/15 to-[#488865]/15
-                    hover:from-[#3D50D0]/30 hover:to-[#488865]/30
-                    transition-colors duration-300
-                  "
-                >
-                  <span className="text-[12px] font-semibold text-white leading-[1.35]">
+                {/* Metric + arrow bottom row — matches WhyBrands proof style */}
+                <div className="mt-6 flex items-center justify-between gap-3">
+                  <span
+                    className="
+                      text-[12px]
+                      font-medium
+                      leading-[1.5]
+                      text-white
+                      transition-colors
+                      duration-300
+                    "
+                  >
                     {ind.metric}
                   </span>
 
                   <svg
-                    width="16"
-                    height="16"
+                    width="17"
+                    height="17"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.8"
+                    strokeWidth="1.7"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"
-                    className="shrink-0 text-white transition-transform duration-300 group-hover/link:translate-x-1"
+                    className="
+                      shrink-0
+                      text-white
+                      group-hover:translate-x-1
+                      transition-all
+                      duration-300
+                    "
                   >
                     <path d="M5 12h14M13 5l7 7-7 7" />
                   </svg>
-                </a>
-
-                {/* Timeline bar - the card's actual bottom border.
-                    Absolutely positioned inside the card at bottom-0,
-                    full width, acts as the card's gradient bottom
-                    border. z-20 so it sits above the metric strip. */}
-                <motion.span
-                  aria-hidden="true"
-                  className="absolute left-0 right-0 bottom-0 h-[3px] origin-left z-20 pointer-events-none"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, #4C66E5 0%, #5BB07A 100%)",
-                  }}
-                  initial={{ scaleX: 0, opacity: 0 }}
-                  whileInView={{ scaleX: 1, opacity: 1 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{
-                    duration: 0.9,
-                    delay: (i % 5) * 0.09 + 0.25,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                />
+                </div>
 
               </motion.article>
             );

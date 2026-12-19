@@ -294,8 +294,8 @@ export default function Outcomes() {
             180deg,
             #000000 0%,
             #000000 25%,
-            #010734 70%,
-            #010622 100%
+            #000000 70%,
+            #0000000 100%
           )
         `,
       }}
@@ -322,42 +322,36 @@ export default function Outcomes() {
             duration: 1,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-14"
+          className="flex flex-col items-center text-center mb-14"
         >
-          <div className="lg:col-span-7">
+          {/* Eyebrow — white */}
 
-            {/* Eyebrow — white */}
-
-            <div
-              className="text-eyebrow mb-5"
-              style={{ color: "#FFFFFF" }}
-            >
-              Proof, not playbooks
-            </div>
-
-            {/* Heading — white with existing gradient */}
-
-            <h2
-              className="headline text-[40px] md:text-[52px] lg:text-[60px] leading-[1.03] tracking-[-0.02em] text-white"
-              style={{ fontWeight: 800 }}
-            >
-              What that looks like{" "}
-              <span className="font-extrabold bg-gradient-to-r from-[#3D50D0] to-[#50C878] bg-clip-text text-transparent">
-                in practice.
-              </span>
-            </h2>
+          <div
+            className="text-eyebrow mb-5"
+            style={{ color: "#FFFFFF" }}
+          >
+            Proof, not playbooks
           </div>
+
+          {/* Heading — white with existing gradient */}
+
+          <h2
+            className="headline text-[40px] md:text-[52px] lg:text-[60px] leading-[1.03] tracking-[-0.02em] text-white max-w-[1000px]"
+            style={{ fontWeight: 800 }}
+          >
+            What that looks like{" "}
+            <span className="font-extrabold bg-gradient-to-r from-[#3D50D0] to-[#50C878] bg-clip-text text-transparent">
+              in practice.
+            </span>
+          </h2>
 
           {/* Section description — white */}
 
-          <div className="lg:col-span-5 lg:pl-8">
-            <p className="text-white text-[15px] leading-[1.7] max-w-[460px] font-light">
-              Three signed engagements from the last 24
-              months — client names anonymised to
-              archetypes, metrics as reported in their
-              quarter-end outcome reviews.
-            </p>
-          </div>
+          <p className="mt-6 text-white/80 text-[15px] leading-[1.7] max-w-[620px] font-light">
+            Three signed engagements from the last 24 months — client names
+            anonymised to archetypes, metrics as reported in their
+            quarter-end outcome reviews.
+          </p>
         </motion.div>
 
         {/* Full-image case study cards */}

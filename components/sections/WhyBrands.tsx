@@ -132,37 +132,31 @@ export default function WhyBrands() {
                   flex
                   flex-col
                   h-full
-                  min-h-[260px]
-                  rounded-[10px]
-                  p-6
-                  lg:p-7
-                  bg-white/[0.04]
+                  min-h-[300px]
+                  p-7 lg:p-8
+                  bg-white/[0.08]
                   backdrop-blur-[12px]
-                  border
-                  border-white/10
-                  hover:border-[#3D50D0]
                   hover:bg-[#3D50D0]
                   transition-colors
                   duration-300
                 "
               >
-                {/* Circular icon container */}
+                {/* Outlined icon tile (top-left) */}
                 <div
                   className="
-                    flex
-                    items-center
-                    justify-center
-                    w-[52px]
-                    h-[52px]
-                    rounded-full
+                    flex items-center justify-center
+                    w-[56px] h-[56px]
+                    rounded-[10px]
                     shrink-0
-                    mb-5
-                    bg-white/10
-                    text-[#8FA0FF]
-                    group-hover:bg-white
-                    group-hover:text-[#3D50D0]
-                    transition-colors
-                    duration-300
+                    mb-10 lg:mb-12
+                    border border-white/20
+                    bg-white/[0.03]
+                    text-white
+                    group-hover:border-white/50
+                    group-hover:bg-white/10
+                    transition-colors duration-300
+                    [&>svg]:w-[24px]
+                    [&>svg]:h-[24px]
                   "
                 >
                   <Icon />
@@ -172,9 +166,8 @@ export default function WhyBrands() {
                 <h3
                   className="
                     text-white
-                    group-hover:text-white
                     font-semibold
-                    text-[19px]
+                    text-[20px]
                     leading-[1.3]
                     mb-3
                     transition-colors
@@ -188,7 +181,7 @@ export default function WhyBrands() {
                 <p
                   className="
                     text-white/70
-                    group-hover:text-white
+                    group-hover:text-white/95
                     text-[14px]
                     leading-[1.7]
                     font-medium
@@ -208,7 +201,6 @@ export default function WhyBrands() {
                       font-medium
                       leading-[1.5]
                       text-white
-                      group-hover:text-white
                       transition-colors
                       duration-300
                     "
@@ -229,7 +221,6 @@ export default function WhyBrands() {
                     className="
                       shrink-0
                       text-white
-                      group-hover:text-white
                       group-hover:translate-x-1
                       transition-all
                       duration-300

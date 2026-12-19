@@ -132,173 +132,125 @@ export default function ValuePillars() {
           </motion.h2>
         </motion.div>
 
-        {/* Four frosted white glass cards */}
-        <div className="mt-8 lg:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* Unified pillar cards — matches WhyBrands / Industries /
+            EverythingOneTeam pattern: flat frosted panel, outlined
+            icon tile top-left, title, body (stat subtitle), and a
+            bottom proof row carrying the headline stat. */}
+        <div className="mt-10 lg:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {PILLARS.map((p, i) => {
             const Icon = p.icon;
 
             return (
-              <motion.div
+              <motion.article
                 key={p.title}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-60px" }}
-                variants={{
-                  hidden: {
-                    opacity: 0,
-                    y: 70,
-                    scale: 0.88,
-                    filter: "blur(14px)",
-                  },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    filter: "blur(0px)",
-                    transition: {
-                      duration: 1.1,
-                      delay: i * 0.16,
-                      ease: [0.16, 1, 0.3, 1],
-                      staggerChildren: 0.12,
-                      delayChildren: i * 0.16 + 0.35,
-                    },
-                  },
-                }}
-                className="group relative rounded-[28px] overflow-hidden flex flex-col items-center justify-center p-6 h-[170px]"
-                style={{
-                  background:
-                    "linear-gradient(145deg, rgba(8,10,22,0.62) 0%, rgba(4,6,16,0.9) 100%)",
-
-                  border:
-                    "1px solid rgba(255,255,255,0.2)",
-
-                  backdropFilter: "blur(28px) saturate(140%)",
-                  WebkitBackdropFilter: "blur(28px) saturate(140%)",
-
-                  boxShadow:
-                    "0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 0 rgba(255,255,255,0.03)",
-                }}
-                whileHover={{
-                  y: -4,
-                  borderColor: "#437A8F",
-                  boxShadow:
-                    "0 18px 44px rgba(0,0,0,0.6), 0 0 0 1px rgba(61,80,208,0.4)",
-                  transition: { duration: 0.4, ease: EASE },
-                }}
-              >
-
-                {/* Gradient icon */}
-                <motion.div
-                  className="relative z-10"
-                  variants={{
-                    hidden: { opacity: 0, y: 20, scale: 0.6 },
-                    visible: {
-                      opacity: 1,
-                      y: 0,
-                      scale: 1,
-                      transition: {
-                        duration: 0.8,
-                        ease: [0.16, 1, 0.3, 1],
-                      },
-                    },
-                  }}
-                >
-                  <Icon />
-                </motion.div>
-
-                {/* Card title */}
-                <motion.div
-                  className="relative z-10 mt-4 text-white text-[16px] font-semibold text-center leading-tight"
-                  variants={{
-                    hidden: { opacity: 0, y: 14 },
-                    visible: {
-                      opacity: 1,
-                      y: 0,
-                      transition: {
-                        duration: 0.7,
-                        ease: [0.16, 1, 0.3, 1],
-                      },
-                    },
-                  }}
-                >
-                  {p.title}
-                </motion.div>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Statistics */}
-        <div className="mt-10 lg:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
-          {PILLARS.map((p, i) => (
-            <motion.div
-              key={p.statBig}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              variants={{
-                hidden: {
+                initial={{
                   opacity: 0,
-                  y: 60,
-                  scale: 0.9,
+                  y: 50,
+                  scale: 0.93,
                   filter: "blur(10px)",
-                },
-                visible: {
+                }}
+                whileInView={{
                   opacity: 1,
                   y: 0,
                   scale: 1,
                   filter: "blur(0px)",
-                  transition: {
-                    duration: 1,
-                    delay: i * 0.14,
-                    ease: [0.16, 1, 0.3, 1],
-                    staggerChildren: 0.14,
-                    delayChildren: i * 0.14 + 0.25,
-                  },
-                },
-              }}
-              className="flex flex-col items-center text-center px-2"
-            >
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, y: 24, scale: 0.85 },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    transition: {
-                      duration: 0.8,
-                      ease: [0.16, 1, 0.3, 1],
-                    },
-                  },
                 }}
-                className="text-white text-[38px] lg:text-[44px] font-extrabold leading-none mb-3"
-                style={{
-                  fontFamily:
-                    "var(--font-hero), system-ui, sans-serif",
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{
+                  duration: 0.95,
+                  delay: i * 0.1,
+                  ease: [0.16, 1, 0.3, 1],
                 }}
+                className="
+                  group
+                  relative
+                  flex flex-col
+                  h-full min-h-[300px]
+                  p-7 lg:p-8
+                  bg-white/[0.08]
+                  backdrop-blur-[12px]
+                  hover:bg-[#3D50D0]
+                  transition-colors
+                  duration-300
+                "
               >
-                {p.statBig}
-              </motion.div>
+                {/* Bare icon (no tile container) */}
+                <div className="shrink-0 mb-10 lg:mb-12 [&>svg]:w-[44px] [&>svg]:h-[44px]">
+                  <Icon />
+                </div>
 
-              <motion.p
-                variants={{
-                  hidden: { opacity: 0, y: 14 },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: {
-                      duration: 0.7,
-                      ease: [0.16, 1, 0.3, 1],
-                    },
-                  },
-                }}
-                className="text-white/70 text-[13px] leading-[1.5] font-light max-w-[200px]"
-              >
-                {p.statSub}
-              </motion.p>
-            </motion.div>
-          ))}
+                {/* Pillar title */}
+                <h3
+                  className="
+                    text-white
+                    font-semibold
+                    text-[20px]
+                    leading-[1.3]
+                    mb-3
+                    transition-colors duration-300
+                  "
+                >
+                  {p.title}
+                </h3>
+
+                {/* Supporting subtitle (what the stat means) */}
+                <p
+                  className="
+                    text-white/70
+                    group-hover:text-white/95
+                    text-[14px]
+                    leading-[1.7]
+                    font-medium
+                    flex-1
+                    transition-colors duration-300
+                  "
+                >
+                  {p.statSub}
+                </p>
+
+                {/* Bottom row — headline stat + arrow */}
+                <div className="mt-6 flex items-center justify-between gap-3">
+                  <span
+                    className="
+                      text-white
+                      font-extrabold
+                      text-[22px] lg:text-[26px]
+                      leading-none
+                      tabular-nums
+                      transition-colors duration-300
+                    "
+                    style={{
+                      fontFamily:
+                        "var(--font-hero), system-ui, sans-serif",
+                    }}
+                  >
+                    {p.statBig}
+                  </span>
+
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="
+                      shrink-0
+                      text-white
+                      group-hover:translate-x-1
+                      transition-all
+                      duration-300
+                    "
+                  >
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -334,7 +286,7 @@ function LayersIcon() {
       viewBox="0 0 48 48"
       fill="none"
       stroke="url(#vp-grad-layers)"
-      strokeWidth="2.6"
+      strokeWidth="3.5"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -357,7 +309,7 @@ function FlowIcon() {
       viewBox="0 0 48 48"
       fill="none"
       stroke="url(#vp-grad-flow)"
-      strokeWidth="2.6"
+      strokeWidth="3.5"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -402,7 +354,7 @@ function SparkIcon() {
       viewBox="0 0 48 48"
       fill="none"
       stroke="url(#vp-grad-spark)"
-      strokeWidth="2.6"
+      strokeWidth="3.5"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -425,7 +377,7 @@ function PersonIcon() {
       viewBox="0 0 48 48"
       fill="none"
       stroke="url(#vp-grad-person)"
-      strokeWidth="2.6"
+      strokeWidth="3.5"
       strokeLinecap="round"
       strokeLinejoin="round"
     >

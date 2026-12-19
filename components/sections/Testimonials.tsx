@@ -94,7 +94,7 @@ export default function Testimonials() {
         // pitch-black at the bottom. Keeps the section quiet without
         // feeling like a dead black panel.
         background:
-          "linear-gradient(180deg, #000000 0%, #000000 40%, #00031b 100%)",
+          "linear-gradient(180deg, #000000 0%, #000000 40%, #000000 100%)",
       }}
     >
       {/* Very subtle teal/amethyst breath on the floor */}

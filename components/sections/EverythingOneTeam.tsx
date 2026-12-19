@@ -55,45 +55,35 @@ function ServiceCard({
   return (
     <article
       className="
-        group relative isolate
-        w-full min-w-0 min-h-[220px]
-        overflow-hidden rounded-[6px]
-        border border-white/20
-        bg-white/[0.03]
-        p-6 lg:p-7
-        flex flex-col items-start
-        transition-all duration-500 ease-out
-        hover:border-[#3D50D0]
-        hover:shadow-[0_15px_35px_rgba(61,80,208,0.35)]
-        focus-within:border-[#3D50D0]
+        group relative
+        w-full min-w-0 h-full min-h-[300px]
+        p-7 lg:p-8
+        flex flex-col
+        bg-white/[0.08]
+        backdrop-blur-[12px]
+        hover:bg-[#3D50D0]
+        focus-within:bg-[#3D50D0]
+        transition-colors duration-300
       "
     >
-      {/* Sapphire hover background */}
-      <div
-        aria-hidden="true"
-        className="
-          absolute inset-0 -z-10
-          opacity-0
-          group-hover:opacity-100
-          group-focus-within:opacity-100
-          transition-opacity duration-500
-        "
-        style={{
-          background:
-            "linear-gradient(145deg, #3D50D0 0%, #3042B8 100%)",
-        }}
-      />
-
-      {/* Outline icon */}
+      {/* Outlined icon tile (top-left) — matches WhyBrands / Industries */}
       <div
         className="
-          mb-4
           flex items-center justify-center
-          w-12 h-12
-          text-[#8FA0FF]
-          group-hover:text-white
-          group-focus-within:text-white
-          transition-colors duration-500
+          w-[56px] h-[56px]
+          rounded-[10px]
+          shrink-0
+          mb-10 lg:mb-12
+          border border-white/20
+          bg-white/[0.03]
+          text-white
+          group-hover:border-white/50
+          group-hover:bg-white/10
+          group-focus-within:border-white/50
+          group-focus-within:bg-white/10
+          transition-colors duration-300
+          [&>svg]:w-[24px]
+          [&>svg]:h-[24px]
         "
       >
         <Icon />
@@ -103,13 +93,11 @@ function ServiceCard({
       <h3
         className="
           text-white
-          text-[18px] lg:text-[19px]
+          text-[20px]
           font-semibold
           leading-[1.3]
-          mb-2.5
-          group-hover:text-white
-          group-focus-within:text-white
-          transition-colors duration-500
+          mb-3
+          transition-colors duration-300
         "
       >
         {capability.title}
@@ -121,54 +109,58 @@ function ServiceCard({
           text-white/70
           text-[14px]
           font-medium
-          leading-[1.65]
-          mb-5
-          group-hover:text-white/90
-          group-focus-within:text-white/90
-          transition-colors duration-500
+          leading-[1.7]
+          flex-1
+          group-hover:text-white/95
+          group-focus-within:text-white/95
+          transition-colors duration-300
         "
       >
         {capability.body}
       </p>
 
-      {/* Explore button */}
+      {/* Explore link — matches WhyBrands/Industries proof+arrow row */}
       <a
         href="#capabilities"
         aria-label={`Explore ${capability.title}`}
         className="
           group/link
-          mt-auto self-start
-          inline-flex items-center gap-2
-          rounded-full
-          bg-white/[0.08]
-          px-4 py-2
-          text-[12px] font-medium
-          text-[#8FA0FF]
-          group-hover:bg-white
-          group-hover:text-[#3D50D0]
-          group-focus-within:bg-white
-          group-focus-within:text-[#3D50D0]
-          transition-all duration-500
+          mt-6
+          flex items-center justify-between gap-3
         "
       >
-        Explore Solutions
+        <span
+          className="
+            text-[12px]
+            font-medium
+            leading-[1.5]
+            text-white
+            transition-colors
+            duration-300
+          "
+        >
+          Explore Solutions
+        </span>
 
         <svg
-          width="13"
-          height="13"
+          width="17"
+          height="17"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.8"
+          strokeWidth="1.7"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="
-            transition-transform duration-300
-            group-hover/link:translate-x-1
-          "
           aria-hidden="true"
+          className="
+            shrink-0
+            text-white
+            group-hover/link:translate-x-1
+            transition-all
+            duration-300
+          "
         >
-          <path d="M5 12h14M13 6l6 6-6 6" />
+          <path d="M5 12h14M13 5l7 7-7 7" />
         </svg>
       </a>
     </article>
@@ -296,7 +288,6 @@ export default function EverythingOneTeam() {
             className="
               group relative
               overflow-hidden
-              rounded-[18px]
               min-w-0
               min-h-[320px]
               md:col-span-2

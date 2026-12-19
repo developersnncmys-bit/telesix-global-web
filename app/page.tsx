@@ -37,26 +37,7 @@ export default function Page() {
           className="relative isolate overflow-hidden rounded-none"
           style={{
             borderRadius: 0,
-            background: `
-              radial-gradient(
-                65% 55% at 15% 100%,
-                rgba(67, 122, 143, 0.18) 0%,
-                transparent 70%
-              ),
-              radial-gradient(
-                60% 50% at 85% 100%,
-                rgba(101, 65, 187, 0.20) 0%,
-                transparent 70%
-              ),
-              linear-gradient(
-                180deg,
-                #000000 0%,
-                #03012f 20%,
-                #02030a 55%,
-                #000628 80%,
-                #000000 100%
-              )
-            `,
+            background: "#000000",
           }}
         >
           {/* Who we are */}

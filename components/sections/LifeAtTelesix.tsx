@@ -23,7 +23,7 @@ export default function LifeAtTelesix() {
             180deg,
             #000000 0%,
             #000000 40%,
-            #04184c 100%
+            #000000 100%
           )
         `,
         color: "#FFFFFF",
