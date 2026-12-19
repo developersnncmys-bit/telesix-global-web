@@ -22,7 +22,7 @@ export default function LifeAtTelesix() {
           linear-gradient(
             180deg,
             #000000 0%,
-            #000000 40%,
+            #101010 40%,
             #000000 100%
           )
         `,

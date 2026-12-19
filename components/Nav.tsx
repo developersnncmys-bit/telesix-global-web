@@ -458,7 +458,7 @@ export default function Nav() {
                   ? { background: "#0A0810", color: "#FFFFFF" }
                   : { background: "#FFFFFF", color: "#0A0810" }
               }
-              className="btn-primary !rounded-[10px] !py-2.5 !px-5 text-[13px] hidden sm:inline-flex"
+              className="btn-primary !rounded-[8px] !py-2.5 !px-5 text-[13px] hidden sm:inline-flex"
             >
               Start your enquiry
             </a>

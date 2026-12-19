@@ -44,7 +44,7 @@ export default function WhoWeAre() {
 
           {/* RIGHT — description + CTA button */}
           <RevealGroup
-            className="lg:col-span-5 lg:col-start-8 lg:pt-4"
+            className="lg:col-span-5 lg:col-start-8 lg:pl-10 lg:pt-4"
             margin="-100px"
             stagger={0.14}
           >

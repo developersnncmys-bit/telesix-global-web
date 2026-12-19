@@ -94,18 +94,9 @@ export default function Testimonials() {
         // pitch-black at the bottom. Keeps the section quiet without
         // feeling like a dead black panel.
         background:
-          "linear-gradient(180deg, #000000 0%, #000000 40%, #000000 100%)",
+         "linear-gradient(180deg, #101010 0%, #101010 60%, #101010 100%)",
       }}
     >
-      {/* Very subtle teal/amethyst breath on the floor */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(65% 55% at 15% 100%, rgba(67, 122, 143, 0.22) 0%, rgba(67, 122, 143, 0) 70%), radial-gradient(60% 50% at 85% 100%, rgba(101, 65, 187, 0.18) 0%, rgba(101, 65, 187, 0) 70%)",
-        }}
-      />
 
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10">
         {/* Section header — centered stack: eyebrow → headline → lead */}
@@ -120,7 +111,7 @@ export default function Testimonials() {
             Client voices
           </div>
           <h2
-            className="headline text-[40px] md:text-[52px] lg:text-[60px] text-brand-ivory leading-[1.03] tracking-[-0.02em] max-w-[1000px]"
+            className="headline text-[40px] md:text-[52px] lg:text-[60px] text-white leading-[1.03] tracking-[-0.02em] max-w-[1000px]"
             style={{ fontWeight: 800 }}
           >
             What our clients{" "}
@@ -130,7 +121,7 @@ export default function Testimonials() {
               tell their boards.
             </span>
           </h2>
-          <p className="mt-6 text-brand-ivory/65 text-[15px] leading-[1.7] max-w-[620px] font-light">
+          <p className="mt-6 text-white/70 text-[15px] leading-[1.7] max-w-[620px] font-light">
             Senior operators across retail, SaaS and services — names
             withheld on request, outcomes reported from live deployments.
           </p>
@@ -238,7 +229,7 @@ export default function Testimonials() {
               tag with the capability label, hairline divider, and the
               industry label. */}
           <div
-            className="inline-flex items-center gap-3 rounded-full py-2 px-4 mb-7"
+            className="inline-flex items-center gap-3 py-2 px-4 mb-7"
             style={{
               background: `linear-gradient(135deg, ${active.capHex}22 0%, rgba(255,255,255,0.03) 100%)`,
               border: `1px solid ${active.capHex}55`,

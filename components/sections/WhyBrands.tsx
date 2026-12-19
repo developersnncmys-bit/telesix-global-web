@@ -59,7 +59,7 @@ export default function WhyBrands() {
   return (
     <section
       className="relative isolate py-16 lg:py-20"
-      style={{ background: "transparent" }}
+      style={{ background: "linear-gradient(180deg, #101010 0%, #101010 60%, #101010 100%)" }}
     >
       <div className="relative mx-auto max-w-[1360px] px-6 lg:px-10">
 
@@ -146,14 +146,11 @@ export default function WhyBrands() {
                   className="
                     flex items-center justify-center
                     w-[56px] h-[56px]
-                    rounded-[10px]
                     shrink-0
                     mb-10 lg:mb-12
                     border border-white/20
-                    bg-white/[0.03]
                     text-white
                     group-hover:border-white/50
-                    group-hover:bg-white/10
                     transition-colors duration-300
                     [&>svg]:w-[24px]
                     [&>svg]:h-[24px]
@@ -234,30 +231,6 @@ export default function WhyBrands() {
           })}
         </div>
 
-        {/* Brand signature strip */}
-        <motion.div
-          initial={{ opacity: 0, scaleX: 0 }}
-          whileInView={{ opacity: 1, scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{
-            duration: 0.8,
-            delay: 0.15,
-            ease: EASE,
-          }}
-          className="mt-12 flex items-center justify-center origin-center"
-        >
-          <div className="flex gap-[3px] rounded-full overflow-hidden w-[220px] h-[4px]">
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <span
-                key={i}
-                className="flex-1"
-                style={{
-                  background: "rgba(61, 80, 208, 0.55)",
-                }}
-              />
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );

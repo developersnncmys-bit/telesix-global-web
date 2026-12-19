@@ -140,13 +140,13 @@ export default function Hero() {
               <a
                 href="#capabilities"
                 style={{ background: "#FFFFFF", color: "#0A0810" }}
-                className="btn-primary !rounded-[10px] text-[15px] px-7 py-3.5"
+                className="btn-primary !rounded-[8px] text-[17px] md:text-[18px] font-semibold !px-8 !py-4"
               >
                 See our services
               </a>
               <a
                 href="#enquiry"
-                className="btn-ghost !rounded-[10px] text-[15px] px-7 py-3.5 hover:!bg-white hover:!text-[#0A0810] hover:!border-white transition-colors"
+                className="btn-ghost !rounded-[8px] text-[17px] md:text-[18px] font-semibold !px-8 !py-4 hover:!bg-white hover:!text-[#0A0810] hover:!border-white transition-colors"
               >
                 Talk to an expert
               </a>

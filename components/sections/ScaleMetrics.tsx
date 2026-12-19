@@ -62,7 +62,19 @@ export default function ScaleMetrics() {
   }, [controls]);
 
   return (
-    <section className="relative py-14 lg:py-16 overflow-hidden bg-transparent">
+    <motion.section
+      initial={{ y: 180, opacity: 0.4 }}
+      whileInView={{ y: 0, opacity: 1 }}
+      viewport={{ once: true, margin: "-10%" }}
+      transition={{ duration: 1.3, ease: [0.16, 1, 0.3, 1] }}
+      className="relative py-14 lg:py-16 overflow-hidden rounded-t-[32px] lg:rounded-t-[48px]"
+      style={{
+        background:
+          "linear-gradient(180deg, #101010 0%, #101010 60%, #101010 100%)",
+        boxShadow:
+          "0 -20px 50px -20px rgba(0,0,0,0.6), 0 -1px 0 rgba(255,255,255,0.08) inset",
+      }}
+    >
       <div className="relative mx-auto max-w-[1360px] px-6 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 60, scale: 0.94, filter: "blur(10px)" }}
@@ -192,7 +204,7 @@ export default function ScaleMetrics() {
           })}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
 

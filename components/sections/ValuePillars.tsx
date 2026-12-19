@@ -72,7 +72,7 @@ export default function ValuePillars() {
 
   return (
     <section
-      className="relative py-12 lg:py-16 overflow-hidden bg-transparent rounded-none"
+      className="relative pt-16 lg:pt-20 pb-12 lg:pb-16 overflow-hidden bg-transparent rounded-none"
       style={{
         borderRadius: 0,
         borderBottomLeftRadius: 0,

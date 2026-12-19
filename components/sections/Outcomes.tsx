@@ -88,7 +88,7 @@ function OutcomeCard({
           setIsFocused(false);
         }
       }}
-      className="relative isolate w-full h-[520px] lg:h-[560px] rounded-[28px] overflow-hidden bg-[#0B1221]"
+      className="relative isolate w-full h-[520px] lg:h-[560px] overflow-hidden bg-[#0B1221]"
     >
       {/* Full-cover background photograph */}
 
@@ -256,7 +256,7 @@ function OutcomeCard({
         aria-label={`Explore ${item.industry} case study`}
         aria-expanded={isActive}
         onClick={() => setIsTapped((value) => !value)}
-        className="absolute inset-0 z-10 rounded-[28px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+        className="absolute inset-0 z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
         style={{
           pointerEvents: isActive ? "none" : "auto",
         }}

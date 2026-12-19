@@ -167,19 +167,17 @@ export default function Industries() {
                 "
               >
 
-                {/* Outlined icon tile (top-left) — matches WhyBrands */}
+                {/* Icon tile (top-left) — square, no corner radius, no
+                    translucent fill. Just a bordered box around the icon. */}
                 <div
                   className="
                     flex items-center justify-center
                     w-[56px] h-[56px]
-                    rounded-[10px]
                     shrink-0
                     mb-10 lg:mb-12
                     border border-white/20
-                    bg-white/[0.03]
                     text-white
                     group-hover:border-white/50
-                    group-hover:bg-white/10
                     transition-colors duration-300
                     [&>svg]:w-[24px]
                     [&>svg]:h-[24px]
