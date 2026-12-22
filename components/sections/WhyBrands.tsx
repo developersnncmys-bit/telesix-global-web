@@ -25,18 +25,18 @@ const points = [
   },
   {
     num: "03",
-    title: "Outcome-based commercials",
+    title: "Transparent Commercials",
     body:
-      "Pricing tied to resolved conversations, qualified leads and processed records — so you pay for what moved the business, not for chairs filled.",
-    proof: "You buy outcomes, not hours.",
+      "Open-book pricing tied to resolved conversations, qualified leads and processed records — every line item explainable to your CFO, every invoice reconcilable against outcomes delivered.",
+    proof: "Open book. No surprises.",
     icon: OutcomeIcon,
   },
   {
     num: "04",
-    title: "Live inside a quarter",
+    title: "Seamless Transaction",
     body:
-      "A measured week-by-week transition plan with named milestones and clean handovers at each stage. No big-bang cutovers, no unmonitored risk.",
-    proof: "90 days to steady-state.",
+      "Every transaction — from intake to resolution — moves through a single audited workflow, with human-in-the-loop checks on exceptions and full traceability from first touch to final record.",
+    proof: "One flow. Full audit trail.",
     icon: CalendarIcon,
   },
   {
@@ -65,7 +65,7 @@ export default function WhyBrands() {
     <section
       ref={sectionRef}
       className="relative isolate py-16 lg:py-20 overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #101010 0%, #101010 60%, #101010 100%)" }}
+      style={{ background: "transparent" }}
     >
       <div
         data-parallax

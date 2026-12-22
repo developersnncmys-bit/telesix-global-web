@@ -64,8 +64,6 @@ export default function ScrollBackground({ children }: { children: ReactNode }) 
 
       const tween = gsap.to(img, {
         y: -yRange,
-        xPercent: 3,
-        scale: 1.06,
         ease: "none",
         scrollTrigger: {
           trigger: wrapper,
@@ -107,15 +105,8 @@ export default function ScrollBackground({ children }: { children: ReactNode }) 
         ref={stickyRef}
         aria-hidden
         className="sticky top-0 h-screen w-full overflow-hidden z-0 pointer-events-none"
-        style={{ background: "#050811" }}
+        style={{ background: "#050607" }}
       >
-        {/* Oversized artwork — 110vw wide + left:-5vw so there's a 5vw
-            bleed on each side. Centering is done via position (not CSS
-            transform) so GSAP can own the `transform` property without
-            fighting the layout. The horizontal bleed gives the GSAP
-            xPercent tween and scale increase room to animate without
-            exposing a hard edge. Height auto preserves the image's
-            intrinsic aspect ratio. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           ref={imgRef}
@@ -124,13 +115,21 @@ export default function ScrollBackground({ children }: { children: ReactNode }) 
           draggable={false}
           className="absolute max-w-none will-change-transform select-none"
           style={{
-            width: "110vw",
+            width: "100vw",
             height: "auto",
-            left: "-5vw",
+            left: 0,
             top: 0,
+            opacity: 0.7,
           }}
         />
 
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.20) 100%)",
+          }}
+        />
       </div>
 
       {/* Content pulled up by exactly the sticky height so the first

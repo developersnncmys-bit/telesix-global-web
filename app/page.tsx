@@ -1,5 +1,5 @@
 import Nav from "@/components/Nav";
-// import ScrollBackground from "@/components/ScrollBackground"; // Parallax backdrop removed — see page body
+import ScrollBackground from "@/components/ScrollBackground";
 import PageReveal from "@/components/PageReveal";
 import { SharedLightDarkProvider } from "@/components/SharedLightDarkProvider";
 import Hero from "@/components/sections/Hero";
@@ -55,27 +55,25 @@ export default function Page() {
           <ValuePillars />
         </div>
 
-        {/* NOTE: ScrollBackground (sapphire /hero.png sticky parallax) was
-            removed per client request. If restoring, wrap the two blocks
-            below in <ScrollBackground>...</ScrollBackground>. Each section
-            now carries its own self-contained background. */}
         <SharedLightDarkProvider>
           <div data-page-reveal data-nav-theme="dark">
-            <div id="capabilities">
-              <EverythingOneTeam />
-            </div>
+            <ScrollBackground>
+              <div id="capabilities">
+                <EverythingOneTeam />
+              </div>
 
-            <div id="industries">
-              <Industries />
-            </div>
+              <div id="industries">
+                <Industries />
+              </div>
 
-            <div id="why">
-              <WhyBrands />
-            </div>
+              <div id="why">
+                <WhyBrands />
+              </div>
 
-            <div id="outcomes">
-              <Outcomes />
-            </div>
+              <div id="outcomes">
+                <Outcomes />
+              </div>
+            </ScrollBackground>
 
             <Testimonials />
           </div>

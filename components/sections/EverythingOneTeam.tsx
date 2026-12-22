@@ -175,7 +175,7 @@ export default function EverythingOneTeam() {
     <section
       ref={sectionRef}
       className="relative isolate overflow-hidden py-14 lg:py-20"
-      style={{ background:"linear-gradient(180deg, #101010 0%, #101010 60%, #101010 100%)",}}
+      style={{ background: "transparent" }}
     >
       <div
         data-parallax

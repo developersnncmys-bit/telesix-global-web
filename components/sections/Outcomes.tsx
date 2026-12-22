@@ -303,17 +303,7 @@ export default function Outcomes() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.9, ease: EASE }}
       className="relative overflow-hidden py-24 lg:py-28"
-      style={{
-        background: `
-          linear-gradient(
-            180deg,
-            #000000 0%,
-            #000000 25%,
-            #000000 70%,
-            #000000 100%
-          )
-        `,
-      }}
+      style={{ background: "transparent" }}
     >
       {/* Parallax decorative orbs — drift as the section scrolls past */}
       <motion.div
